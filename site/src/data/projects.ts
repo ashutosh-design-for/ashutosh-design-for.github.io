@@ -41,7 +41,7 @@ export type Project = {
   shots: Shot[];
 };
 
-export const PROJECTS: Project[] = [
+const ENTRIES: Project[] = [
   {
     slug: "armoriq-platform",
     name: "ArmorIQ platform",
@@ -237,6 +237,10 @@ export const PROJECTS: Project[] = [
     result: ["A Figma library of 43 components and 411 variants, documented page by page."],
     shots: [
       {
+        file: "platform-design-system/v3-01",
+        alt: "Platform Design System cover on ArmorIQ orange: buttons, colour palette, inputs, badges and toasts tilted beside 43 components, 411 variants, 127 variables, 80 icons and 27 text styles",
+      },
+      {
         file: "platform-design-system/cover",
         alt: "Command menu, approval cards, toasts and agent cards from the Platform design system, tilted over an orange band",
       },
@@ -350,6 +354,7 @@ export const PROJECTS: Project[] = [
     result: ["Social Impact Award at the 2024 hackathon. This is a design concept, with no launch, donation total or measured outcome claimed."],
     links: [{ label: "Case study", href: "https://flaxen-silk-89d.notion.site/Smile-Share-UX-Case-Study-89b1c0c337cc4679b87775ec3edceb11" }],
     shots: [
+      { file: "smile-share/cover-behance", alt: "A hand holding Smile Share against a blue sky: Hey Change Maker, Smile with every swipe" },
       { file: "smile-share/cover", alt: "Two phones on dark rock showing the campaign page and a featured campaign" },
       { file: "smile-share/01", alt: "Phone on a concrete block showing a campaign screen" },
       {
@@ -378,12 +383,14 @@ export const PROJECTS: Project[] = [
     role: ["Editorial design", "Type", "Layout"],
     kinds: ["brand"],
     tier: "case",
-    evidence: "Delivered to client",
+    evidence: "Shipped",
     work: [
       "The work is about rhythm: when an image should fill a spread, when a title should lead, and how a grid can hold variation without each page feeling unrelated.",
       "Canela carries the titles and Cabinet Grotesk the reading text. The grid and type are specified on their own sheet so the template can be filled by someone else.",
     ],
-    result: ["A finished set of covers and spreads, plus the grid and type specification behind them."],
+    result: [
+      "Released free on Figma Community, where 2,259 designers have used it. NewsBreak featured it as an example of minimal book layout.",
+    ],
     shots: [
       { file: "impressions-of-japan/cover", alt: "Dark cover of Impressions of Japan with a red sun, as a book in a spotlight" },
       { file: "impressions-of-japan/01", alt: "Light cover with a red sun and Japanese characters", caption: "Two covers, one system: dark and light editions." },
@@ -391,6 +398,50 @@ export const PROJECTS: Project[] = [
       { file: "impressions-of-japan/03", alt: "Open book at an angle on concrete" },
       { file: "impressions-of-japan/04", alt: "Grid and type specification sheet", caption: "Grid and type. Canela over Cabinet Grotesk." },
       { file: "impressions-of-japan/07", alt: "Editorial layout exploration across several spreads", caption: "Exploration. Spreads tried before the grid was locked." },
+    ],
+  },
+  {
+    slug: "pankti",
+    name: "Pankti",
+    headline: "A Latin typeface written with the Devanagari pen",
+    summary:
+      "One nib held at 135 degrees, letters that hang from a line the way Hindi does, and two cuts of seven letters so the hand never repeats.",
+    org: "Independent",
+    year: "2026",
+    role: ["Type design", "Lettering", "Specimen design"],
+    kinds: ["brand"],
+    tier: "more",
+    evidence: "In progress",
+    work: [
+      "Indian children learn Hindi under a headline and English on four ruled lines, often with the same pen. Across North India, sign painters still letter English at the Devanagari pen angle. Pankti draws that hand: the line is a stroke too, written last with the same nib, and where a letter opens at the top, the line opens with it.",
+      "A capital's line comes down a 49 degree ramp to meet the lowercase line, so a title case word stays one written stroke. Accents sit like matras.",
+    ],
+    result: ["Regular 400 and Bold 700, in a 26-board specimen that sets the type on a book jacket, a tea tin, a shop board, posters and a station sign."],
+    shots: [
+      { file: "pankti/p01", alt: "Pankti written stroke by stroke from the font's own pen data" },
+      { file: "pankti/cover", alt: "Pankti in red over a photograph of the ghats of Banaras in the 1860s" },
+    ],
+  },
+  {
+    slug: "one-strip",
+    name: "One Strip",
+    headline: "23 real-time 3D loops coloured by one gradient strip",
+    summary:
+      "No lights, no shadows, no After Effects. Every surface takes its colour from one strip by the way it faces the camera, and every loop renders live in three.js.",
+    org: "Independent",
+    year: "2026",
+    role: ["Motion design", "Creative coding", "Shader art"],
+    kinds: ["concept"],
+    tier: "more",
+    evidence: "In progress",
+    work: [
+      "I took three Cinema 4D loops apart frame by frame and found no lights in any of them. Each pixel's colour is one number, how directly the surface faces the camera, read off a gradient. I rebuilt that rule in GLSL and made it the only rule: the strip scrolls a whole number of times every 7 seconds, so each loop closes without a seam.",
+      "The 23 loops are built five ways. Cloner arrays real meshes, Raymarch draws distance fields in one shader, Deform pushes dense geometry and type cut from real font files, Fields drives thousands of instanced shapes, and Finish adds halftone, LED, kaleidoscope and ink passes that never grey the colour.",
+    ],
+    result: ["A 31-board Behance deck: the strip key, then posters, covers and close-ups for each of the five methods."],
+    shots: [
+      { file: "one-strip/cover", alt: "A chain of two links in pale blue and pink against an orange gradient, coloured by facing ratio" },
+      { file: "one-strip/b01", alt: "A field of glowing spheres pulsing through the strip's colours" },
     ],
   },
   {
@@ -484,5 +535,30 @@ export const PROJECTS: Project[] = [
     shots: [{ file: "udte-bhawre/cover", alt: "The Udte Bhawre crew, Bo, Pim, Tuck, Zip and Penny, peeking over their cards" }],
   },
 ];
+
+/**
+ * Display order of the whole body of work: the /work/ grid and list, and each case page's index and next link.
+ * Set as the /work/ grid reads at five columns with bottom-aligned covers: the case studies fill the first two
+ * rows, row one is framed by the two portrait covers, row two peaks on the square one in the centre, and no two
+ * neighbours, across or down, share a colour. A project missing from the list keeps its place after these.
+ */
+const ORDER = [
+  "armoriq-platform",
+  "verbx",
+  "platform-design-system",
+  "shopstr",
+  "armortools",
+  "smile-share",
+  "papersseum",
+  "social-content-tool",
+  "one-strip",
+  "impressions-of-japan",
+  "kuzara-green",
+  "udte-bhawre",
+  "dash",
+  "pankti",
+];
+const rank = (p: Project) => (ORDER.includes(p.slug) ? ORDER.indexOf(p.slug) : ORDER.length);
+export const PROJECTS: Project[] = [...ENTRIES].sort((a, b) => rank(a) - rank(b));
 
 export const bySlug = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
