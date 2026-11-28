@@ -32,6 +32,7 @@ const FRAMED_COVERS = new Set([
   "papersseum",
   "smile-share",
   "udte-bhawre",
+  "pankti",
 ]);
 const INSET_COVERS = new Set(["shopstr"]);
 const heroClass = (slug: string) =>

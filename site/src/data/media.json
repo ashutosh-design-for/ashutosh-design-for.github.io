@@ -637,6 +637,34 @@
   "w": 2000,
   "h": 2970
  },
+ "impressions-of-japan/b-brief": {
+  "w": 2000,
+  "h": 2111
+ },
+ "impressions-of-japan/b-dark": {
+  "w": 2000,
+  "h": 1500
+ },
+ "impressions-of-japan/b-explore": {
+  "w": 2000,
+  "h": 2948
+ },
+ "impressions-of-japan/b-flat": {
+  "w": 2000,
+  "h": 1341
+ },
+ "impressions-of-japan/b-light": {
+  "w": 2000,
+  "h": 1500
+ },
+ "impressions-of-japan/b-open": {
+  "w": 2000,
+  "h": 1332
+ },
+ "impressions-of-japan/b-type": {
+  "w": 2000,
+  "h": 1283
+ },
  "impressions-of-japan/cover": {
   "w": 2000,
   "h": 1500
@@ -672,6 +700,34 @@
  "kuzara-green/08": {
   "w": 2000,
   "h": 1091
+ },
+ "kuzara-green/b-banner": {
+  "w": 2000,
+  "h": 1334
+ },
+ "kuzara-green/b-cards": {
+  "w": 2000,
+  "h": 1500
+ },
+ "kuzara-green/b-colour": {
+  "w": 2000,
+  "h": 1091
+ },
+ "kuzara-green/b-mark": {
+  "w": 2000,
+  "h": 1071
+ },
+ "kuzara-green/b-posters": {
+  "w": 2000,
+  "h": 1071
+ },
+ "kuzara-green/b-site": {
+  "w": 2000,
+  "h": 1091
+ },
+ "kuzara-green/b-type": {
+  "w": 2000,
+  "h": 1071
  },
  "kuzara-green/cover": {
   "w": 2000,
@@ -803,6 +859,263 @@
  "navu-kavacha/w-whatsapp": {
   "w": 780,
   "h": 1731
+ },
+ "one-strip/b01": {
+  "w": 1400,
+  "h": 760,
+  "video": true
+ },
+ "one-strip/b02": {
+  "w": 1400,
+  "h": 400
+ },
+ "one-strip/b03": {
+  "w": 1400,
+  "h": 350
+ },
+ "one-strip/b04": {
+  "w": 1400,
+  "h": 430
+ },
+ "one-strip/b05": {
+  "w": 1400,
+  "h": 942,
+  "video": true
+ },
+ "one-strip/b06": {
+  "w": 1400,
+  "h": 1089
+ },
+ "one-strip/b07": {
+  "w": 1400,
+  "h": 1634,
+  "video": true
+ },
+ "one-strip/b08": {
+  "w": 1400,
+  "h": 714,
+  "video": true
+ },
+ "one-strip/b09": {
+  "w": 1400,
+  "h": 1316,
+  "video": true
+ },
+ "one-strip/b10": {
+  "w": 1400,
+  "h": 430
+ },
+ "one-strip/b11": {
+  "w": 1400,
+  "h": 942,
+  "video": true
+ },
+ "one-strip/b12": {
+  "w": 1400,
+  "h": 1089
+ },
+ "one-strip/b13": {
+  "w": 1400,
+  "h": 1316,
+  "video": true
+ },
+ "one-strip/b14": {
+  "w": 1400,
+  "h": 1036,
+  "video": true
+ },
+ "one-strip/b15": {
+  "w": 1400,
+  "h": 430
+ },
+ "one-strip/b16": {
+  "w": 1400,
+  "h": 1634,
+  "video": true
+ },
+ "one-strip/b17": {
+  "w": 1400,
+  "h": 942,
+  "video": true
+ },
+ "one-strip/b18": {
+  "w": 1400,
+  "h": 1089
+ },
+ "one-strip/b19": {
+  "w": 1400,
+  "h": 784,
+  "video": true
+ },
+ "one-strip/b20": {
+  "w": 1400,
+  "h": 1232,
+  "video": true
+ },
+ "one-strip/b21": {
+  "w": 1400,
+  "h": 430
+ },
+ "one-strip/b22": {
+  "w": 1400,
+  "h": 942,
+  "video": true
+ },
+ "one-strip/b23": {
+  "w": 1400,
+  "h": 964,
+  "video": true
+ },
+ "one-strip/b24": {
+  "w": 1400,
+  "h": 1157
+ },
+ "one-strip/b25": {
+  "w": 1400,
+  "h": 430
+ },
+ "one-strip/b26": {
+  "w": 1400,
+  "h": 942,
+  "video": true
+ },
+ "one-strip/b27": {
+  "w": 1400,
+  "h": 1157
+ },
+ "one-strip/b28": {
+  "w": 1400,
+  "h": 1422,
+  "video": true
+ },
+ "one-strip/b29": {
+  "w": 1400,
+  "h": 1221
+ },
+ "one-strip/b30": {
+  "w": 1400,
+  "h": 840,
+  "video": true
+ },
+ "one-strip/b31": {
+  "w": 1400,
+  "h": 490
+ },
+ "one-strip/cover": {
+  "w": 1616,
+  "h": 1264
+ },
+ "pankti/cover": {
+  "w": 2000,
+  "h": 1200
+ },
+ "pankti/p01": {
+  "w": 1400,
+  "h": 840,
+  "video": true
+ },
+ "pankti/p02": {
+  "w": 1400,
+  "h": 840
+ },
+ "pankti/p03": {
+  "w": 1400,
+  "h": 840
+ },
+ "pankti/p04": {
+  "w": 1400,
+  "h": 840
+ },
+ "pankti/p05": {
+  "w": 1400,
+  "h": 840
+ },
+ "pankti/p06": {
+  "w": 1400,
+  "h": 840
+ },
+ "pankti/p07": {
+  "w": 1400,
+  "h": 840,
+  "video": true
+ },
+ "pankti/p08": {
+  "w": 1400,
+  "h": 840
+ },
+ "pankti/p09": {
+  "w": 1400,
+  "h": 840
+ },
+ "pankti/p10": {
+  "w": 1400,
+  "h": 840
+ },
+ "pankti/p11": {
+  "w": 1400,
+  "h": 840
+ },
+ "pankti/p12": {
+  "w": 1400,
+  "h": 840
+ },
+ "pankti/p13": {
+  "w": 1400,
+  "h": 840
+ },
+ "pankti/p14": {
+  "w": 1400,
+  "h": 840
+ },
+ "pankti/p15": {
+  "w": 1400,
+  "h": 840
+ },
+ "pankti/p16": {
+  "w": 1400,
+  "h": 840
+ },
+ "pankti/p17": {
+  "w": 1400,
+  "h": 840
+ },
+ "pankti/p18": {
+  "w": 1400,
+  "h": 840,
+  "video": true
+ },
+ "pankti/p19": {
+  "w": 1400,
+  "h": 840,
+  "video": true
+ },
+ "pankti/p20": {
+  "w": 1400,
+  "h": 840
+ },
+ "pankti/p21": {
+  "w": 1400,
+  "h": 840
+ },
+ "pankti/p22": {
+  "w": 1400,
+  "h": 840
+ },
+ "pankti/p23": {
+  "w": 1400,
+  "h": 840
+ },
+ "pankti/p24": {
+  "w": 1400,
+  "h": 420
+ },
+ "pankti/p25": {
+  "w": 1400,
+  "h": 840
+ },
+ "pankti/p26": {
+  "w": 1400,
+  "h": 840
  },
  "papersseum/clip-forge": {
   "w": 1400,
@@ -1034,6 +1347,54 @@
  "platform-design-system/cover": {
   "w": 1920,
   "h": 1080
+ },
+ "platform-design-system/v3-01": {
+  "w": 2000,
+  "h": 1562
+ },
+ "platform-design-system/v3-02": {
+  "w": 2000,
+  "h": 1125
+ },
+ "platform-design-system/v3-03": {
+  "w": 2000,
+  "h": 2161
+ },
+ "platform-design-system/v3-04": {
+  "w": 2000,
+  "h": 1229
+ },
+ "platform-design-system/v3-05": {
+  "w": 2000,
+  "h": 1431
+ },
+ "platform-design-system/v3-06": {
+  "w": 2000,
+  "h": 2819
+ },
+ "platform-design-system/v3-07": {
+  "w": 2000,
+  "h": 2475
+ },
+ "platform-design-system/v3-08": {
+  "w": 2000,
+  "h": 1612
+ },
+ "platform-design-system/v3-09": {
+  "w": 2000,
+  "h": 1935
+ },
+ "platform-design-system/v3-10": {
+  "w": 2000,
+  "h": 1342
+ },
+ "platform-design-system/v3-11": {
+  "w": 2000,
+  "h": 2140
+ },
+ "platform-design-system/v3-12": {
+  "w": 2000,
+  "h": 1744
  },
  "play/agent": {
   "w": 2000,
@@ -1323,9 +1684,133 @@
   "w": 2000,
   "h": 1545
  },
+ "smile-share/b01-cover": {
+  "w": 2000,
+  "h": 1250
+ },
+ "smile-share/b02-intro": {
+  "w": 2000,
+  "h": 2083
+ },
+ "smile-share/b03-process": {
+  "w": 2000,
+  "h": 1042
+ },
+ "smile-share/b04-collage": {
+  "w": 2000,
+  "h": 1250
+ },
+ "smile-share/b05-logo": {
+  "w": 2000,
+  "h": 1146
+ },
+ "smile-share/b06-hero": {
+  "w": 2000,
+  "h": 1125
+ },
+ "smile-share/b07-givers": {
+  "w": 2000,
+  "h": 1562
+ },
+ "smile-share/b08-problem": {
+  "w": 2000,
+  "h": 1146
+ },
+ "smile-share/b09-insights": {
+  "w": 2000,
+  "h": 1146
+ },
+ "smile-share/b10-journey": {
+  "w": 2000,
+  "h": 1562
+ },
+ "smile-share/b11-goals": {
+  "w": 2000,
+  "h": 1667
+ },
+ "smile-share/b12-type": {
+  "w": 2000,
+  "h": 1250
+ },
+ "smile-share/b13-built": {
+  "w": 2000,
+  "h": 1979
+ },
+ "smile-share/b14-stage": {
+  "w": 2000,
+  "h": 1198
+ },
+ "smile-share/b15-home": {
+  "w": 2000,
+  "h": 1354
+ },
+ "smile-share/b16-chapter-pay": {
+  "w": 2000,
+  "h": 1250
+ },
+ "smile-share/b17-setup": {
+  "w": 2000,
+  "h": 1250
+ },
+ "smile-share/b18-roundup": {
+  "w": 2000,
+  "h": 1042
+ },
+ "smile-share/b19-campaign": {
+  "w": 2000,
+  "h": 1250
+ },
+ "smile-share/b20-progress": {
+  "w": 2000,
+  "h": 1125
+ },
+ "smile-share/b21-chapter-stories": {
+  "w": 2000,
+  "h": 1354
+ },
+ "smile-share/b22-stories": {
+  "w": 2000,
+  "h": 1250
+ },
+ "smile-share/b23-share": {
+  "w": 2000,
+  "h": 1250
+ },
+ "smile-share/b24-new": {
+  "w": 2000,
+  "h": 1354
+ },
+ "smile-share/b25-counter": {
+  "w": 2000,
+  "h": 1125
+ },
+ "smile-share/b26-donations": {
+  "w": 2000,
+  "h": 1250
+ },
+ "smile-share/b27-explore": {
+  "w": 2000,
+  "h": 1250
+ },
+ "smile-share/b29-all": {
+  "w": 2000,
+  "h": 2292
+ },
+ "smile-share/b30-billboard": {
+  "w": 2000,
+  "h": 1125
+ },
+ "smile-share/b32-close": {
+  "w": 2000,
+  "h": 1250
+ },
  "smile-share/cover": {
   "w": 1200,
   "h": 900
+ },
+ "smile-share/cover-behance": {
+  "w": 2000,
+  "h": 1563
  },
  "social-content-tool/01": {
   "w": 956,
@@ -1539,6 +2024,34 @@
  "verbx/cover": {
   "w": 2000,
   "h": 1091
+ },
+ "verbx/t-anim-1": {
+  "w": 2000,
+  "h": 1571
+ },
+ "verbx/t-anim-2": {
+  "w": 2000,
+  "h": 1557
+ },
+ "verbx/t-design-1": {
+  "w": 2000,
+  "h": 2551
+ },
+ "verbx/t-design-2": {
+  "w": 2000,
+  "h": 1563
+ },
+ "verbx/t-design-3": {
+  "w": 2000,
+  "h": 1275
+ },
+ "verbx/t-design-4": {
+  "w": 2000,
+  "h": 1368
+ },
+ "verbx/t-hero": {
+  "w": 2000,
+  "h": 1406
  },
  "voices/ankith": {
   "w": 320,

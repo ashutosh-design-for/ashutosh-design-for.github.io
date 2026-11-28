@@ -4,11 +4,26 @@ import { esc, mediaInfo, mediaTag, mediaUrl, pad2, roll } from "../lib/html";
 /** Portraits in the slot between the two lines of the name. One for now (static); raise it to bring the cycle back */
 export const PHOTO_COUNT = 1;
 
-/** Work grid: every case study, then two client sites, ten in all (two rows of five) */
-export const GRID = [...PROJECTS.filter((p) => p.tier === "case"), ...["kuzara-green"].flatMap((s) => bySlug(s) ?? [])].slice(0, 10);
+/**
+ * Work grid: every case study, then a client brand, ten in all (two rows of five). Home keeps its own order, the
+ * one it had before /work/ was rearranged on 2026-11-29; the full list's order lives in data/projects.ts.
+ */
+const HOME = [
+  "armoriq-platform",
+  "shopstr",
+  "verbx",
+  "platform-design-system",
+  "social-content-tool",
+  "armortools",
+  "smile-share",
+  "impressions-of-japan",
+  "papersseum",
+  "kuzara-green",
+];
+export const GRID = HOME.flatMap((s) => bySlug(s) ?? []).slice(0, 10);
 
-/** Show case: the first five case studies, in array order */
-export const SHOWCASE = PROJECTS.filter((p) => p.tier === "case").slice(0, 5);
+/** Show case: the first five case studies of the home grid */
+export const SHOWCASE = GRID.filter((p) => p.tier === "case").slice(0, 5);
 
 const kinds = (p: Project) => p.kinds.map((k) => KINDS[k]).join(", ");
 const href = (base: string, p: Project) => `${base}work/${p.slug}/`;
