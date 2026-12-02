@@ -32,26 +32,82 @@ export function initClock() {
   return tick;
 }
 
-/** Videos play only while on screen, and not at all under reduced motion (the poster stays) */
+/**
+ * Videos play only while on screen, and not at all under reduced motion (the poster stays).
+ *
+ * Heavy videos opt into [data-defer] and carry their poster as data-poster, so the first page load fetches nothing
+ * for them, not even the still. Once the page has loaded and gone idle: on Save-Data or a 2g/3g connection they only
+ * get the poster; otherwise the file starts buffering one screen before the video arrives and plays like the rest.
+ */
 export function observeVideos(root: ParentNode) {
-  const videos = root.querySelectorAll<HTMLVideoElement>("video[data-autoplay]");
+  const videos = Array.from(root.querySelectorAll<HTMLVideoElement>("video[data-autoplay]"));
   if (!videos.length) return () => {};
-  if (reducedMotion()) {
-    videos.forEach((v) => (v.controls = true));
-    return () => {};
+  const deferred = videos.filter((v) => v.hasAttribute("data-defer"));
+  const eager = videos.filter((v) => !v.hasAttribute("data-defer"));
+  const showPoster = (v: HTMLVideoElement) => {
+    if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster;
+  };
+
+  let io: IntersectionObserver | null = null;
+  let near: IntersectionObserver | null = null;
+  let cancelled = false;
+  const reduced = reducedMotion();
+  if (reduced) eager.forEach((v) => (v.controls = true));
+  else {
+    io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) {
+            showPoster(v);
+            v.preload = "auto";
+            v.play().catch(() => {});
+          } else v.pause();
+        }
+      },
+      { rootMargin: "200px 0px" },
+    );
+    eager.forEach((v) => io!.observe(v));
   }
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        const v = e.target as HTMLVideoElement;
-        if (e.isIntersecting) {
+
+  const startDeferred = () => {
+    if (cancelled || !deferred.length) return;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const frugal = !!conn && (conn.saveData === true || /2g|3g/.test(conn.effectiveType ?? ""));
+    if (reduced || frugal) {
+      deferred.forEach((v) => {
+        showPoster(v);
+        if (reduced) v.controls = true;
+      });
+      return;
+    }
+    near = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const v = e.target as HTMLVideoElement;
+          near!.unobserve(v);
+          if (v.preload === "auto") continue; // already started by the play observer; load() would reset it
+          showPoster(v);
           v.preload = "auto";
-          v.play().catch(() => {});
-        } else v.pause();
-      }
-    },
-    { rootMargin: "200px 0px" },
-  );
-  videos.forEach((v) => io.observe(v));
-  return () => io.disconnect();
+          v.load();
+        }
+      },
+      { rootMargin: "100% 0px" },
+    );
+    deferred.forEach((v) => {
+      near!.observe(v);
+      io!.observe(v);
+    });
+  };
+  const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(startDeferred, { timeout: 1500 }) : setTimeout(startDeferred, 200));
+  if (document.readyState === "complete") idle();
+  else window.addEventListener("load", idle, { once: true });
+
+  return () => {
+    cancelled = true;
+    window.removeEventListener("load", idle);
+    io?.disconnect();
+    near?.disconnect();
+  };
 }

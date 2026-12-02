@@ -1,6 +1,6 @@
 export const SITE = {
   name: "Ashutosh Rana",
-  role: "Product designer",
+  role: "Founding product designer",
   url: "https://ashutoshdesigns.me",
   /* The public inbox, as on the old site */
   email: "ashutosh.designs0402@gmail.com",
@@ -14,7 +14,7 @@ export const SITE = {
   timeZone: "Asia/Kolkata",
   availability: "Taking on one freelance project for November",
   description:
-    "Ashutosh Rana, product designer. Design and frontend at ArmorIQ, lead product design at Ivish AI. Interfaces built for real data.",
+    "Ashutosh Rana, founding product designer for AI startups. Product, frontend and the systems that let a team ship without waiting on design.",
 };
 
 export const SOCIALS = [
@@ -45,17 +45,17 @@ export type Role = {
 export const EXPERIENCE: Role[] = [
   {
     org: "ArmorIQ",
-    title: "Design and frontend",
+    title: "Founding product designer",
     when: "Now",
-    note: "Security for AI agents. The platform, its design system and the internal tools.",
+    note: "Security for AI agents. The product, the frontend, and the design system and internal tools the team ships with.",
     current: true,
     projects: ["armoriq-platform", "platform-design-system", "social-content-tool", "armortools"],
   },
   {
     org: "Ivish AI",
-    title: "Lead product designer",
+    title: "Founding product designer",
     when: "Now",
-    note: "Multimodal translation across text, voice and video.",
+    note: "Multimodal translation across text, voice and video. Design across the mobile apps and the platform, on one component system.",
     current: true,
     projects: ["verbx"],
   },
@@ -74,11 +74,11 @@ export const EXPERIENCE: Role[] = [
     projects: ["kuzara-green", "impressions-of-japan"],
   },
   {
-    org: "Hackathons and side projects",
-    title: "Whatever the weekend needs",
+    org: "Independent",
+    title: "Side projects, made in public",
     when: "Since 2024",
-    note: "Built against a deadline. One of them won an award.",
-    projects: ["smile-share", "udte-bhawre", "dash"],
+    note: "A typeface, a shader system and AI companions that live in the taskbar.",
+    projects: ["pankti", "one-strip", "udte-bhawre"],
   },
 ];
 
@@ -86,7 +86,7 @@ export const EDUCATION = {
   org: "IIIT Jabalpur",
   title: "BTech, Design",
   when: "2024 - 2028",
-  note: "Second year. Runner-up at Hackbyte 4.0, out of 120+ teams.",
+  note: "Runner-up at Hackbyte 4.0, out of 120+ teams.",
 };
 
 export const PRINCIPLES = [
@@ -100,7 +100,7 @@ export const PRINCIPLES = [
   },
   {
     title: "Ship the system, not the screen",
-    body: "One good page is easy. The tenth page staying consistent is the job, so the output is tokens, primitives and rules that the next person can follow without me.",
+    body: "One good page is easy. The tenth page staying consistent is the job, so I hand over tokens, components and rules the team builds from without waiting on me.",
   },
 ] as const;
 
@@ -154,32 +154,65 @@ export const QUOTES: Quote[] = [
   },
 ];
 
-export type Skill = { name: string; sub: string; body: string; projects: string[] };
+/**
+ * One tile in a skill strip: a media key (still or clip) and, for raw captures, the padded card it sits in
+ * (rule 8 of the case-study rulebook). "grey" and "ink" are the site's surfaces; any other value is a brand colour.
+ */
+export type SkillTile = { file: string; alt: string; frame?: "grey" | "ink" | `#${string}` };
+export type Skill = { name: string; sub: string; body: string; tiles: SkillTile[] };
 
-/** Home, Skill(s): four rows, each backed by images. Entries are "slug:shot", picked so no shot repeats and the covers in Work are not shown again. */
+/**
+ * Home and About, Skill(s): four rows. Every tile has to prove the skill it sits under, so the rows show isolated
+ * components, boards and clips rather than full screens, which turn to noise at strip height. Covers shown in Work
+ * are not repeated here. Strip clips live in media/skills/ as small encodes (440 px tall) so the home page stays light.
+ */
 export const SKILLS: Skill[] = [
   {
     name: "Product design",
-    sub: "Flows, states, interface",
-    body: "From a rough brief to screens that hold up with real data. Flows first, then every state the happy path skips.",
-    projects: ["armoriq-platform:1", "shopstr:1", "verbx:1", "smile-share:1", "shopstr:4"],
+    sub: "Flows and edge cases",
+    body: "Flows first, then every state the demo skips: empty, held, failed, offline. Screens that still work when the data is real.",
+    tiles: [
+      { file: "skills/approval-held", alt: "ArmorIQ approval stack: a $184,000 wire held until a person approves it, then signed to the audit trail" },
+      { file: "skills/inbox-stack", alt: "ArmorIQ Tools sidebar inbox fanning out into the daily briefing and two held approvals" },
+      { file: "armoriq-platform/kill-intent", alt: "Kill switch options: pause for a minute, triage for 30 minutes, or contain until a human lifts it", frame: "ink" },
+      { file: "skills/navu-handover", alt: "Navu Kavacha handover flow across three phone screens", frame: "grey" },
+      { file: "papersseum/fj-states", alt: "Papersseum state machines mapped in FigJam", frame: "grey" },
+    ],
   },
   {
     name: "Design systems",
-    sub: "Tokens, components, rules",
-    body: "Tokens and primitives that work in Figma and in code, so the tenth page stays as consistent as the first.",
-    projects: ["platform-design-system:0", "social-content-tool:1", "verbx:3", "shopstr:2"],
+    sub: "Tokens, states, themes",
+    body: "Tokens and components that mean the same thing in Figma and in code, so new screens ship without a design review and the tenth page is as clean as the first.",
+    tiles: [
+      { file: "skills/ds-button", alt: "ArmorIQ Button morphing through its lifecycle on the system's own easing: rest, hover, pressed, pending with the spinner, settled with the tick, disabled, focus ring, then the secondary, danger and dangerSoft variants" },
+      { file: "skills/ds-themes", alt: "The Papersseum podium split down the middle: the light theme on the left, the dark theme on the right, the winning pixel bot inverting across the seam" },
+      { file: "skills/ds-banners", alt: "ArmorIQ Banner in its four tones: info, good, warn and bad" },
+      { file: "skills/ds-forms", alt: "ArmorIQ forms pattern, a slug error and the primary action, wiping between the light and dark themes" },
+      { file: "skills/ds-badges", alt: "ArmorIQ StatusBadge tones, Active, Pending, Revoked, Draft and View only, in light above dark" },
+    ],
   },
   {
-    name: "Frontend build",
-    sub: "React, TypeScript, motion",
-    body: "I build what I design, in React and TypeScript, so nothing gets lost between Figma and the repo.",
-    projects: ["dash:0", "udte-bhawre:0", "papersseum:0", "verbx:5"],
+    name: "Design engineering",
+    sub: "React, motion, shaders",
+    body: "I build what I design. Interactions, characters and shaders get tuned in the browser, where they actually run.",
+    tiles: [
+      { file: "skills/udte-states", alt: "Udte Bhawre character Bo cycling through twelve states, from hatching to returning" },
+      { file: "papersseum/clip-forge", alt: "Papersseum character forge building a pixel bot part by part", frame: "grey" },
+      { file: "skills/one-strip-palette", alt: "One Strip playground recolouring a live three.js loop by swapping its colour strip" },
+      { file: "skills/dash-sticky", alt: "DASH mobile buy box that stays in reach while the page scrolls", frame: "#f6c9b8" },
+      { file: "skills/sct-reroll", alt: "Social content tool rerolling one template into new layouts" },
+    ],
   },
   {
-    name: "Brand and web",
-    sub: "Identity, landing pages",
-    body: "Identities and marketing sites for founders. Fast to load, one clear message.",
-    projects: ["kuzara-green:1", "impressions-of-japan:1", "kuzara-green:4", "impressions-of-japan:4"],
+    name: "Brand and type",
+    sub: "Marks, type, characters",
+    body: "Marks, a typeface and a cast of characters. A brand should still be recognisable with the logo covered.",
+    tiles: [
+      { file: "skills/pankti-ramayana", alt: "Pankti set over a Mewar Ramayana painting" },
+      { file: "kuzara-green/b-mark", alt: "Kuzara Green mark on its construction grid beside the final K on lime" },
+      { file: "udte-bhawre/n-team", alt: "The Udte Bhawre crew: Bo, Pim, Tuck, Zip and Penny" },
+      { file: "pankti/p03", alt: "Pankti: one line in Devanagari and Latin, written with the same pen" },
+      { file: "impressions-of-japan/b-dark", alt: "Impressions of Japan dark edition cover" },
+    ],
   },
 ];
