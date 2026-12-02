@@ -5,6 +5,7 @@ import { mountHero } from "../sections/hero";
 import { mountScrambleHover } from "../sections/kit";
 import { mountShowcase } from "../sections/showcase";
 import { mountSkills } from "../sections/skills";
+import { mountSwaps } from "../sections/swap";
 import { mountTicker } from "../sections/ticker";
 import { mountVoices } from "../sections/voices";
 
@@ -20,6 +21,8 @@ export function mount(root: HTMLElement) {
     mountVoices(root),
     mountTicker(root),
     contact ? mountClosing(contact) : () => {},
+    /* The section heads get the hero name's face swap under the pointer */
+    ...Array.from(root.querySelectorAll<HTMLElement>("#hw-title, #sk-title"), (el) => mountSwaps(el).stop),
     ...Array.from(root.querySelectorAll<HTMLElement>(".hw, .sk, .cr, .wr, .tk"), (el) => mountScrambleHover(el)),
   ];
   return () => cleanups.forEach((fn) => fn());

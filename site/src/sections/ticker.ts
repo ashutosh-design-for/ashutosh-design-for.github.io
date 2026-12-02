@@ -1,19 +1,17 @@
-import { finePointer, gsap, reducedMotion } from "../core/motion";
-import { lenis } from "../core/scroll";
+import { gsap, reducedMotion } from "../core/motion";
 
 /** Resting drift, px per second */
 const SPEED = 28;
-/** Scroll velocity (px per frame, from Lenis) to drift speed. Scrolling down pushes the rail forward. */
-const SCROLL_GAIN = 9;
-/** How quickly the drift settles back to SPEED, per second; higher is snappier */
+/** How quickly the drift settles back to SPEED after a flick or a keyboard hold, per second; higher is snappier */
 const SETTLE = 2.4;
 /** A pointer must travel this far before a press becomes a drag (and the tile's click is cancelled) */
 const DRAG_PX = 6;
 
 /**
- * Playground ticker: two identical tracks drift left forever as one flat strip. Scrolling adds speed, hovering
- * eases it to a stop, dragging scrubs it with a flick on release. Runs only while on screen. Reduced motion
- * keeps the plain scrollable row from the stylesheet.
+ * Playground ticker: two identical tracks drift left forever as one flat strip at one speed. Page scroll and
+ * hover never change it; dragging scrubs it with a flick on release. Keyboard focus inside the rail eases it to a stop
+ * so a focused tile holds still (WCAG 2.2.2). Runs only while on screen. Reduced motion keeps the plain
+ * scrollable row from the stylesheet.
  */
 export function mountTicker(root: ParentNode): () => void {
   const rail = root.querySelector<HTMLElement>("[data-tk-rail]");
@@ -29,7 +27,8 @@ export function mountTicker(root: ParentNode): () => void {
 
   let x = 0;
   let speed = SPEED;
-  let hover = false;
+  /* Keyboard focus inside the rail; the pointer never pauses it */
+  let held = false;
   let drag: { id: number; last: number; t: number; v: number; moved: boolean } | null = null;
 
   const render = () => {
@@ -40,7 +39,7 @@ export function mountTicker(root: ParentNode): () => void {
   const tick = (_t: number, deltaMs: number) => {
     const dt = Math.min(deltaMs, 64) / 1000;
     if (!drag) {
-      const target = hover ? 0 : SPEED + (lenis?.velocity ?? 0) * SCROLL_GAIN;
+      const target = held ? 0 : SPEED;
       speed += (target - speed) * Math.min(1, dt * SETTLE);
       x += speed * dt;
     }
@@ -70,9 +69,6 @@ export function mountTicker(root: ParentNode): () => void {
   ro.observe(rail);
   render();
 
-  const fine = finePointer();
-  const onEnter = () => (hover = fine);
-  const onLeave = () => (hover = false);
   const onDown = (e: PointerEvent) => {
     if (e.button !== 0) return;
     drag = { id: e.pointerId, last: e.clientX, t: performance.now(), v: 0, moved: false };
@@ -105,12 +101,11 @@ export function mountTicker(root: ParentNode): () => void {
     drag = null;
   };
   const stopClick = (c: Event) => c.preventDefault();
-  const onFocus = () => (hover = true);
+  const onFocus = () => (held = true);
+  const onBlur = () => (held = false);
   const noNativeDrag = (e: DragEvent) => e.preventDefault();
-  rail.addEventListener("pointerenter", onEnter);
-  rail.addEventListener("pointerleave", onLeave);
   rail.addEventListener("focusin", onFocus);
-  rail.addEventListener("focusout", onLeave);
+  rail.addEventListener("focusout", onBlur);
   rail.addEventListener("pointerdown", onDown);
   rail.addEventListener("pointermove", onMove);
   rail.addEventListener("pointerup", onUp);
@@ -122,10 +117,8 @@ export function mountTicker(root: ParentNode): () => void {
     io.disconnect();
     ro.disconnect();
     document.removeEventListener("visibilitychange", sync);
-    rail.removeEventListener("pointerenter", onEnter);
-    rail.removeEventListener("pointerleave", onLeave);
     rail.removeEventListener("focusin", onFocus);
-    rail.removeEventListener("focusout", onLeave);
+    rail.removeEventListener("focusout", onBlur);
     rail.removeEventListener("pointerdown", onDown);
     rail.removeEventListener("pointermove", onMove);
     rail.removeEventListener("pointerup", onUp);

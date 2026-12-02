@@ -19,8 +19,10 @@
 }
 .hero__fit {
   grid-column: 4 / 10;
-  /* --hero-fs is set by JS so the lockup spans these six columns exactly */
-  font-size: var(--hero-fs, calc(9.4 * var(--vw)));
+  /* 86% of the six columns, centred: --hero-fs is set by JS so the lockup spans this box exactly */
+  justify-self: center;
+  width: 86%;
+  font-size: var(--hero-fs, calc(8.1 * var(--vw)));
 }
 .hero__fit,
 .hero__fit * {
@@ -137,8 +139,10 @@
   }
 }
 @media (max-width: 767px) {
+  /* Phones keep the full-bleed lockup */
   .hero__fit {
     grid-column: 1 / -1;
+    width: 100%;
   }
   .hero__intro {
     grid-column: 1 / -1;
@@ -336,15 +340,34 @@
   gap: calc(var(--gap) * 0.5);
 }
 .sk__img {
+  position: relative;
   flex: none;
   height: var(--sk-h);
   overflow: hidden;
   background: var(--paper-2);
 }
-.sk__img img {
+/* An inset hairline over every tile, so a near-white capture (a live component on its docs stage) still has an edge */
+.sk__img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px var(--line);
+  pointer-events: none;
+}
+.sk__img img,
+.sk__img video {
   display: block;
   width: auto;
   height: 100%;
+}
+/* Raw captures sit in a padded card so the component reads at strip height: grey by default, ink or a brand colour for contrast */
+.sk__img--frame {
+  box-sizing: border-box;
+  padding: calc(var(--sk-h) * 0.11);
+  background: var(--sk-frame, var(--paper-2));
+}
+.sk__img--ink {
+  --sk-frame: #0f0f0e;
 }
 .sk__body {
   max-width: 30ch;
@@ -371,7 +394,7 @@
   letter-spacing: var(--track-display);
 }
 
-/* Credits: the ink panel and the halftone collage, half and half */
+/* Credits: the ink panel and the lens reel, half and half */
 .cr {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -414,38 +437,18 @@
 .cr__tag {
   color: var(--mute);
 }
-.cr__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-content: center;
-  gap: var(--gap);
-  padding: var(--gap);
-  overflow: hidden;
-}
-.cr__tile {
+/* The reel is 4:5 and so is a half-width, full-height column at common desktop sizes, so cover crops almost nothing */
+.cr__reel {
   position: relative;
-  aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: var(--paper-2);
 }
-.cr__tile img {
+.cr__vid {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.35) brightness(1.1);
-}
-/* A dot screen over a high-contrast grey image reads as halftone print */
-.cr__tile::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, transparent 0 36%, var(--paper) 44%) 0 0 / 5px 5px;
-}
-.cr__tile--hero img {
-  filter: none;
-}
-.cr__tile--hero::after {
-  display: none;
+  object-position: 50% 45%;
 }
 
 /* The stack: What I do sticks and fills the frame, Credits sticks over it, the gap gives the ink panel a screen of
@@ -472,61 +475,37 @@
   }
 }
 
-/* Show case: pinned on desktop (sections/showcase.ts); a plain list below 1024px or with reduced motion */
+/* Show case: the tag chain in a window that opens as the section scrolls in (sections/showcase.ts). Never pinned.
+   The stage is a full screen on desktop and 4:5 on a phone, where a full screen would crop the tags at the sides. */
 .sc {
   position: relative;
   margin-top: var(--section-y-lg);
+  /* The background baked into the video, so the window already reads as a card on the white page before the
+     poster arrives */
+  --sc-film: #f1f1f1;
 }
-.sc__pin {
+.sc__mk {
   display: none;
+  margin-bottom: calc(var(--gap) * 2);
+  color: var(--mute);
 }
-.sc__mobile {
-  display: block;
-}
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .sc__pin {
-    position: relative;
-    display: block;
-    height: 100vh;
-    height: 100svh;
-    overflow: hidden;
-  }
-  .sc__mobile {
-    display: none;
-  }
+.sc__stage {
+  position: relative;
+  height: min(100vh, 125vw);
+  height: min(100svh, 125vw);
+  overflow: hidden;
 }
 .sc__frame {
   position: absolute;
   inset: 0;
-  display: block;
+  background: var(--sc-film);
   clip-path: inset(30% 35% 30% 35% round 12px);
 }
-.sc__slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity var(--dur-m) var(--ease-out);
-}
-.sc__slide.is-on {
-  opacity: 1;
-}
-.sc__slide img {
+.sc__vid {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-/* Darker at the top (index) and bottom (caption) so the type holds on any screenshot */
-.sc__shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--ink) 55%, transparent) 0%,
-    color-mix(in srgb, var(--ink) 18%, transparent) 32%,
-    color-mix(in srgb, var(--ink) 18%, transparent) 62%,
-    color-mix(in srgb, var(--ink) 72%, transparent) 100%
-  );
-  opacity: 0;
 }
 .sc__word {
   position: absolute;
@@ -545,94 +524,17 @@
 .sc__word--r {
   left: calc(65% + var(--gap));
 }
-.sc__cap {
-  position: absolute;
-  left: var(--gutter);
-  right: var(--gutter);
-  bottom: var(--edge-x);
-  z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  column-gap: var(--gap);
-  align-items: baseline;
-  color: var(--paper);
-  opacity: 0;
-  pointer-events: none;
-}
-.sc__n {
-  grid-column: 1 / 2;
-}
-.sc__name {
-  grid-column: 2 / 7;
-  font-size: var(--t-h3);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-.sc__kind {
-  grid-column: 7 / 11;
-  font-size: var(--t-md);
-  letter-spacing: -0.015em;
-}
-.sc__year {
-  grid-column: 12 / 13;
-  justify-self: end;
-}
-.sc__index {
-  position: absolute;
-  top: calc(var(--edge-x) * 4);
-  right: var(--gutter);
-  z-index: 2;
-  display: grid;
-  gap: 0.4em;
-  padding: 0;
-  list-style: none;
-  color: var(--paper);
-  font-size: var(--t-sm);
-  text-align: right;
-  opacity: 0;
-  pointer-events: none;
-}
-.sc__i {
-  opacity: 0.45;
-  transition: opacity var(--dur-s) var(--ease-out);
-}
-.sc__i.is-on {
-  opacity: 1;
-}
-.sc__mk {
-  margin-bottom: calc(var(--gap) * 2);
-  color: var(--mute);
-}
-.sc__list {
-  display: grid;
-  gap: calc(var(--gap) * 3);
-  padding: 0;
-  list-style: none;
-}
-.sc__clink {
-  display: grid;
-  gap: 0.8em;
-}
-.sc__cmedia {
-  display: block;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: var(--paper-2);
-}
-.sc__cmedia img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.sc__ccap {
-  display: grid;
-  gap: 0.3em;
-}
-.sc__cname {
-  font-size: var(--t-md);
-  font-weight: 500;
-  letter-spacing: -0.02em;
+/* Reduced motion: the window starts open, the words give way to a plain label above it */
+@media (prefers-reduced-motion: reduce) {
+  .sc__mk {
+    display: block;
+  }
+  .sc__frame {
+    clip-path: none;
+  }
+  .sc__word {
+    display: none;
+  }
 }
 
 /* Writing: the posts as indexed rows */
@@ -1025,6 +927,11 @@ a.wr__link:is(:hover, :focus-visible) .wr__img img {
   .cr__ink {
     min-height: 70vh;
     min-height: 70svh;
+  }
+  .cr__reel {
+    aspect-ratio: 4 / 5;
+    max-height: 88vh;
+    max-height: 88svh;
   }
   .wr__main {
     grid-column: 4 / 11;

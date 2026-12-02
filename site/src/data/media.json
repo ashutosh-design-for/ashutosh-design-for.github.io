@@ -733,6 +733,18 @@
   "w": 2000,
   "h": 1500
  },
+ "about/day": {
+  "w": 1800,
+  "h": 1200
+ },
+ "about/night": {
+  "w": 1800,
+  "h": 1200
+ },
+ "about/riverside": {
+  "w": 1280,
+  "h": 1600
+ },
  "me/night": {
   "w": 1800,
   "h": 1200
@@ -1430,6 +1442,21 @@
   "h": 1080,
   "video": true
  },
+ "play/inbox-stack": {
+  "w": 1080,
+  "h": 1080,
+  "video": true
+ },
+ "play/inty-gate": {
+  "w": 1440,
+  "h": 810,
+  "video": true
+ },
+ "play/inty-states": {
+  "w": 1440,
+  "h": 810,
+  "video": true
+ },
  "play/irtiqa": {
   "w": 2000,
   "h": 2781
@@ -1437,6 +1464,21 @@
  "play/mems": {
   "w": 1785,
   "h": 2757
+ },
+ "play/one-strip-layers": {
+  "w": 1080,
+  "h": 1350,
+  "video": true
+ },
+ "play/one-strip-palette": {
+  "w": 1080,
+  "h": 1350,
+  "video": true
+ },
+ "play/one-strip-phones": {
+  "w": 1080,
+  "h": 1350,
+  "video": true
  },
  "play/open-mic": {
   "w": 1785,
@@ -1453,6 +1495,26 @@
  "play/orbita": {
   "w": 2000,
   "h": 1333
+ },
+ "play/pankti-nib": {
+  "w": 1080,
+  "h": 1350,
+  "video": true
+ },
+ "play/pankti-ramayana": {
+  "w": 1400,
+  "h": 840,
+  "video": true
+ },
+ "play/papersseum-riders": {
+  "w": 1440,
+  "h": 810,
+  "video": true
+ },
+ "play/papersseum-states": {
+  "w": 1080,
+  "h": 1350,
+  "video": true
  },
  "play/project-card": {
   "w": 1920,
@@ -1655,6 +1717,68 @@
  "shopstr/s-wallet": {
   "w": 1800,
   "h": 1125
+ },
+ "skills/approval-held": {
+  "w": 702,
+  "h": 440,
+  "video": true
+ },
+ "skills/dash-sticky": {
+  "w": 382,
+  "h": 440,
+  "video": true
+ },
+ "skills/ds-badges": {
+  "w": 1440,
+  "h": 544
+ },
+ "skills/ds-banners": {
+  "w": 1400,
+  "h": 848
+ },
+ "skills/ds-button": {
+  "w": 960,
+  "h": 440,
+  "video": true
+ },
+ "skills/ds-forms": {
+  "w": 772,
+  "h": 440,
+  "video": true
+ },
+ "skills/ds-themes": {
+  "w": 1200,
+  "h": 750
+ },
+ "skills/inbox-stack": {
+  "w": 440,
+  "h": 440,
+  "video": true
+ },
+ "skills/navu-handover": {
+  "w": 588,
+  "h": 440,
+  "video": true
+ },
+ "skills/one-strip-palette": {
+  "w": 352,
+  "h": 440,
+  "video": true
+ },
+ "skills/pankti-ramayana": {
+  "w": 734,
+  "h": 440,
+  "video": true
+ },
+ "skills/sct-reroll": {
+  "w": 456,
+  "h": 440,
+  "video": true
+ },
+ "skills/udte-states": {
+  "w": 782,
+  "h": 440,
+  "video": true
  },
  "smile-share/01": {
   "w": 2000,

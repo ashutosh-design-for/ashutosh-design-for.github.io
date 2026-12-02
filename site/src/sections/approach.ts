@@ -3,7 +3,7 @@ import { gsap, reducedMotion } from "../core/motion";
 /**
  * The middle of the home page, all scroll-linked:
  * - What I do: the statement's words fill from faint to full as it scrolls through the viewport.
- * - The stack (desktop): What I do and Credits are sticky (styles/home.css). The collage column rises over the
+ * - The stack (desktop): What I do and Credits are sticky (styles/home.css). The reel column rises over the
  *   statement first; once Credits reaches the top, the ink column rises into the empty half over one screen of
  *   scroll (the stack's gap).
  * Reduced motion and phones keep plain flow with everything at rest.
@@ -45,14 +45,6 @@ export function mountApproach(root: HTMLElement): () => void {
         },
       ),
     );
-  }
-  const grid = root.querySelector<HTMLElement>("[data-cr-grid]");
-  if (grid) {
-    const tiles = Array.from(grid.querySelectorAll<HTMLElement>(".cr__tile"));
-    const st = stacked
-      ? { trigger: stk, start: () => `top+=${crTop()} bottom`, end: () => `top+=${crTop() + gap!.offsetHeight} top`, scrub: true }
-      : { trigger: grid, start: "top bottom", end: "bottom top", scrub: true };
-    tweens.push(gsap.fromTo(tiles, { yPercent: (i: number) => 18 + (i % 3) * 10 }, { yPercent: (i: number) => -8 - (i % 3) * 6, ease: "none", scrollTrigger: st }));
   }
 
   return () => {

@@ -1,5 +1,5 @@
 import { INTRO, KINDS, PLAY, PROJECTS, QUOTES, SITE, SKILLS, SOCIALS, WRITING, bySlug, type Project } from "../content";
-import { esc, mediaInfo, mediaTag, mediaUrl, pad2, roll } from "../lib/html";
+import { esc, hasVideo, mediaInfo, mediaTag, mediaUrl, pad2, roll } from "../lib/html";
 
 /** Portraits in the slot between the two lines of the name. One for now (static); raise it to bring the cycle back */
 export const PHOTO_COUNT = 1;
@@ -95,7 +95,7 @@ function work(base: string) {
   return `
 <section class="hw page-x" id="work" data-section="work" aria-labelledby="hw-title">
   <header class="hw__head">
-    <h2 class="hh__t hw__title" id="hw-title"><span class="mask"><span class="mask__in" data-reveal="rise">Selected <em>work</em></span></span><sup class="label hw__count">[${pad2(GRID.length)}]</sup></h2>
+    <h2 class="hh__t hw__title" id="hw-title"><span class="mask"><span class="mask__in" data-reveal="rise"><span data-swap data-radius="110">Selected</span> <em data-swap data-radius="110">work</em></span></span><sup class="label hw__count">[${pad2(GRID.length)}]</sup></h2>
     ${action(`${base}work/`, `View all ${PROJECTS.length}`)}
   </header>
   <ol class="hw__grid">${cards}
@@ -107,12 +107,12 @@ function work(base: string) {
 export function skills(base: string, more = true) {
   const rows = SKILLS.map((s, i) => {
     const id = `sk-${i + 1}`;
-    const imgs = s.projects
-      .map((entry, j) => {
-        const [slug, n] = entry.split(":");
-        const p = bySlug(slug);
-        const shot = p?.shots[Number(n)] ?? p?.shots[0];
-        return shot ? `<span class="sk__img" data-reveal="up" data-delay="${(0.1 + j * 0.06).toFixed(2)}">${still(base, shot.file, shot.alt)}</span>` : "";
+    const imgs = s.tiles
+      .map((t, j) => {
+        const media = hasVideo(t.file) ? mediaTag(base, t.file, t.alt, { small: true }) : still(base, t.file, t.alt);
+        const frame = !t.frame ? "" : t.frame.startsWith("#") ? " sk__img--frame" : ` sk__img--frame sk__img--${t.frame}`;
+        const style = t.frame?.startsWith("#") ? ` style="--sk-frame: ${t.frame}"` : "";
+        return `<span class="sk__img${frame}"${style} data-reveal="up" data-delay="${(0.1 + j * 0.06).toFixed(2)}">${media}</span>`;
       })
       .join("");
     return `
@@ -138,7 +138,7 @@ export function skills(base: string, more = true) {
   return `
 <section class="sk page-x" data-section="skills" aria-labelledby="sk-title">
   <header class="hw__head">
-    <h2 class="hh__t" id="sk-title"><span class="mask"><span class="mask__in" data-reveal="rise">Skill<em>(s)</em></span></span></h2>
+    <h2 class="hh__t" id="sk-title"><span class="mask"><span class="mask__in" data-reveal="rise"><span data-swap data-radius="110">Skill</span><em data-swap data-radius="110">(s)</em></span></span></h2>
     ${more ? action(`${base}about/`, "About me") : ""}
   </header>
   <ol class="sk__rows">${rows}
@@ -147,7 +147,7 @@ export function skills(base: string, more = true) {
 }
 
 /** The words in [brackets] are set in the serif italic accent */
-const STATEMENT = "I'm a [product designer who writes the frontend] for teams building with AI. I read the codebase before I open Figma, design every state the demo skips and ship the system, not just the screen.";
+const STATEMENT = "I design the product and [build it myself.] What stays behind is the [system underneath:] the tokens, tools and rules a team keeps shipping with, long after the launch.";
 
 /** What I do: one statement that fills in word by word as it scrolls past (sections/approach.ts) */
 function approach() {
@@ -174,20 +174,37 @@ function approach() {
 </section>`;
 }
 
-/** Credits: an ink panel with the sign-off lines beside a halftone collage of the work, one piece in colour */
+/* The lens reel: a seamless 35s loop of the work wall, made in the Showcase studio.
+   Phones get a 544px cut (about 2 MB), everyone else 1080px (4.5 to 6.5 MB). AV1 for Chrome and Firefox, HEVC for
+   Safari without AV1 hardware, H.264 for anything older. Every file is faststart, so it plays while it downloads.
+   The reel is deferred (core/ambient.ts): nothing here is fetched until the page has loaded and it is a screen away. */
+export const REEL = "reel/lens-reel";
+/* The tag chain: a seamless 31s loop of project images and photographs on one rigid strip, also from the studio.
+   Same encode ladder and the same deferred loading; phones get the 1280px cut (about 1.5 MB). */
+export const TAG_CHAIN = "reel/tag-chain";
+export function reelSources(base: string, key = REEL) {
+  const phone = 'media="(max-width: 767px)"';
+  const av1 = 'type="video/mp4; codecs=av01.0.08M.08"';
+  const hevc = 'type="video/mp4; codecs=hvc1.1.6.L120.90"';
+  return [
+    `<source ${phone} src="${mediaUrl(base, `${key}-av1`, "mp4", true)}" ${av1}>`,
+    `<source ${phone} src="${mediaUrl(base, `${key}-hevc`, "mp4", true)}" ${hevc}>`,
+    `<source ${phone} src="${mediaUrl(base, key, "mp4", true)}" type="video/mp4">`,
+    `<source src="${mediaUrl(base, `${key}-av1`, "mp4")}" ${av1}>`,
+    `<source src="${mediaUrl(base, `${key}-hevc`, "mp4")}" ${hevc}>`,
+    `<source src="${mediaUrl(base, key, "mp4")}" type="video/mp4">`,
+  ].join("");
+}
+
+/** Credits: an ink panel with the sign-off lines beside the lens reel */
 function credits(base: string) {
-  const pool = PLAY.slice(0, 8);
-  const center = PROJECTS[0];
-  const tiles = pool
-    .map((p, i) => (i === 4 ? `<span class="cr__tile cr__tile--hero">${still(base, center.shots[0].file, "")}</span>` : "") + `<span class="cr__tile">${still(base, p.file, "")}</span>`)
-    .join("");
   return `
 <section class="cr" data-section="credits" aria-label="Credits">
   <div class="cr__ink tone-ink" data-chrome-tone="ink" data-cr-ink>
     <p class="cr__lines">
       <span>Ash<span class="cr__bar" aria-hidden="true"></span>Product design</span>
       <span>${new Date().getFullYear()}</span>
-      <span>Design and frontend</span>
+      <span>Design, frontend, systems</span>
       <span>${esc(SITE.location)}</span>
     </p>
     <div class="cr__foot">
@@ -195,12 +212,14 @@ function credits(base: string) {
       ${action(`${base}about/`, "About me")}
     </div>
   </div>
-  <div class="cr__grid tone-ink" data-chrome-tone="ink" aria-hidden="true" data-cr-grid>${tiles}</div>
+  <div class="cr__reel tone-ink" data-chrome-tone="ink">
+    <video class="cr__vid" width="1080" height="1350" data-poster="${mediaUrl(base, REEL)}" muted loop playsinline preload="none" data-autoplay data-defer aria-label="A glass lens moves across a wall of my projects and zooms into each one">${reelSources(base)}</video>
+  </div>
 </section>`;
 }
 
 /**
- * What I do and Credits share one stack (sections/approach.ts): What I do sticks, the Credits collage rises over
+ * What I do and Credits share one stack (sections/approach.ts): What I do sticks, the Credits reel rises over
  * it, the ink panel follows over the gap, then the page scrolls on.
  */
 function stack(base: string) {
@@ -210,42 +229,22 @@ function stack(base: string) {
 </div>`;
 }
 
-/** Show case: a window that grows to full bleed, then steps through five case studies (sections/showcase.ts) */
+/**
+ * Show case: the tag chain in a window that opens to full bleed as the section scrolls into place, with "Show" and
+ * "case" parting along its edges (sections/showcase.ts). The page never pins; the scroll only drives the opening.
+ * The window has no link: the loop mixes case studies with photographs, so no single case owns it.
+ */
 function showcase(base: string) {
-  const slides = SHOWCASE.map(
-    (p, i) =>
-      `<span class="sc__slide${i ? "" : " is-on"}" data-sc-slide data-href="${href(base, p)}" data-name="${esc(p.name)}" data-kind="${esc(kinds(p))}" data-year="${esc(p.year)}">${still(base, p.shots[0].file, p.shots[0].alt, { small: false })}</span>`,
-  ).join("");
-  const index = SHOWCASE.map((p, i) => `<li class="sc__i${i ? "" : " is-on"}" data-sc-i>${esc(p.name)}</li>`).join("");
-  const first = SHOWCASE[0];
-  const list = SHOWCASE.map(
-    (p, i) => `
-      <li class="sc__card" data-reveal="up">
-        <a class="sc__clink" href="${href(base, p)}" data-cursor="media" data-cursor-label="Open case">
-          <span class="sc__cmedia">${still(base, p.shots[0].file, p.shots[0].alt)}</span>
-          <span class="sc__ccap"><span class="label">${pad2(i + 1)}</span><span class="sc__cname">${esc(p.name)}</span><span class="label">${esc(kinds(p))}, ${esc(p.year)}</span></span>
-        </a>
-      </li>`,
-  ).join("");
   return `
 <section class="sc" data-section="showcase" aria-labelledby="sc-title">
   <h2 class="sr-only" id="sc-title">Show case</h2>
-  <div class="sc__pin" data-sc-pin>
-    <a class="sc__frame" href="${href(base, first)}" data-sc-frame data-chrome-skip data-cursor="media" data-cursor-label="Open case" aria-label="Open case: ${esc(first.name)}">${slides}<span class="sc__shade" aria-hidden="true"></span></a>
+  <p class="label sc__mk page-x" aria-hidden="true">Show case</p>
+  <div class="sc__stage" data-sc-stage>
+    <div class="sc__frame" data-sc-frame data-chrome-skip>
+      <video class="sc__vid" width="1920" height="1080" data-poster="${mediaUrl(base, TAG_CHAIN)}" muted loop playsinline preload="none" data-autoplay data-defer aria-label="Project images and photographs on one strip of square tags, stepping up one at a time, then curling into a ring">${reelSources(base, TAG_CHAIN)}</video>
+    </div>
     <p class="sc__word sc__word--l" aria-hidden="true" data-sc-l>Show</p>
     <p class="sc__word sc__word--r" aria-hidden="true" data-sc-r><em>case</em></p>
-    <div class="sc__cap" data-sc-cap aria-live="polite">
-      <span class="label sc__n" data-sc-n>01</span>
-      <span class="sc__name" data-sc-name>${esc(first.name)}</span>
-      <span class="sc__kind" data-sc-kind>${esc(kinds(first))}</span>
-      <span class="label sc__year" data-sc-year>${esc(first.year)}</span>
-    </div>
-    <ol class="sc__index" aria-hidden="true" data-sc-index>${index}</ol>
-  </div>
-  <div class="sc__mobile page-x">
-    <p class="label sc__mk">Show case</p>
-    <ol class="sc__list">${list}
-    </ol>
   </div>
 </section>`;
 }

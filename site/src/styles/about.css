@@ -1,5 +1,14 @@
-/* About page, after vedantjamwal.com/about: one line on ink, how I work with the photos, experience rows, then the
-   home page's Skill(s) section (styles/home.css). */
+/* About. One sans family, every word at body size or bigger, the case page's 15vw side margins. Scroll-linked
+   moments live in views/about.ts; without motion everything here sits in plain flow. Photos are the three graded ones
+   in media/about/, and the ask carries the lens reel from the home page. */
+
+.about {
+  /* The case page margin: 15vw, growing past --max so the column stays centred */
+  --abt-x: max(calc(15 * var(--vw)), calc((100vw - var(--max)) / 2 + 15 * var(--vw)));
+  --abt-y: clamp(120px, calc(12 * var(--vw)), 200px);
+  --abt-body: max(17px, calc(1.25 * var(--vw)));
+  --abt-r: clamp(12px, calc(1.2 * var(--vw)), 20px);
+}
 
 /* Hero: a full screen of ink, the line centred, labels in the corners */
 .abt-hero {
@@ -31,135 +40,427 @@
   color: var(--mute);
 }
 
-/* How I work: two short paragraphs from the half column, then the photos, then where I come from */
-.abt-how,
-.abt-exp {
-  padding-block: var(--section-y-lg) 0;
+/* Shared */
+.abt-x {
+  padding-inline: var(--abt-x);
 }
-.abt-how__cols,
-.abt-how__photos,
-.abt-exp__row {
-  display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  column-gap: var(--gap);
+.abt-t {
+  max-width: 14ch;
+  margin-bottom: clamp(48px, calc(5 * var(--vw)), 88px);
+  font-size: var(--t-h2);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--track-display);
 }
-.abt-how__col:first-child {
-  grid-column: 7 / 10;
-}
-.abt-how__col:last-child {
-  grid-column: 10 / 13;
-}
-.abt-how__k {
-  margin-bottom: 1em;
-  color: var(--mute);
-}
-.abt-how__p {
-  max-width: 34ch;
+.abt-p {
+  max-width: 30em;
+  font-size: var(--abt-body);
+  line-height: 1.6;
   color: var(--ink-2);
+  text-wrap: pretty;
 }
-.abt-how__photos {
-  row-gap: var(--gap);
-  margin-top: calc(var(--gap) * 6);
-}
-.abt-how__ph {
+.about figure {
   margin: 0;
-  overflow: hidden;
-  background: var(--paper-2);
 }
-.abt-how__ph img,
-.abt-how__ph video {
+.about figure img {
   display: block;
+  object-position: 45% 50%;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.abt-how__ph--a,
-.abt-how__ph--b {
-  aspect-ratio: 4 / 5;
-}
-.abt-how__ph--a {
-  grid-column: 1 / 7;
-}
-.abt-how__ph--b {
-  grid-column: 7 / 13;
-}
-.abt-how__ph--c {
-  grid-column: 1 / -1;
-  aspect-ratio: 16 / 9;
-}
-.abt-how__note {
-  max-width: 30ch;
-  margin: calc(var(--gap) * 3) 0 0 calc(50% + var(--gap) / 2);
-  font-size: var(--t-md);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  background: var(--paper-2);
 }
 
-/* Experience: hairline rows, the role from the half column, the company and the dates as labels */
-.abt-exp__rows {
+/* 1. Intro: one sentence just under the page's h2 size, with the portrait pill set into the line */
+.abt-intro {
+  padding-top: var(--abt-y);
+}
+.abt-intro__t {
+  max-width: 17em;
+  font-size: max(34px, calc(4.4 * var(--vw)));
+  text-wrap: balance;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.abt-pill {
+  display: inline-block;
+  width: 1.9em;
+  height: 0.8em;
+  margin-inline: 0.02em;
+  border-radius: 999px;
+  overflow: hidden;
+  vertical-align: -0.04em;
+}
+.abt-pill img {
+  display: block;
+  width: 1.9em;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+
+/* 2. Now / Since 2020. Flow by default; .is-live (views/about.ts) makes the section tall and holds the stage */
+.abt-dn {
+  margin-top: var(--abt-y);
+}
+.abt-dn__stage {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: 48px;
+  align-items: center;
+}
+.abt-dn__txt {
+  grid-column: 1 / 6;
+  display: grid;
+  row-gap: 64px;
+  padding-right: calc(var(--gap) * 1.5);
+}
+.abt-dn__w {
+  margin-bottom: 0.45em;
+  font-size: var(--t-h2);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--track-display);
+}
+.abt-dn__media {
+  grid-column: 6 / -1;
+  display: grid;
+  row-gap: var(--gap);
+}
+.abt-dn__ph {
+  aspect-ratio: 1 / 1;
+  max-height: calc(100svh - var(--edge-x) * 8);
+  justify-self: end;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--abt-r);
+}
+.abt-dn.is-live {
+  height: 280vh;
+  height: 280svh;
+}
+.abt-dn.is-live .abt-dn__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+}
+.abt-dn.is-live .abt-dn__item,
+.abt-dn.is-live .abt-dn__ph {
+  grid-area: 1 / 1;
+}
+
+/* 3. Portrait beside three oversized facts */
+.abt-me {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  padding-top: var(--abt-y);
+}
+.abt-me__ph {
+  grid-column: 1 / 7;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--abt-r);
+}
+.abt-me__plx {
+  position: relative;
+  height: 100%;
+}
+.abt-me__plx img {
+  position: absolute;
+  top: -6%;
+  left: 0;
+  height: 112%;
+}
+.abt-facts {
+  grid-column: 8 / -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 0;
+  list-style: none;
+}
+.abt-fact {
+  display: grid;
+  gap: 0.5em;
+  padding-top: 20px;
   border-top: 1px solid var(--faint);
 }
-.abt-exp__row {
-  align-items: baseline;
-  padding-block: calc(var(--gap) * 1.1);
+.abt-fact__v {
+  font-size: var(--t-xl);
+  font-weight: 500;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
 }
-.abt-exp__role {
-  grid-column: 7 / 10;
+.abt-fact__l {
+  font-size: var(--abt-body);
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+/* 4. What a team gets: full-height cards, sticky and offset so each one stacks over the last */
+.abt-gets {
+  padding-top: var(--abt-y);
+}
+.abt-cards {
+  padding: 0;
+  list-style: none;
+}
+.abt-card {
+  position: sticky;
+  top: calc(var(--edge-x) * 4 + var(--i) * 28px);
+  height: 72vh;
+  height: 72svh;
+  min-height: 460px;
+  margin-bottom: 10vh;
+}
+.abt-card:last-child {
+  margin-bottom: 0;
+}
+.abt-card__in {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr auto;
+  column-gap: var(--gap);
+  height: 100%;
+  padding: clamp(28px, calc(3.2 * var(--vw)), 56px);
+  border-radius: var(--abt-r);
+  transform-origin: 50% 0;
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.abt-card--2 .abt-card__in {
+  --ink: #ffffff;
+  --ink-2: #c8c8c8;
+  --mute: rgba(255, 255, 255, 0.5);
+  background: #0f0f0e;
+}
+.abt-card--3 .abt-card__in {
+  --ink: #ffffff;
+  --ink-2: rgba(255, 255, 255, 0.84);
+  --mute: rgba(255, 255, 255, 0.6);
+  background: #2c33f5;
+}
+.abt-card__n {
+  grid-column: 1 / -1;
+  font-size: var(--t-xl);
+  font-weight: 500;
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+  color: var(--mute);
+}
+.abt-card__t {
+  grid-row: 3;
+  grid-column: 1 / 8;
+  max-width: 13ch;
+  font-size: var(--t-h2);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--track-display);
+}
+.abt-card__p {
+  grid-row: 3;
+  grid-column: 9 / -1;
+  align-self: end;
+  font-size: var(--abt-body);
+  line-height: 1.55;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* 5. Where I've worked: the company big on the left, what the job was in the middle, the years on the right */
+.abt-exp {
+  padding-top: var(--abt-y);
+}
+.abt-jobs {
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--faint);
+}
+.abt-job {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: baseline;
+  padding-block: clamp(28px, calc(2.8 * var(--vw)), 48px);
+  border-bottom: 1px solid var(--faint);
+}
+.abt-job__org {
+  grid-column: 1 / 7;
+  font-size: var(--t-lg);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.abt-job__body {
+  grid-column: 7 / 11;
+  font-size: var(--abt-body);
+  line-height: 1.5;
+}
+.abt-job__role {
   font-weight: 500;
 }
-.abt-exp__org {
-  grid-column: 10 / 12;
+.abt-job__note {
+  margin-top: 0.3em;
+  color: var(--ink-2);
+  text-wrap: pretty;
 }
-.abt-exp__when {
-  grid-column: 12 / 13;
+.abt-job__when {
+  grid-column: 11 / -1;
   justify-self: end;
+  font-size: var(--abt-body);
   color: var(--mute);
   white-space: nowrap;
 }
 
+/* 6. The ask: ink on the left with the line and two buttons, the lens reel on the right (the home credits split) */
+.abt-ask {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-top: var(--abt-y);
+}
+.abt-ask__ink {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(36px, calc(3.4 * var(--vw)), 64px);
+  padding: var(--abt-y) calc(var(--gap) * 2) var(--abt-y) var(--abt-x);
+}
+.abt-ask__t {
+  max-width: 11ch;
+  font-size: var(--t-h2);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--track-display);
+}
+.abt-ask__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.abt-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 1.4em;
+  border-radius: 999px;
+  font-size: var(--abt-body);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.abt-btn--fill {
+  background: var(--ink);
+  color: var(--paper);
+}
+.abt-btn--line {
+  border: 1px solid var(--faint);
+  color: var(--ink);
+}
+.abt-ask__reel {
+  position: relative;
+  overflow: hidden;
+}
+.abt-ask__vid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
 @media (max-width: 1023px) {
-  .abt-how__col:first-child {
-    grid-column: 1 / 7;
+  .about {
+    --abt-x: calc(8 * var(--vw));
   }
-  .abt-how__col:last-child {
-    grid-column: 7 / 13;
+  .abt-dn__txt,
+  .abt-dn__media,
+  .abt-me__ph,
+  .abt-facts,
+  .abt-job__org,
+  .abt-job__body {
+    grid-column: 1 / -1;
   }
-  .abt-exp__role {
-    grid-column: 1 / 7;
+  .abt-dn__txt {
+    padding-right: 0;
   }
-  .abt-exp__org {
-    grid-column: 7 / 11;
+  .abt-dn.is-live .abt-dn__stage {
+    align-content: center;
+    row-gap: 32px;
   }
-  .abt-exp__when {
-    grid-column: 11 / 13;
+  .abt-facts {
+    flex-direction: row;
+    margin-top: 48px;
+  }
+  .abt-fact {
+    flex: 1;
+  }
+  .abt-card__t,
+  .abt-card__p {
+    grid-column: 1 / -1;
+  }
+  .abt-card__t {
+    grid-row: 3;
+    margin-bottom: 0.6em;
+  }
+  .abt-card__p {
+    grid-row: 4;
+  }
+  .abt-card__in {
+    grid-template-rows: auto 1fr auto auto;
+  }
+  .abt-job__body {
+    margin-top: 14px;
+  }
+  .abt-job__when {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-bottom: 10px;
+  }
+  .abt-ask {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .abt-ask__ink {
+    padding-inline: var(--abt-x);
+  }
+  .abt-ask__reel {
+    aspect-ratio: 4 / 5;
+    max-height: 88vh;
+    max-height: 88svh;
   }
 }
+
 @media (max-width: 767px) {
+  .about {
+    --abt-x: 24px;
+    --abt-y: 96px;
+  }
   .abt-hero {
     padding-top: calc(var(--edge-x) * 6);
   }
-  .abt-how__col:first-child,
-  .abt-how__col:last-child,
-  .abt-how__ph--a,
-  .abt-how__ph--b,
-  .abt-how__ph--c {
-    grid-column: 1 / -1;
+  .abt-dn__w {
+    font-size: max(36px, var(--t-h2));
   }
-  .abt-how__col + .abt-how__col {
-    margin-top: calc(var(--gap) * 2);
+  .abt-facts {
+    flex-direction: column;
+    gap: 28px;
   }
-  .abt-how__note {
-    margin-left: 0;
+  .abt-card {
+    top: calc(var(--edge-x) * 4 + var(--i) * 16px);
+    height: 66vh;
+    height: 66svh;
+    min-height: 420px;
   }
-  .abt-exp__role {
-    grid-column: 1 / -1;
-  }
-  .abt-exp__org {
-    grid-column: 1 / 4;
-    margin-top: 0.5em;
-  }
-  .abt-exp__when {
-    grid-column: 4 / 5;
+  .abt-card__t {
+    font-size: var(--t-lg);
   }
 }
