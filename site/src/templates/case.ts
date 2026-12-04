@@ -1,5 +1,6 @@
-import { KINDS, PROJECTS, type Project, type Shot } from "../content";
+import { KINDS, PROJECTS, SITE, type Project, type Shot } from "../content";
 import { esc, mediaInfo, mediaTag, mediaUrl, pad2 } from "../lib/html";
+import { isLocked } from "../lib/lock";
 /**
  * Projects told as a visual story replace the summary, blocks, gallery, decision and result with their own sections.
  * A story is any templates/stories/<slug>.ts that exports story(); kit.ts holds the shared parts and is skipped.
@@ -206,6 +207,31 @@ function standard(base: string, p: Project) {
       ${result(p)}`;
 }
 
+/** The story, or the standard sections. A locked page renders it in the browser once the password is in. */
+export const caseBody = (base: string, p: Project) => STORIES[p.slug]?.(base, p) ?? standard(base, p);
+
+/**
+ * A locked case (lib/lock.ts) ships its facts and this gate where the story goes; views/case.ts swaps the story in.
+ * The form posts nowhere: without script it stays a gate.
+ */
+function gate(p: Project) {
+  const ask = `mailto:${SITE.email}?subject=${encodeURIComponent(`Password for the ${p.name} case study`)}`;
+  return `
+      <section class="lock page-x" data-lock="${p.slug}" aria-labelledby="lock-title">
+        <div class="lock__in">
+          <p class="label lock__k"><svg class="lock__ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Password protected</p>
+          <h2 class="lock__t" id="lock-title">This case study is private.</h2>
+          <p class="lock__p">Enter the password to open it. If you don't have it, <a class="lock__ask" href="${ask}">write to me</a> and I'll send it.</p>
+          <form class="lock__form" data-lock-form novalidate>
+            <label class="sr-only" for="lock-pw">Password</label>
+            <input class="lock__field" id="lock-pw" name="password" type="password" placeholder="Password" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="lock-err">
+            <button class="lock__go" type="submit">Unlock</button>
+          </form>
+          <p class="lock__err" id="lock-err" aria-live="polite" data-lock-err></p>
+        </div>
+      </section>`;
+}
+
 /**
  * The case page, the auge details structure condensed. A sticky hero (cover media, 120% oversized)
  * sits behind a 100dvh spacer; a paper sheet slides up over it. The title is a sticky
@@ -234,7 +260,7 @@ export function caseStudy(base: string, p: Project) {
     </div>
     <div class="case__sheet">
       ${info(p)}
-      ${STORIES[p.slug]?.(base, p) ?? standard(base, p)}
+      ${isLocked(p.slug) ? gate(p) : caseBody(base, p)}
     </div>
   </div>
   ${next(base, p)}

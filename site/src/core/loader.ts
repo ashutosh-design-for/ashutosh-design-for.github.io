@@ -79,7 +79,7 @@ export async function runLoader(): Promise<void> {
   root.innerHTML = `
     <div class="loader__inner">
       <div class="loader__name ts"></div>
-      <p class="loader__sub label"><span class="mask"><span class="mask__in">Product designer, California</span></span></p>
+      <p class="loader__sub label"><span class="mask"><span class="mask__in">Product designer, Bangalore</span></span></p>
     </div>
     <div class="loader__count label mask"><span class="mask__in">000</span></div>
     <div class="loader__sheet"><div class="curtain__bg"></div></div>`;

@@ -1,5 +1,6 @@
 import { KINDS, LEDE, PROJECTS, type Project } from "../content";
 import { esc, hasVideo, mediaInfo, mediaUrl, pad2 } from "../lib/html";
+import { caseCursor } from "../lib/lock";
 import { workCard } from "./home";
 
 type KindKey = keyof typeof KINDS;
@@ -40,7 +41,7 @@ function cover(base: string, p: Project, i: number) {
 function row(base: string, p: Project, i: number) {
   return `
       <li class="wk__row" data-wk-row data-kinds="${p.kinds.join(" ")}">
-        <a class="wk__link" href="${base}work/${p.slug}/" data-cursor="media" data-cursor-label="Open case">
+        <a class="wk__link" href="${base}work/${p.slug}/" data-cursor="media" data-cursor-label="${caseCursor(p.slug)}">
           <span class="wk__cell wk__num" aria-hidden="true"><span class="wk__in label">(${pad2(i + 1)})</span></span>
           <span class="wk__cell wk__name"><span class="wk__in"><span class="wk__name-t">${esc(p.name)}</span><span class="label wk__tag">${esc(p.evidence)}</span></span></span>
           <span class="wk__cell wk__meta"><span class="wk__in"><span class="wk__meta-l"><span class="label wk__org">${esc(p.org)}</span><span class="label wk__year">${esc(p.year)}</span></span><span class="label wk__kinds">${esc(kinds(p))}</span></span></span>

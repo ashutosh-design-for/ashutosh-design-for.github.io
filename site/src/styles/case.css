@@ -622,3 +622,107 @@
     margin-top: var(--gap);
   }
 }
+
+/* Locked case (lib/lock.ts): the gate sits where the story goes, most of a screen tall so the page never reads as cut
+   off. Tokens only, so it flips with the theme. The field is 16px or more so iOS does not zoom on focus. */
+.lock {
+  display: grid;
+  align-content: center;
+  min-height: 70vh;
+  min-height: 70svh;
+  padding-block: var(--case-step) calc(var(--case-step) * 2);
+}
+.lock__in {
+  max-width: 36rem;
+  padding-top: calc(var(--gap) * 2);
+  border-top: 1px solid var(--line);
+}
+.lock__k {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  color: var(--mute);
+}
+.lock__ic {
+  width: 1.2em;
+  height: 1.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+.lock__t {
+  margin-top: calc(var(--gap) * 1.5);
+  font-size: var(--t-h3);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--track-display);
+}
+.lock__p {
+  margin-top: var(--gap);
+  max-width: 30em;
+  font-size: var(--t-md);
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.lock__ask {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.lock__form {
+  display: flex;
+  gap: 8px;
+  margin-top: calc(var(--gap) * 2);
+}
+.lock__field,
+.lock__go {
+  min-height: 52px;
+  border-radius: 999px;
+  font-size: max(16px, var(--t-sm));
+}
+.lock__field {
+  flex: 1;
+  min-width: 0;
+  padding: 0 1.2em;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  transition: border-color var(--dur-xs) var(--ease-out);
+}
+.lock__field::placeholder {
+  color: var(--mute);
+}
+.lock__field[aria-invalid="true"] {
+  border-color: var(--ink);
+}
+.lock__go {
+  padding: 0 1.6em;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 500;
+  transition: opacity var(--dur-xs) var(--ease-out);
+}
+.lock__go:disabled {
+  opacity: 0.6;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lock__field:hover {
+    border-color: var(--faint);
+  }
+  .lock__go:hover {
+    opacity: 0.85;
+  }
+}
+/* The base focus ring squares corners off; these stay pills */
+.lock__field:focus-visible,
+.lock__go:focus-visible {
+  border-radius: 999px;
+}
+.lock__err {
+  min-height: 1.4em;
+  margin-top: calc(var(--gap) * 0.75);
+  font-size: var(--t-sm);
+  color: var(--ink);
+}
