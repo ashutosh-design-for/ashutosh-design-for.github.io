@@ -1,5 +1,6 @@
 import { INTRO, KINDS, PLAY, PROJECTS, QUOTES, SITE, SKILLS, SOCIALS, WRITING, bySlug, type Project } from "../content";
 import { esc, hasVideo, mediaInfo, mediaTag, mediaUrl, pad2, roll } from "../lib/html";
+import { caseCursor } from "../lib/lock";
 
 /** Portraits in the slot between the two lines of the name. One for now (static); raise it to bring the cycle back */
 export const PHOTO_COUNT = 1;
@@ -83,7 +84,7 @@ function hero(base: string) {
 /** One cover card of the five-column, bottom-aligned work grid (home Work and the /work/ grid view) */
 export const workCard = (base: string, p: Project, i: number) => `
       <li class="hw__card" data-reveal="up" data-delay="${((i % 5) * 0.05).toFixed(2)}">
-        <a class="hw__link" href="${href(base, p)}" data-cursor="media" data-cursor-label="Open case">
+        <a class="hw__link" href="${href(base, p)}" data-cursor="media" data-cursor-label="${caseCursor(p.slug)}">
           <span class="hw__media" data-flip>${still(base, p.shots[0].file, p.shots[0].alt)}</span>
           <span class="hw__cap"><span class="label hw__name">${esc(p.name)}</span><span class="label hw__year">${esc(p.year)}</span><span class="label hw__kinds">${esc(kinds(p))}</span></span>
         </a>

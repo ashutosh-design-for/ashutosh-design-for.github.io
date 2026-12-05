@@ -1,7 +1,68 @@
+import { observeVideos } from "../core/ambient";
+import { bus } from "../core/bus";
 import { DUR, ScrollTrigger, d, gsap, reducedMotion, whenIdle } from "../core/motion";
 import { lenis } from "../core/scroll";
+import { PROJECTS } from "../content";
+import { isUnlocked, tryUnlock } from "../lib/lock";
 import { mountReveals } from "../lib/reveal";
+import { caseBody } from "../templates/case";
 import type { Route } from "../templates/routes";
+
+const BASE = import.meta.env.BASE_URL;
+
+/** Puts the case's story where its gate was; returns the new top-level nodes */
+function swapInStory(gate: HTMLElement) {
+  const p = PROJECTS.find((x) => x.slug === gate.dataset.lock)!;
+  const tpl = document.createElement("template");
+  tpl.innerHTML = caseBody(BASE, p);
+  const nodes = Array.from(tpl.content.children) as HTMLElement[];
+  gate.replaceWith(tpl.content);
+  return nodes;
+}
+
+/**
+ * The password gate of a locked case (lib/lock.ts). States: empty submit asks for the password, a wrong one says so
+ * and keeps the typed value selected for a retry, typing clears the message, the button is disabled while the hash
+ * runs, and a failed check (no Web Crypto) says to reload. A match calls open().
+ */
+function mountGate(gate: HTMLElement, open: () => void) {
+  const slug = gate.dataset.lock!;
+  const form = gate.querySelector<HTMLFormElement>("[data-lock-form]")!;
+  const field = form.querySelector<HTMLInputElement>("input")!;
+  const button = form.querySelector<HTMLButtonElement>("button")!;
+  const err = gate.querySelector<HTMLElement>("[data-lock-err]")!;
+  let busy = false;
+
+  const fail = (msg: string) => {
+    err.textContent = msg;
+    field.setAttribute("aria-invalid", "true");
+    field.focus({ preventScroll: true });
+    field.select();
+  };
+  const onInput = () => {
+    if (!err.textContent) return;
+    err.textContent = "";
+    field.removeAttribute("aria-invalid");
+  };
+  const onSubmit = async (e: SubmitEvent) => {
+    e.preventDefault();
+    if (busy) return;
+    if (!field.value.trim()) return fail("Enter the password first.");
+    busy = true;
+    button.disabled = true;
+    const ok = await tryUnlock(slug, field.value).catch(() => null);
+    busy = false;
+    button.disabled = false;
+    if (ok) open();
+    else fail(ok === null ? "Couldn't check the password here. Reload the page and try again." : "That's not the password. Try again.");
+  };
+  form.addEventListener("submit", onSubmit);
+  field.addEventListener("input", onInput);
+  return () => {
+    form.removeEventListener("submit", onSubmit);
+    field.removeEventListener("input", onInput);
+  };
+}
 
 /** One lazy chunk per story view: views/stories/<slug>.ts, each exporting mount(root) */
 const STORY_VIEWS = import.meta.glob<{ mount: (root: HTMLElement) => () => void }>(["./stories/*.ts", "!./stories/kit.ts"]);
@@ -62,6 +123,9 @@ const setScroll = (y: number) => {
  * facts band with no input.
  */
 export function mount(root: HTMLElement, _route?: Route) {
+  /* A locked case opened before in this browser shows its story at once, before reveals and videos are wired */
+  const opened = root.querySelector<HTMLElement>("[data-lock]");
+  if (opened && isUnlocked(opened.dataset.lock!)) swapInStory(opened);
   const stopReveals = mountReveals(root);
   const page = root.querySelector<HTMLElement>(".case");
   if (!page) return stopReveals;
@@ -78,13 +142,38 @@ export function mount(root: HTMLElement, _route?: Route) {
   let stopStory: (() => void) | null = null;
 
   /* Story projects carry their own demos; their code loads only on their page, found by slug */
-  const story = page.querySelector<HTMLElement>("[data-story]");
-  const loadStory = story && STORY_VIEWS[`./stories/${story.dataset.story}.ts`];
-  if (story && loadStory) {
-    loadStory().then((m) => {
-      if (!dead) stopStory = m.mount(story);
+  const startStory = () => {
+    const story = page.querySelector<HTMLElement>("[data-story]");
+    const loadStory = story && STORY_VIEWS[`./stories/${story.dataset.story}.ts`];
+    if (story && loadStory) {
+      loadStory().then((m) => {
+        if (!dead) stopStory = m.mount(story);
+      });
+    }
+  };
+
+  /* Still locked: the gate runs, and the right password fades it out and wires the story like a fresh mount */
+  const gate = page.querySelector<HTMLElement>("[data-lock]");
+  const stopsAfterUnlock: (() => void)[] = [];
+  let stopGate: (() => void) | null = null;
+  if (gate) {
+    stopGate = mountGate(gate, () => {
+      stopGate?.();
+      stopGate = null;
+      gsap.to(gate, {
+        opacity: 0,
+        duration: d(DUR.xs),
+        ease: "power2.out",
+        onComplete: () => {
+          if (dead) return;
+          for (const el of swapInStory(gate)) stopsAfterUnlock.push(mountReveals(el), observeVideos(el));
+          startStory();
+          ScrollTrigger.refresh();
+          bus.emit("cursor:refresh", {});
+        },
+      });
     });
-  }
+  } else startStory();
   const anims: gsap.core.Animation[] = [];
   const triggers: ScrollTrigger[] = [];
 
@@ -241,6 +330,8 @@ export function mount(root: HTMLElement, _route?: Route) {
   return () => {
     dead = true;
     unlock?.();
+    stopGate?.();
+    stopsAfterUnlock.forEach((s) => s());
     stopStory?.();
     gsap.ticker.remove(followHeader);
     stopReveals();

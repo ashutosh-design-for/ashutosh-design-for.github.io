@@ -6,8 +6,8 @@ export const SITE = {
   email: "ashutosh.designs0402@gmail.com",
   /** Cal.com page with 15 and 30 minute intro calls */
   booking: "https://cal.com/ashutosh-rana",
-  /* Based in California now; the About copy still says where he is from */
-  location: "California, USA",
+  /* Where he is based, shown in the credits */
+  location: "Bangalore, India",
   /** The short place name beside every clock */
   city: "India",
   /** Every clock on the site runs on India time */
