@@ -8,7 +8,8 @@ export { WRITING, type Post } from "./data/writing";
 export { SITE, SOCIALS, EXPERIENCE, EDUCATION, PRINCIPLES, CAPABILITIES, FACTS, QUOTES, SKILLS, type Quote, type Skill } from "./data/site";
 import media from "./data/media.json";
 
-export type MediaInfo = { w: number; h: number; video?: boolean; schematic?: boolean };
+/** w and h: the full cut. sw: the width of its -sm cut, which every still has */
+export type MediaInfo = { w: number; h: number; sw?: number; video?: boolean; schematic?: boolean };
 export const MEDIA = media as Record<string, MediaInfo>;
 
 export const INTRO =

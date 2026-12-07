@@ -4,17 +4,17 @@ import { setTransition, type TransitionRequest } from "./router";
 /*
  * The page curtain (auge technique). A cobalt sheet with a domed leading edge rises over the page
  * while the old page drifts up 40px under a 40% dim. A title card scrambles the next page's name in,
- * mixing Instrument Sans and Instrument Serif italic per character, with a 000 to 100 counter. If the
+ * mixing Instrument Sans and JetBrains Mono per character, with a 000 to 100 counter. If the
  * click came from a project thumbnail, the image is cloned and flown onto a slot above the title.
  * On reveal the card exits upward, the sheet lifts away and the new page rises from +40px.
  */
 
-type Face = "sans" | "serif";
+type Face = "sans" | "mono";
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 const FONTS: Record<Face, string> = {
   sans: '600 100px "Instrument Sans"',
-  serif: 'italic 400 100px "Instrument Serif"',
+  mono: '500 92px "JetBrains Mono"',
 };
 const widthCache = new Map<Face, Map<string, number>>();
 const poolCache = new Map<string, string[]>();
@@ -46,12 +46,12 @@ function poolFor(face: Face, ch: string): string[] {
   return pool;
 }
 
-/** Random faces, a third serif, never three of the same face in a row */
+/** Random faces, a third mono, never three of the same face in a row */
 function pickFaces(n: number): Face[] {
   const out: Face[] = [];
   for (let i = 0; i < n; i++) {
-    let f: Face = Math.random() < 1 / 3 ? "serif" : "sans";
-    if (i >= 2 && out[i - 1] === f && out[i - 2] === f) f = f === "sans" ? "serif" : "sans";
+    let f: Face = Math.random() < 1 / 3 ? "mono" : "sans";
+    if (i >= 2 && out[i - 1] === f && out[i - 2] === f) f = f === "sans" ? "mono" : "sans";
     out.push(f);
   }
   return out;
@@ -74,7 +74,7 @@ export type ScrambleTitle = {
 };
 
 /**
- * Builds the mixed sans and serif-italic display title inside `host` (which carries the .ts styles):
+ * Builds the mixed sans and mono display title inside `host` (which carries the .ts styles):
  * characters get fixed pixel widths, words are grouped into masked lines, and the whole thing is
  * scaled down to fit when a single word is wider than the host.
  */

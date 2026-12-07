@@ -4,7 +4,6 @@ import { mountClosing } from "../sections/closer";
 import { mountHero } from "../sections/hero";
 import { mountScrambleHover } from "../sections/kit";
 import { mountShowcase } from "../sections/showcase";
-import { mountSkills } from "../sections/skills";
 import { mountSwaps } from "../sections/swap";
 import { mountTicker } from "../sections/ticker";
 import { mountVoices } from "../sections/voices";
@@ -17,7 +16,6 @@ export function mount(root: HTMLElement) {
     mountShowcase(root),
     mountReveals(root),
     mountApproach(root),
-    mountSkills(root),
     mountVoices(root),
     mountTicker(root),
     contact ? mountClosing(contact) : () => {},

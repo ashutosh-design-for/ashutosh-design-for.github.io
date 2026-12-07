@@ -32,15 +32,15 @@ export function initClock() {
   return tick;
 }
 
-/** Save-Data, or a connection Chrome rates 2g or 3g. Chrome rates any link with a long round trip (about 270 ms or
-    more) 3g however fast it downloads, so this is common on ordinary broadband far from the host. */
-function slowLink() {
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  return !!conn && (conn.saveData === true || /2g|3g/.test(conn.effectiveType ?? ""));
+/** The visitor turned on Save-Data. Never effectiveType: Chrome rates any link with a long round trip (about 270 ms
+    or more) "3g" however fast it downloads, so it flags ordinary broadband far from the host and would put a phone
+    cut on a desktop screen. */
+function saveData() {
+  return (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
 }
 
 /**
- * On a slow link every screen gets the phone cut of a reel (its <source media> entries, about a third of the bytes)
+ * With Save-Data on, every screen gets the phone cut of a reel (its <source media> entries, about a third of the bytes)
  * instead of the full one. load() re-runs source selection before anything is fetched (preload is still none).
  */
 function useSmallCut(v: HTMLVideoElement) {
@@ -56,7 +56,7 @@ function useSmallCut(v: HTMLVideoElement) {
  * Heavy videos opt into [data-defer] and carry their poster as data-poster, so the first page load fetches nothing
  * for them, not even the still. Once the page has loaded and gone idle, the file starts buffering one screen before
  * the video arrives. A visitor who gets there sooner still gets it: it loads and plays as it comes on screen, like the
- * rest. A slow connection never means poster only: it gets the small cut, which plays while it downloads.
+ * rest. Every file is faststart, so on a slow link it plays while it downloads. Save-Data gets the phone cut.
  *
  * Autoplay can be refused (iOS Low Power Mode): then the first tap or key press starts what is on screen.
  */
@@ -65,10 +65,13 @@ export function observeVideos(root: ParentNode) {
   if (!videos.length) return () => {};
   const deferred = videos.filter((v) => v.hasAttribute("data-defer"));
   const eager = videos.filter((v) => !v.hasAttribute("data-defer"));
+  /* Phones (and Save-Data) get the poster cut to match the phone cut of the video */
+  const phone = matchMedia("(max-width: 767px)").matches || saveData();
   const showPoster = (v: HTMLVideoElement) => {
-    if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster;
+    const src = phone && v.dataset.posterSm ? v.dataset.posterSm : v.dataset.poster;
+    if (src && !v.poster) v.poster = src;
   };
-  if (slowLink()) deferred.forEach(useSmallCut);
+  if (saveData()) deferred.forEach(useSmallCut);
 
   let io: IntersectionObserver | null = null;
   let near: IntersectionObserver | null = null;

@@ -109,7 +109,7 @@ export function about(base: string) {
       </div>
     </div>
     <div class="abt-ask__reel tone-ink" data-chrome-tone="ink">
-      <video class="abt-ask__vid" width="1080" height="1350" data-poster="${mediaUrl(base, REEL)}" muted loop playsinline preload="none" data-autoplay data-defer aria-label="A glass lens moves across a wall of my projects and zooms into each one">${reelSources(base)}</video>
+      <video class="abt-ask__vid" width="1440" height="1800" data-poster="${mediaUrl(base, REEL)}" data-poster-sm="${mediaUrl(base, REEL, "jpg", true)}" muted loop playsinline preload="none" data-autoplay data-defer aria-label="A glass lens moves across a wall of my projects and zooms into each one">${reelSources(base)}</video>
     </div>
   </section>
 </article>`;

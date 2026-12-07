@@ -1,5 +1,5 @@
 import { INTRO, KINDS, PLAY, PROJECTS, QUOTES, SITE, SKILLS, SOCIALS, WRITING, bySlug, type Project } from "../content";
-import { esc, hasVideo, mediaInfo, mediaTag, mediaUrl, pad2, roll } from "../lib/html";
+import { esc, hasVideo, mediaInfo, mediaTag, mediaUrl, pad2, responsive, roll } from "../lib/html";
 import { caseCursor } from "../lib/lock";
 
 /** Portraits in the slot between the two lines of the name. One for now (static); raise it to bring the cycle back */
@@ -10,30 +10,31 @@ export const PHOTO_COUNT = 1;
  * one it had before /work/ was rearranged on 2026-11-29; the full list's order lives in data/projects.ts.
  */
 const HOME = [
-  "armoriq-platform",
-  "shopstr",
+  "armortools",
+  "smile-share",
   "verbx",
   "platform-design-system",
   "social-content-tool",
-  "armortools",
-  "smile-share",
+  "armoriq-platform",
+  "shopstr",
   "impressions-of-japan",
   "papersseum",
   "kuzara-green",
 ];
 export const GRID = HOME.flatMap((s) => bySlug(s) ?? []).slice(0, 10);
 
-/** Show case: the first five case studies of the home grid */
-export const SHOWCASE = GRID.filter((p) => p.tier === "case").slice(0, 5);
+/** Show case: the first five case studies in its own order, so reordering the grid leaves it as it was */
+const SHOW_ORDER = ["armoriq-platform", "shopstr", "verbx", "platform-design-system", "social-content-tool", "armortools", "smile-share"];
+export const SHOWCASE = SHOW_ORDER.flatMap((s) => bySlug(s) ?? []).filter((p) => p.tier === "case").slice(0, 5);
 
 const kinds = (p: Project) => p.kinds.map((k) => KINDS[k]).join(", ");
 const href = (base: string, p: Project) => `${base}work/${p.slug}/`;
 const ext = `target="_blank" rel="noopener noreferrer"`;
 
 /** A still image sized from media.json. Videos are shown by their poster here; the case pages play them. */
-function still(base: string, file: string, alt: string, { small = true, eager = false, cls = "" } = {}) {
+function still(base: string, file: string, alt: string, { sizes = "100vw", eager = false, cls = "" } = {}) {
   const { w, h } = mediaInfo(file);
-  return `<img${cls ? ` class="${cls}"` : ""} src="${mediaUrl(base, file, "jpg", small)}" width="${w}" height="${h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false">`;
+  return `<img${cls ? ` class="${cls}"` : ""} ${responsive(base, file, sizes, !eager)} width="${w}" height="${h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false">`;
 }
 
 /** "[ View all ]": the bracketed mono action used across the page */
@@ -85,7 +86,7 @@ function hero(base: string) {
 export const workCard = (base: string, p: Project, i: number) => `
       <li class="hw__card" data-reveal="up" data-delay="${((i % 5) * 0.05).toFixed(2)}">
         <a class="hw__link" href="${href(base, p)}" data-cursor="media" data-cursor-label="${caseCursor(p.slug)}">
-          <span class="hw__media" data-flip>${still(base, p.shots[0].file, p.shots[0].alt)}</span>
+          <span class="hw__media" data-flip>${still(base, p.shots[0].file, p.shots[0].alt, { sizes: "(min-width: 768px) 34vw, 50vw" })}</span>
           <span class="hw__cap"><span class="label hw__name">${esc(p.name)}</span><span class="label hw__year">${esc(p.year)}</span><span class="label hw__kinds">${esc(kinds(p))}</span></span>
         </a>
       </li>`;
@@ -104,10 +105,9 @@ function work(base: string) {
 </section>`;
 }
 
-/** Skill(s): four indexed rows, each with an image strip or, on the toggle, a description */
+/** Skill(s): four indexed rows, each with an image strip */
 export function skills(base: string, more = true) {
   const rows = SKILLS.map((s, i) => {
-    const id = `sk-${i + 1}`;
     const imgs = s.tiles
       .map((t, j) => {
         const media = hasVideo(t.file) ? mediaTag(base, t.file, t.alt, { small: true }) : still(base, t.file, t.alt);
@@ -123,16 +123,10 @@ export function skills(base: string, more = true) {
         <h3 class="label sk__name">${esc(s.name)}</h3>
         <div class="sk__foot">
           <p class="label sk__sub">${esc(s.sub)}</p>
-          <div class="label sk__tabs" role="tablist" aria-label="${esc(s.name)}">
-            <button class="sk__tab" type="button" role="tab" id="${id}-t1" aria-controls="${id}-p1" aria-selected="true">${roll("Images")}</button>
-            <span aria-hidden="true">/</span>
-            <button class="sk__tab" type="button" role="tab" id="${id}-t2" aria-controls="${id}-p2" aria-selected="false" tabindex="-1">${roll("Description")}</button>
-          </div>
         </div>
       </div>
       <div class="sk__pane">
-        <div class="sk__imgs" role="tabpanel" id="${id}-p1" aria-labelledby="${id}-t1">${imgs}</div>
-        <p class="sk__body" role="tabpanel" id="${id}-p2" aria-labelledby="${id}-t2" hidden>${esc(s.body)}</p>
+        <div class="sk__imgs">${imgs}</div>
       </div>
     </li>`;
   }).join("");
@@ -147,7 +141,7 @@ export function skills(base: string, more = true) {
 </section>`;
 }
 
-/** The words in [brackets] are set in the serif italic accent */
+/** The words in [brackets] are wrapped in <em>, set in the same face as the rest (no italic serif on the site) */
 const STATEMENT = "I design the product and [build it myself.] What stays behind is the [system underneath:] the tokens, tools and rules a team keeps shipping with, long after the launch.";
 
 /** What I do: one statement that fills in word by word as it scrolls past (sections/approach.ts) */
@@ -168,20 +162,19 @@ function approach() {
 <section class="ap page-x" data-section="approach" aria-labelledby="ap-title">
   <div class="ap__labels">
     <p class="label" data-reveal="scramble">What I do</p>
-    <p class="label" data-reveal="scramble">The approach</p>
   </div>
   <h2 class="sr-only" id="ap-title">What I do</h2>
   <p class="ap__text" data-ap-text>${words}</p>
 </section>`;
 }
 
-/* The lens reel: a seamless 35s loop of the work wall, made in the Showcase studio.
-   Phones get a 544px cut (about 2 MB), everyone else 1080px (4.5 to 6.5 MB). AV1 for Chrome and Firefox, HEVC for
-   Safari without AV1 hardware, H.264 for anything older. Every file is faststart, so it plays while it downloads.
+/* The lens reel: a seamless 35s loop of the work wall, made in the Showcase studio and rendered at 2x (2160x2700).
+   Phones get a 1080px cut, everyone else 1440px, sharp on a high-density screen. AV1 for Chrome and Firefox, HEVC
+   for Safari without AV1 hardware, H.264 for anything older. Every file is faststart, so it plays while it downloads.
    The reel is deferred (core/ambient.ts): nothing here is fetched until the page has loaded and it is a screen away. */
 export const REEL = "reel/lens-reel";
-/* The tag chain: a seamless 31s loop of project images and photographs on one rigid strip, also from the studio.
-   Same encode ladder and the same deferred loading; phones get the 1280px cut (about 1.5 MB). */
+/* The tag chain: a seamless 31s loop of project images and photographs on one rigid strip, also from the studio,
+   rendered at 4K. Same encode ladder and the same deferred loading: phones get 1280px, everyone else 2560px. */
 export const TAG_CHAIN = "reel/tag-chain";
 export function reelSources(base: string, key = REEL) {
   const phone = 'media="(max-width: 767px)"';
@@ -214,7 +207,7 @@ function credits(base: string) {
     </div>
   </div>
   <div class="cr__reel tone-ink" data-chrome-tone="ink">
-    <video class="cr__vid" width="1080" height="1350" data-poster="${mediaUrl(base, REEL)}" muted loop playsinline preload="none" data-autoplay data-defer aria-label="A glass lens moves across a wall of my projects and zooms into each one">${reelSources(base)}</video>
+    <video class="cr__vid" width="1440" height="1800" data-poster="${mediaUrl(base, REEL)}" data-poster-sm="${mediaUrl(base, REEL, "jpg", true)}" muted loop playsinline preload="none" data-autoplay data-defer aria-label="A glass lens moves across a wall of my projects and zooms into each one">${reelSources(base)}</video>
   </div>
 </section>`;
 }
@@ -242,7 +235,7 @@ function showcase(base: string) {
   <p class="label sc__mk page-x" aria-hidden="true">Show case</p>
   <div class="sc__stage" data-sc-stage>
     <div class="sc__frame" data-sc-frame data-chrome-skip>
-      <video class="sc__vid" width="1920" height="1080" data-poster="${mediaUrl(base, TAG_CHAIN)}" muted loop playsinline preload="none" data-autoplay data-defer aria-label="Project images and photographs on one strip of square tags, stepping up one at a time, then curling into a ring">${reelSources(base, TAG_CHAIN)}</video>
+      <video class="sc__vid" width="2560" height="1440" data-poster="${mediaUrl(base, TAG_CHAIN)}" data-poster-sm="${mediaUrl(base, TAG_CHAIN, "jpg", true)}" muted loop playsinline preload="none" data-autoplay data-defer aria-label="Project images and photographs on one strip of square tags, stepping up one at a time, then curling into a ring">${reelSources(base, TAG_CHAIN)}</video>
     </div>
     <p class="sc__word sc__word--l" aria-hidden="true" data-sc-l>Show</p>
     <p class="sc__word sc__word--r" aria-hidden="true" data-sc-r><em>case</em></p>

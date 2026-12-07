@@ -1,5 +1,5 @@
 import { KINDS, LEDE, PROJECTS, type Project } from "../content";
-import { esc, hasVideo, mediaInfo, mediaUrl, pad2 } from "../lib/html";
+import { esc, hasVideo, mediaInfo, mediaUrl, pad2, responsive } from "../lib/html";
 import { caseCursor } from "../lib/lock";
 import { workCard } from "./home";
 
@@ -28,10 +28,9 @@ function cover(base: string, p: Project, i: number) {
   const shot = p.shots[0];
   const { w, h, schematic } = mediaInfo(shot.file);
   const small = mediaUrl(base, shot.file, "jpg", true);
-  const full = mediaUrl(base, shot.file);
   const media = hasVideo(shot.file)
     ? `<video class="wk__img" width="${w}" height="${h}" poster="${small}" muted loop playsinline preload="none" data-wk-video><source src="${mediaUrl(base, shot.file, "mp4")}" type="video/mp4"></video>`
-    : `<img class="wk__img" src="${small}" srcset="${small} 800w, ${full} 2000w" sizes="(min-width: 1024px) 33vw, 96px" width="${w}" height="${h}" alt="" loading="${i < 2 ? "eager" : "lazy"}" decoding="async">`;
+    : `<img class="wk__img" ${responsive(base, shot.file, "(min-width: 1024px) 33vw, 96px", i >= 2)} width="${w}" height="${h}" alt="" loading="${i < 2 ? "eager" : "lazy"}" decoding="async">`;
   const tag = schematic ? `<span class="label wk__schem">Schematic</span>` : "";
   const fit = Math.abs(FRAME - w / h) / (w / h) > 0.2;
   const shape = fit ? ` wk__cover--fit" style="--wk-ar:${(w / h).toFixed(4)}` : "";

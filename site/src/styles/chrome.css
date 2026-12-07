@@ -215,10 +215,7 @@ html[data-menu="open"] .chrome__bar {
   opacity: 0.7;
 }
 .chrome__mlink.is-active > .mask:not(.chrome__mnum) > .mask__in {
-  font-family: var(--f-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: 0;
+  color: var(--cobalt);
 }
 .chrome__mfoot {
   display: flex;
