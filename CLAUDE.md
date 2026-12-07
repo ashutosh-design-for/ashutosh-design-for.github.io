@@ -15,5 +15,6 @@ Any work on a project's case page (`/work/<slug>/`), its copy, its captures or i
 ## Always
 
 - No em or en dashes anywhere, including code comments.
+- No italic serif anywhere on the site. `<em>` sets in the face around it; accents use the mono or pixel face.
 - Verify visual changes in Playwright at 1440 and 390 before reporting.
 - Other work is often in progress on the same branch: touch only the files your task owns. Never commit unless asked.

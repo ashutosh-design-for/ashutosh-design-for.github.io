@@ -4,15 +4,15 @@ import { finePointer, getPhase, reducedMotion } from "../core/motion";
 const HOLD_MS = 2000;
 /** A press sends a ripple: characters further from the pointer swap later, up to this delay */
 const RIPPLE_MS = 250;
-/** Share of swaps that land on the pixel face; the rest are serif italic */
+/** Share of swaps that land on the pixel face; the rest are mono */
 const PIXEL_CHANCE = 0.3;
 
-type Face = "serif" | "pixel";
+type Face = "mono" | "pixel";
 type Char = { el: HTMLSpanElement; x: number; y: number; busy: boolean; timer: number; face: Face | null };
 
 /**
  * Face swap (ported from the main site's scramble, restyled for Switch): characters within `data-radius`
- * of the pointer turn into Instrument Serif italic or Tiny5, in cobalt, hold for 2s and settle back to
+ * of the pointer turn into JetBrains Mono or Tiny5, in cobalt, hold for 2s and settle back to
  * Instrument Sans ink. Every character is an inline-block whose width is locked while swapped, so a line
  * never reflows or jitters. With `data-swap-rows` the text is also grouped into one nowrap row per visual
  * line (used for the line-by-line entrance).
@@ -121,12 +121,12 @@ export class Swap {
     this.dirty = false;
   }
 
-  /** Mostly serif italic, some pixel, never three pixel characters in a row */
+  /** Mostly mono, some pixel, never three pixel characters in a row */
   private pickFace(i: number): Face {
     const a = this.chars[i - 1]?.face;
     const b = this.chars[i - 2]?.face;
-    if (a === "pixel" && b === "pixel") return "serif";
-    return Math.random() < PIXEL_CHANCE ? "pixel" : "serif";
+    if (a === "pixel" && b === "pixel") return "mono";
+    return Math.random() < PIXEL_CHANCE ? "pixel" : "mono";
   }
 
   private hit(i: number) {

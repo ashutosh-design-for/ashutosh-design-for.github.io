@@ -1,5 +1,5 @@
 import { KINDS, PROJECTS, SITE, type Project, type Shot } from "../content";
-import { esc, mediaInfo, mediaTag, mediaUrl, pad2 } from "../lib/html";
+import { esc, mediaInfo, mediaTag, pad2, responsive } from "../lib/html";
 import { isLocked } from "../lib/lock";
 /**
  * Projects told as a visual story replace the summary, blocks, gallery, decision and result with their own sections.
@@ -187,7 +187,7 @@ function next(base: string, p: Project) {
   return `<a class="case__next page-x" href="${base}work/${n.slug}/" aria-label="Next case: ${esc(n.name)}">
     <span class="label case__next-label">Next</span>
     <span class="case__next-media plx" data-flip data-cursor="media" data-cursor-label="Next case" data-reveal="media" data-parallax>
-      <span class="plx__in"><img src="${mediaUrl(base, cover.file, "jpg", true)}" alt="" loading="lazy" decoding="async"></span>
+      <span class="plx__in"><img ${responsive(base, cover.file)} alt="" loading="lazy" decoding="async"></span>
     </span>
     <span class="case__next-text">
       <span class="case__next-title">${esc(n.name)}</span>

@@ -2,2211 +2,2739 @@
  "armoriq-design-system/clip-badge": {
   "w": 1400,
   "h": 756,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "armoriq-design-system/clip-playground": {
   "w": 1400,
   "h": 784,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "armoriq-design-system/clip-systems": {
   "w": 1400,
   "h": 876,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "armoriq-design-system/cover": {
   "w": 1506,
   "h": 1776,
-  "video": true
+  "video": true,
+  "sw": 800
  },
  "armoriq-design-system/launcher": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "armoriq-design-system/p-button": {
   "w": 2000,
-  "h": 1546
+  "h": 1546,
+  "sw": 600
  },
  "armoriq-design-system/p-color": {
   "w": 2000,
-  "h": 1546
+  "h": 1546,
+  "sw": 600
  },
  "armoriq-design-system/p-intro": {
   "w": 2000,
-  "h": 1546
+  "h": 1546,
+  "sw": 600
  },
  "armoriq-design-system/p-skill": {
   "w": 2000,
-  "h": 1546
+  "h": 1546,
+  "sw": 600
  },
  "armoriq-design-system/p-states": {
   "w": 2000,
-  "h": 962
+  "h": 962,
+  "sw": 600
  },
  "armoriq-design-system/t-button": {
   "w": 2000,
-  "h": 1546
+  "h": 1546,
+  "sw": 600
  },
  "armoriq-design-system/t-color": {
   "w": 2000,
-  "h": 1546
+  "h": 1546,
+  "sw": 600
  },
  "armoriq-design-system/t-components": {
   "w": 2000,
-  "h": 1546
+  "h": 1546,
+  "sw": 600
  },
  "armoriq-design-system/t-intro": {
   "w": 2000,
-  "h": 1546
+  "h": 1546,
+  "sw": 600
  },
  "armoriq-design-system/t-policies": {
   "w": 2000,
-  "h": 1546
+  "h": 1546,
+  "sw": 600
  },
  "armoriq-design-system/t-run-detail": {
   "w": 2000,
-  "h": 1546
+  "h": 1546,
+  "sw": 600
  },
  "armoriq-design-system/t-type": {
   "w": 2000,
-  "h": 1546
+  "h": 1546,
+  "sw": 600
  },
  "armoriq-platform/01": {
   "w": 1752,
   "h": 1010,
-  "video": true
+  "video": true,
+  "sw": 800
  },
  "armoriq-platform/agent-peek": {
   "w": 1080,
-  "h": 856
+  "h": 856,
+  "sw": 600
  },
  "armoriq-platform/certificates": {
   "w": 2000,
-  "h": 1214
+  "h": 1214,
+  "sw": 600
  },
  "armoriq-platform/clip-graph": {
   "w": 1440,
   "h": 844,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "armoriq-platform/clip-kill": {
   "w": 1400,
   "h": 742,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "armoriq-platform/clip-kill-crop": {
   "w": 1400,
   "h": 620,
-  "video": true
+  "video": true,
+  "sw": 1200
  },
  "armoriq-platform/clip-persona": {
   "w": 1440,
   "h": 900,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "armoriq-platform/clip-wizard": {
   "w": 1080,
   "h": 640,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "armoriq-platform/cover": {
   "w": 1600,
-  "h": 2000
+  "h": 2000,
+  "sw": 800
  },
  "armoriq-platform/graph-empty": {
   "w": 1560,
-  "h": 940
+  "h": 940,
+  "sw": 600
  },
  "armoriq-platform/graph-full": {
   "w": 2000,
-  "h": 1172
+  "h": 1172,
+  "sw": 600
  },
  "armoriq-platform/graph-sparse": {
   "w": 1560,
-  "h": 940
+  "h": 940,
+  "sw": 600
  },
  "armoriq-platform/kill-intent": {
   "w": 960,
-  "h": 676
+  "h": 676,
+  "sw": 600
  },
  "armoriq-platform/kill-open": {
   "w": 1960,
-  "h": 720
+  "h": 720,
+  "sw": 600
  },
  "armoriq-platform/m-desk": {
   "w": 2400,
-  "h": 1500
+  "h": 1500,
+  "sw": 1200
  },
  "armoriq-platform/m-hands": {
   "w": 2400,
-  "h": 1500
+  "h": 1500,
+  "sw": 1200
  },
  "armoriq-platform/m-phone-a": {
   "w": 2400,
-  "h": 1500
+  "h": 1500,
+  "sw": 1200
  },
  "armoriq-platform/m-phone-b": {
   "w": 2400,
-  "h": 1500
+  "h": 1500,
+  "sw": 1200
  },
  "armoriq-platform/m-plinth": {
   "w": 2400,
-  "h": 1500
+  "h": 1500,
+  "sw": 1200
  },
  "armoriq-platform/m-sofa": {
   "w": 2400,
-  "h": 1500
+  "h": 1500,
+  "sw": 1200
  },
  "armoriq-platform/mcp-peek": {
   "w": 1460,
-  "h": 1480
+  "h": 1480,
+  "sw": 600
  },
  "armoriq-platform/overview": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "armoriq-platform/s-agent": {
   "w": 2400,
-  "h": 1294
+  "h": 1294,
+  "sw": 1200
  },
  "armoriq-platform/s-apikey": {
   "w": 2400,
-  "h": 1298
+  "h": 1298,
+  "sw": 1200
  },
  "armoriq-platform/s-approval": {
   "w": 828,
-  "h": 740
+  "h": 740,
+  "sw": 828
  },
  "armoriq-platform/s-chip": {
   "w": 1391,
-  "h": 836
+  "h": 836,
+  "sw": 1200
  },
  "armoriq-platform/s-create": {
   "w": 1361,
-  "h": 1301
+  "h": 1301,
+  "sw": 1200
  },
  "armoriq-platform/s-empty": {
   "w": 2400,
-  "h": 1317
+  "h": 1317,
+  "sw": 1200
  },
  "armoriq-platform/s-flow": {
   "w": 2400,
-  "h": 1291
+  "h": 1291,
+  "sw": 1200
  },
  "armoriq-platform/s-graph": {
   "w": 2400,
-  "h": 1304
+  "h": 1304,
+  "sw": 1200
  },
  "armoriq-platform/s-login": {
   "w": 2400,
-  "h": 1302
+  "h": 1302,
+  "sw": 1200
  },
  "armoriq-platform/s-operate": {
   "w": 1469,
-  "h": 1109
+  "h": 1109,
+  "sw": 1200
  },
  "armoriq-platform/s-palette": {
   "w": 830,
-  "h": 800
+  "h": 800,
+  "sw": 830
  },
  "armoriq-platform/s-peek": {
   "w": 2400,
-  "h": 1823
+  "h": 1823,
+  "sw": 1200
  },
  "armoriq-platform/s-policy": {
   "w": 2400,
-  "h": 1300
+  "h": 1300,
+  "sw": 1200
  },
  "armoriq-platform/s-routing": {
   "w": 1200,
-  "h": 1130
+  "h": 1130,
+  "sw": 1200
  },
  "armoriq-platform/s-security": {
   "w": 2400,
-  "h": 1297
+  "h": 1297,
+  "sw": 1200
  },
  "armoriq-platform/s-stats": {
   "w": 1469,
-  "h": 1153
+  "h": 1153,
+  "sw": 1200
  },
  "armoriq-platform/s-type": {
   "w": 1695,
-  "h": 464
+  "h": 464,
+  "sw": 1200
  },
  "armoriq-platform/t-approval": {
   "w": 1656,
-  "h": 1480
+  "h": 1480,
+  "sw": 1200
  },
  "armoriq-platform/t-found": {
   "w": 2400,
-  "h": 1145
+  "h": 1145,
+  "sw": 1200
  },
  "armoriq-platform/t-palette": {
   "w": 1660,
-  "h": 1600
+  "h": 1600,
+  "sw": 1200
  },
  "armoriq-platform/t-type": {
   "w": 2400,
-  "h": 657
+  "h": 657,
+  "sw": 1200
  },
  "armoriq-platform/v-close": {
   "w": 1920,
   "h": 534,
-  "video": true
+  "video": true,
+  "sw": 1200
  },
  "armoriq-platform/v-header": {
   "w": 1920,
   "h": 1080,
-  "video": true
+  "video": true,
+  "sw": 1200
  },
  "armoriq-platform/v-inty": {
   "w": 1920,
   "h": 1080,
-  "video": true
+  "video": true,
+  "sw": 1200
  },
  "armoriq-platform/v-nav": {
   "w": 1920,
   "h": 982,
-  "video": true
+  "video": true,
+  "sw": 1200
  },
  "armoriq-platform/v-sorter": {
   "w": 1920,
   "h": 1190,
-  "video": true
+  "video": true,
+  "sw": 1200
  },
  "armoriq-platform/v-wall": {
   "w": 1920,
   "h": 1080,
-  "video": true
+  "video": true,
+  "sw": 1200
  },
  "armoriq-platform/v1-builder": {
   "w": 2000,
-  "h": 1080
+  "h": 1080,
+  "sw": 600
  },
  "armoriq-platform/wizard": {
   "w": 2000,
-  "h": 1185
+  "h": 1185,
+  "sw": 600
  },
  "armortools/analytics": {
   "w": 2000,
-  "h": 1452
+  "h": 1452,
+  "sw": 600
  },
  "armortools/analytics-light": {
   "w": 2000,
-  "h": 1452
+  "h": 1452,
+  "sw": 600
  },
  "armortools/briefing": {
   "w": 2000,
-  "h": 1433
+  "h": 1433,
+  "sw": 600
  },
  "armortools/chat": {
   "w": 1680,
-  "h": 1280
+  "h": 1280,
+  "sw": 600
  },
  "armortools/clip-analytics": {
   "w": 1600,
   "h": 1160,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "armortools/clip-chat": {
   "w": 1120,
   "h": 1200,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "armortools/clip-lenses": {
   "w": 1600,
   "h": 1160,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "armortools/cover": {
   "w": 1280,
-  "h": 1600
+  "h": 1600,
+  "sw": 800
  },
  "armortools/detail-ask": {
   "w": 2000,
-  "h": 1452
+  "h": 1452,
+  "sw": 600
  },
  "armortools/detail-chat": {
   "w": 2000,
-  "h": 1226
+  "h": 1226,
+  "sw": 600
  },
  "armortools/detail-timeline": {
   "w": 2000,
-  "h": 1000
+  "h": 1000,
+  "sw": 600
  },
  "armortools/detail-tree": {
   "w": 2000,
-  "h": 1000
+  "h": 1000,
+  "sw": 600
  },
  "armortools/home": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "armortools/home-light": {
   "w": 2000,
-  "h": 1452
+  "h": 1452,
+  "sw": 600
  },
  "armortools/intent": {
   "w": 2000,
-  "h": 903
+  "h": 903,
+  "sw": 600
  },
  "armortools/list": {
   "w": 2000,
-  "h": 1452
+  "h": 1452,
+  "sw": 600
  },
  "armortools/mascot": {
   "w": 1160,
-  "h": 1640
+  "h": 1640,
+  "sw": 600
  },
  "armortools/p-allnight": {
   "w": 2160,
-  "h": 2700
+  "h": 2700,
+  "sw": 1200
  },
  "armortools/p-bento": {
   "w": 2160,
-  "h": 2700
+  "h": 2700,
+  "sw": 1200
  },
  "armortools/p-briefing": {
   "w": 2400,
-  "h": 1350
+  "h": 1350,
+  "sw": 1200
  },
  "armortools/p-cost": {
   "w": 2160,
-  "h": 2700
+  "h": 2700,
+  "sw": 1200
  },
  "armortools/p-diptych": {
   "w": 2400,
-  "h": 1350
+  "h": 1350,
+  "sw": 1200
  },
  "armortools/p-four": {
   "w": 2160,
-  "h": 2700
+  "h": 2700,
+  "sw": 1200
  },
  "armortools/p-keys": {
   "w": 2400,
-  "h": 1350
+  "h": 1350,
+  "sw": 1200
  },
  "armortools/p-policies": {
   "w": 2160,
-  "h": 2700
+  "h": 2700,
+  "sw": 1200
  },
  "armortools/p-setup": {
   "w": 2400,
-  "h": 1350
+  "h": 1350,
+  "sw": 1200
  },
  "armortools/p-shadow": {
   "w": 2400,
-  "h": 1350
+  "h": 1350,
+  "sw": 1200
  },
  "armortools/policies": {
   "w": 2000,
-  "h": 1226
+  "h": 1226,
+  "sw": 600
  },
  "armortools/s-allnight": {
   "w": 1080,
-  "h": 1350
+  "h": 1350,
+  "sw": 1080
  },
  "armortools/s-bento": {
   "w": 1056,
-  "h": 1124
+  "h": 1124,
+  "sw": 1056
  },
  "armortools/s-c1": {
   "w": 1520,
-  "h": 824
+  "h": 824,
+  "sw": 1200
  },
  "armortools/s-c2": {
   "w": 1520,
-  "h": 824
+  "h": 824,
+  "sw": 1200
  },
  "armortools/s-c3": {
   "w": 1520,
-  "h": 824
+  "h": 824,
+  "sw": 1200
  },
  "armortools/s-c4": {
   "w": 1520,
-  "h": 824
+  "h": 824,
+  "sw": 1200
  },
  "armortools/s-chat": {
   "w": 2400,
-  "h": 1600
+  "h": 1600,
+  "sw": 1200
  },
  "armortools/s-cost": {
   "w": 1080,
-  "h": 1130
+  "h": 1130,
+  "sw": 1080
  },
  "armortools/s-diptych": {
   "w": 1920,
-  "h": 1080
+  "h": 1080,
+  "sw": 1200
  },
  "armortools/s-four": {
   "w": 1080,
-  "h": 1350
+  "h": 1350,
+  "sw": 1080
  },
  "armortools/s-policies": {
   "w": 2002,
-  "h": 1544
+  "h": 1544,
+  "sw": 1200
  },
  "armortools/s-rule": {
   "w": 2002,
-  "h": 1316
+  "h": 1316,
+  "sw": 1200
  },
  "armortools/s-signup": {
   "w": 2400,
-  "h": 1696
+  "h": 1696,
+  "sw": 1200
  },
  "armortools/s-team": {
   "w": 2002,
-  "h": 1212
+  "h": 1212,
+  "sw": 1200
  },
  "armortools/v-film": {
   "w": 1920,
   "h": 1080,
-  "video": true
+  "video": true,
+  "sw": 1200
  },
  "armortools/v-range": {
   "w": 1920,
   "h": 1080,
-  "video": true
+  "video": true,
+  "sw": 1200
  },
  "dash/b01-cover": {
   "w": 1920,
-  "h": 1405
+  "h": 1405,
+  "sw": 1200
  },
  "dash/b02-brief": {
   "w": 1920,
-  "h": 1586
+  "h": 1586,
+  "sw": 800
  },
  "dash/b05-tablet": {
   "w": 1920,
-  "h": 1617
+  "h": 1617,
+  "sw": 1200
  },
  "dash/b06-mobile": {
   "w": 1920,
-  "h": 1080
+  "h": 1080,
+  "sw": 1200
  },
  "dash/b09-glow": {
   "w": 1920,
-  "h": 1080
+  "h": 1080,
+  "sw": 1200
  },
  "dash/b10-volume": {
   "w": 1920,
-  "h": 1080
+  "h": 1080,
+  "sw": 1200
  },
  "dash/b11-diaries": {
   "w": 1920,
-  "h": 1080
+  "h": 1080,
+  "sw": 1200
  },
  "dash/b12-longmobile": {
   "w": 1920,
-  "h": 1950
+  "h": 1950,
+  "sw": 800
  },
  "dash/b16-type": {
   "w": 1920,
-  "h": 1080
+  "h": 1080,
+  "sw": 1200
  },
  "dash/b17-colour": {
   "w": 1920,
-  "h": 1080
+  "h": 1080,
+  "sw": 1200
  },
  "dash/b19-hero": {
   "w": 1920,
-  "h": 1080
+  "h": 1080,
+  "sw": 1200
  },
  "dash/b20-burnvol": {
   "w": 1920,
-  "h": 871
+  "h": 871,
+  "sw": 1200
  },
  "dash/b22-brand": {
   "w": 1920,
-  "h": 2565
+  "h": 2565,
+  "sw": 1200
  },
  "dash/b22b-social": {
   "w": 1920,
-  "h": 1350
+  "h": 1350,
+  "sw": 1200
  },
  "dash/b23-compare": {
   "w": 1920,
-  "h": 1080
+  "h": 1080,
+  "sw": 1200
  },
  "dash/b24-lineup": {
   "w": 1920,
-  "h": 1757
+  "h": 1757,
+  "sw": 800
  },
  "dash/b28-close": {
   "w": 1920,
-  "h": 1080
+  "h": 1080,
+  "sw": 1200
  },
  "dash/clip-buy": {
   "w": 1110,
   "h": 1350,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "dash/clip-hiw": {
   "w": 1800,
   "h": 882,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "dash/clip-loader": {
   "w": 1440,
   "h": 1020,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "dash/clip-sticky": {
   "w": 780,
   "h": 900,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "dash/cover": {
   "w": 1920,
-  "h": 1316
+  "h": 1316,
+  "sw": 800
  },
  "dash/iso-drawer": {
   "w": 896,
-  "h": 1800
+  "h": 1800,
+  "sw": 600
  },
  "dash/iso-pcard-burn": {
   "w": 640,
-  "h": 1112
+  "h": 1112,
+  "sw": 600
  },
  "dash/iso-pcard-glow": {
   "w": 640,
-  "h": 1112
+  "h": 1112,
+  "sw": 600
  },
  "dash/iso-pcard-volume": {
   "w": 640,
-  "h": 1109
+  "h": 1109,
+  "sw": 600
  },
  "dash/iso-research": {
   "w": 1500,
-  "h": 1080
+  "h": 1080,
+  "sw": 600
  },
  "dash/m-checkout": {
   "w": 780,
-  "h": 1688
+  "h": 1688,
+  "sw": 400
  },
  "dash/m-pdp": {
   "w": 780,
-  "h": 1688
+  "h": 1688,
+  "sw": 400
  },
  "dash/mobile": {
   "w": 780,
   "h": 1688,
-  "video": true
+  "video": true,
+  "sw": 400
  },
  "dash/p-billboard": {
   "w": 1920,
-  "h": 1316
+  "h": 1316,
+  "sw": 800
  },
  "dash/p-metro": {
   "w": 1920,
-  "h": 1316
+  "h": 1316,
+  "sw": 800
  },
  "dash/p-stage": {
   "w": 1920,
-  "h": 1316
+  "h": 1316,
+  "sw": 800
  },
  "dash/pdp-full": {
   "w": 1440,
-  "h": 10506
+  "h": 10506,
+  "sw": 800
  },
  "impressions-of-japan/01": {
   "w": 2000,
-  "h": 1500
+  "h": 1500,
+  "sw": 800
  },
  "impressions-of-japan/02": {
   "w": 2000,
-  "h": 1333
+  "h": 1333,
+  "sw": 800
  },
  "impressions-of-japan/03": {
   "w": 2000,
-  "h": 1333
+  "h": 1333,
+  "sw": 800
  },
  "impressions-of-japan/04": {
   "w": 2000,
-  "h": 3525
+  "h": 3525,
+  "sw": 800
  },
  "impressions-of-japan/05": {
   "w": 1751,
-  "h": 2480
+  "h": 2480,
+  "sw": 800
  },
  "impressions-of-japan/06": {
   "w": 1751,
-  "h": 2480
+  "h": 2480,
+  "sw": 800
  },
  "impressions-of-japan/07": {
   "w": 2000,
-  "h": 2970
+  "h": 2970,
+  "sw": 800
  },
  "impressions-of-japan/b-brief": {
   "w": 2000,
-  "h": 2111
+  "h": 2111,
+  "sw": 600
  },
  "impressions-of-japan/b-dark": {
   "w": 2000,
-  "h": 1500
+  "h": 1500,
+  "sw": 600
  },
  "impressions-of-japan/b-explore": {
   "w": 2000,
-  "h": 2948
+  "h": 2948,
+  "sw": 600
  },
  "impressions-of-japan/b-flat": {
   "w": 2000,
-  "h": 1341
+  "h": 1341,
+  "sw": 600
  },
  "impressions-of-japan/b-light": {
   "w": 2000,
-  "h": 1500
+  "h": 1500,
+  "sw": 600
  },
  "impressions-of-japan/b-open": {
   "w": 2000,
-  "h": 1332
+  "h": 1332,
+  "sw": 600
  },
  "impressions-of-japan/b-type": {
   "w": 2000,
-  "h": 1283
+  "h": 1283,
+  "sw": 600
  },
  "impressions-of-japan/cover": {
   "w": 2000,
-  "h": 1500
+  "h": 1500,
+  "sw": 800
  },
  "kuzara-green/01": {
   "w": 2000,
-  "h": 1071
+  "h": 1071,
+  "sw": 800
  },
  "kuzara-green/02": {
   "w": 2000,
-  "h": 1091
+  "h": 1091,
+  "sw": 800
  },
  "kuzara-green/03": {
   "w": 2000,
-  "h": 1071
+  "h": 1071,
+  "sw": 800
  },
  "kuzara-green/04": {
   "w": 2000,
-  "h": 1500
+  "h": 1500,
+  "sw": 800
  },
  "kuzara-green/05": {
   "w": 2000,
-  "h": 1334
+  "h": 1334,
+  "sw": 800
  },
  "kuzara-green/06": {
   "w": 2000,
-  "h": 1071
+  "h": 1071,
+  "sw": 800
  },
  "kuzara-green/07": {
   "w": 1080,
-  "h": 1350
+  "h": 1350,
+  "sw": 800
  },
  "kuzara-green/08": {
   "w": 2000,
-  "h": 1091
+  "h": 1091,
+  "sw": 800
  },
  "kuzara-green/b-banner": {
   "w": 2000,
-  "h": 1334
+  "h": 1334,
+  "sw": 600
  },
  "kuzara-green/b-cards": {
   "w": 2000,
-  "h": 1500
+  "h": 1500,
+  "sw": 600
  },
  "kuzara-green/b-colour": {
   "w": 2000,
-  "h": 1091
+  "h": 1091,
+  "sw": 600
  },
  "kuzara-green/b-mark": {
   "w": 2000,
-  "h": 1071
+  "h": 1071,
+  "sw": 600
  },
  "kuzara-green/b-posters": {
   "w": 2000,
-  "h": 1071
+  "h": 1071,
+  "sw": 600
  },
  "kuzara-green/b-site": {
   "w": 2000,
-  "h": 1091
+  "h": 1091,
+  "sw": 600
  },
  "kuzara-green/b-type": {
   "w": 2000,
-  "h": 1071
+  "h": 1071,
+  "sw": 600
  },
  "kuzara-green/cover": {
   "w": 2000,
-  "h": 1500
+  "h": 1500,
+  "sw": 800
  },
  "about/day": {
   "w": 1800,
-  "h": 1200
+  "h": 1200,
+  "sw": 800
  },
  "about/night": {
   "w": 1800,
-  "h": 1200
+  "h": 1200,
+  "sw": 800
  },
  "about/riverside": {
   "w": 1280,
-  "h": 1600
+  "h": 1600,
+  "sw": 640
  },
  "me/night": {
   "w": 1800,
-  "h": 1200
+  "h": 1200,
+  "sw": 800
  },
  "me/portrait": {
   "w": 1600,
-  "h": 2000
+  "h": 2000,
+  "sw": 800
  },
  "me/riverside": {
   "w": 1280,
-  "h": 1600
+  "h": 1600,
+  "sw": 800
  },
  "me/working": {
   "w": 1800,
-  "h": 1200
+  "h": 1200,
+  "sw": 800
  },
  "navu-kavacha/c-check": {
   "w": 780,
-  "h": 1736
+  "h": 1736,
+  "sw": 400
  },
  "navu-kavacha/c-done": {
   "w": 780,
-  "h": 1731
+  "h": 1731,
+  "sw": 400
  },
  "navu-kavacha/c-extract": {
   "w": 780,
-  "h": 1730
+  "h": 1730,
+  "sw": 400
  },
  "navu-kavacha/c-home": {
   "w": 780,
-  "h": 1736
+  "h": 1736,
+  "sw": 400
  },
  "navu-kavacha/c-language": {
   "w": 780,
-  "h": 1730
+  "h": 1730,
+  "sw": 400
  },
  "navu-kavacha/c-passbook": {
   "w": 780,
-  "h": 1730
+  "h": 1730,
+  "sw": 400
  },
  "navu-kavacha/c-pay": {
   "w": 780,
-  "h": 1737
+  "h": 1737,
+  "sw": 400
  },
  "navu-kavacha/c-route": {
   "w": 780,
-  "h": 1736
+  "h": 1736,
+  "sw": 400
  },
  "navu-kavacha/c-scan": {
   "w": 780,
-  "h": 1736
+  "h": 1736,
+  "sw": 400
  },
  "navu-kavacha/c-team": {
   "w": 780,
-  "h": 1730
+  "h": 1730,
+  "sw": 400
  },
  "navu-kavacha/c-wait": {
   "w": 780,
-  "h": 1730
+  "h": 1730,
+  "sw": 400
  },
  "navu-kavacha/clip-handover": {
   "w": 1400,
   "h": 1046,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "navu-kavacha/clip-mixed": {
   "w": 1240,
   "h": 1182,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "navu-kavacha/clip-wait": {
   "w": 760,
   "h": 1062,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "navu-kavacha/cover": {
   "w": 1400,
-  "h": 1046
+  "h": 1046,
+  "sw": 600
  },
  "navu-kavacha/i-verify": {
   "w": 780,
-  "h": 1736
+  "h": 1736,
+  "sw": 400
  },
  "navu-kavacha/r-flag": {
   "w": 780,
-  "h": 1731
+  "h": 1731,
+  "sw": 400
  },
  "navu-kavacha/r-kit": {
   "w": 780,
-  "h": 1730
+  "h": 1730,
+  "sw": 400
  },
  "navu-kavacha/r-month": {
   "w": 780,
-  "h": 1730
+  "h": 1730,
+  "sw": 400
  },
  "navu-kavacha/r-question": {
   "w": 780,
-  "h": 1736
+  "h": 1736,
+  "sw": 400
  },
  "navu-kavacha/r-receipt": {
   "w": 780,
-  "h": 1731
+  "h": 1731,
+  "sw": 400
  },
  "navu-kavacha/r-resolved": {
   "w": 780,
-  "h": 1731
+  "h": 1731,
+  "sw": 400
  },
  "navu-kavacha/r-streams": {
   "w": 780,
-  "h": 1730
+  "h": 1730,
+  "sw": 400
  },
  "navu-kavacha/r-thanks": {
   "w": 780,
-  "h": 1736
+  "h": 1736,
+  "sw": 400
  },
  "navu-kavacha/v0-dignity": {
   "w": 780,
-  "h": 1688
+  "h": 1688,
+  "sw": 400
  },
  "navu-kavacha/v0-home": {
   "w": 780,
-  "h": 1688
+  "h": 1688,
+  "sw": 400
  },
  "navu-kavacha/w-whatsapp": {
   "w": 780,
-  "h": 1731
+  "h": 1731,
+  "sw": 400
  },
  "one-strip/b01": {
   "w": 1400,
   "h": 760,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "one-strip/b02": {
   "w": 1400,
-  "h": 400
+  "h": 400,
+  "sw": 600
  },
  "one-strip/b03": {
   "w": 1400,
-  "h": 350
+  "h": 350,
+  "sw": 600
  },
  "one-strip/b04": {
   "w": 1400,
-  "h": 430
+  "h": 430,
+  "sw": 600
  },
  "one-strip/b05": {
   "w": 1400,
   "h": 942,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "one-strip/b06": {
   "w": 1400,
-  "h": 1089
+  "h": 1089,
+  "sw": 600
  },
  "one-strip/b07": {
   "w": 1400,
   "h": 1634,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "one-strip/b08": {
   "w": 1400,
   "h": 714,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "one-strip/b09": {
   "w": 1400,
   "h": 1316,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "one-strip/b10": {
   "w": 1400,
-  "h": 430
+  "h": 430,
+  "sw": 600
  },
  "one-strip/b11": {
   "w": 1400,
   "h": 942,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "one-strip/b12": {
   "w": 1400,
-  "h": 1089
+  "h": 1089,
+  "sw": 600
  },
  "one-strip/b13": {
   "w": 1400,
   "h": 1316,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "one-strip/b14": {
   "w": 1400,
   "h": 1036,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "one-strip/b15": {
   "w": 1400,
-  "h": 430
+  "h": 430,
+  "sw": 600
  },
  "one-strip/b16": {
   "w": 1400,
   "h": 1634,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "one-strip/b17": {
   "w": 1400,
   "h": 942,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "one-strip/b18": {
   "w": 1400,
-  "h": 1089
+  "h": 1089,
+  "sw": 600
  },
  "one-strip/b19": {
   "w": 1400,
   "h": 784,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "one-strip/b20": {
   "w": 1400,
   "h": 1232,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "one-strip/b21": {
   "w": 1400,
-  "h": 430
+  "h": 430,
+  "sw": 600
  },
  "one-strip/b22": {
   "w": 1400,
   "h": 942,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "one-strip/b23": {
   "w": 1400,
   "h": 964,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "one-strip/b24": {
   "w": 1400,
-  "h": 1157
+  "h": 1157,
+  "sw": 600
  },
  "one-strip/b25": {
   "w": 1400,
-  "h": 430
+  "h": 430,
+  "sw": 600
  },
  "one-strip/b26": {
   "w": 1400,
   "h": 942,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "one-strip/b27": {
   "w": 1400,
-  "h": 1157
+  "h": 1157,
+  "sw": 600
  },
  "one-strip/b28": {
   "w": 1400,
   "h": 1422,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "one-strip/b29": {
   "w": 1400,
-  "h": 1221
+  "h": 1221,
+  "sw": 600
  },
  "one-strip/b30": {
   "w": 1400,
   "h": 840,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "one-strip/b31": {
   "w": 1400,
-  "h": 490
+  "h": 490,
+  "sw": 600
  },
  "one-strip/cover": {
   "w": 1616,
-  "h": 1264
+  "h": 1264,
+  "sw": 600
  },
  "pankti/cover": {
   "w": 2000,
-  "h": 1200
+  "h": 1200,
+  "sw": 600
  },
  "pankti/p01": {
   "w": 1400,
   "h": 840,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "pankti/p02": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "pankti/p03": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "pankti/p04": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "pankti/p05": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "pankti/p06": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "pankti/p07": {
   "w": 1400,
   "h": 840,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "pankti/p08": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "pankti/p09": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "pankti/p10": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "pankti/p11": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "pankti/p12": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "pankti/p13": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "pankti/p14": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "pankti/p15": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "pankti/p16": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "pankti/p17": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "pankti/p18": {
   "w": 1400,
   "h": 840,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "pankti/p19": {
   "w": 1400,
   "h": 840,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "pankti/p20": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "pankti/p21": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "pankti/p22": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "pankti/p23": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "pankti/p24": {
   "w": 1400,
-  "h": 420
+  "h": 420,
+  "sw": 600
  },
  "pankti/p25": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "pankti/p26": {
   "w": 1400,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "papersseum/clip-forge": {
   "w": 1400,
   "h": 898,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "papersseum/clip-intro": {
   "w": 1440,
   "h": 780,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "papersseum/clip-match": {
   "w": 600,
   "h": 600,
-  "video": true
+  "video": true,
+  "sw": 400
  },
  "papersseum/cover": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "papersseum/cta": {
   "w": 1800,
-  "h": 694
+  "h": 694,
+  "sw": 600
  },
  "papersseum/elo": {
   "w": 1800,
-  "h": 435
+  "h": 435,
+  "sw": 600
  },
  "papersseum/fj-arch": {
   "w": 2400,
-  "h": 1332
+  "h": 1332,
+  "sw": 600
  },
  "papersseum/fj-board": {
   "w": 1711,
-  "h": 9000
+  "h": 9000,
+  "sw": 600
  },
  "papersseum/fj-matrix": {
   "w": 2400,
-  "h": 972
+  "h": 972,
+  "sw": 600
  },
  "papersseum/fj-sitemap": {
   "w": 2400,
-  "h": 1960
+  "h": 1960,
+  "sw": 600
  },
  "papersseum/fj-states": {
   "w": 2400,
-  "h": 2069
+  "h": 2069,
+  "sw": 600
  },
  "papersseum/fj-upload": {
   "w": 2400,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "papersseum/forge-page": {
   "w": 1800,
-  "h": 1155
+  "h": 1155,
+  "sw": 600
  },
  "papersseum/lbtable": {
   "w": 1248,
-  "h": 1120
+  "h": 1120,
+  "sw": 600
  },
  "papersseum/lbtable-dark": {
   "w": 1248,
-  "h": 1120
+  "h": 1120,
+  "sw": 600
  },
  "papersseum/m-bot": {
   "w": 780,
-  "h": 1688
+  "h": 1688,
+  "sw": 400
  },
  "papersseum/m-home": {
   "w": 780,
-  "h": 1688
+  "h": 1688,
+  "sw": 400
  },
  "papersseum/m-leaderboard": {
   "w": 780,
-  "h": 1688
+  "h": 1688,
+  "sw": 400
  },
  "papersseum/matchrows": {
   "w": 1800,
-  "h": 861
+  "h": 861,
+  "sw": 600
  },
  "papersseum/matchrows-dark": {
   "w": 1800,
-  "h": 861
+  "h": 861,
+  "sw": 600
  },
  "papersseum/me-check": {
   "w": 1800,
-  "h": 569
+  "h": 569,
+  "sw": 600
  },
  "papersseum/podium": {
   "w": 1800,
-  "h": 771
+  "h": 771,
+  "sw": 600
  },
  "papersseum/podium-dark": {
   "w": 1800,
-  "h": 771
+  "h": 771,
+  "sw": 600
  },
  "papersseum/profile": {
   "w": 1800,
-  "h": 484
+  "h": 484,
+  "sw": 600
  },
  "papersseum/result": {
   "w": 1800,
-  "h": 580
+  "h": 580,
+  "sw": 600
  },
  "papersseum/roster": {
   "w": 1800,
-  "h": 252
+  "h": 252,
+  "sw": 600
  },
  "papersseum/rules": {
   "w": 1800,
-  "h": 1354
+  "h": 1354,
+  "sw": 600
  },
  "papersseum/rules-dark": {
   "w": 1800,
-  "h": 1354
+  "h": 1354,
+  "sw": 600
  },
  "papersseum/versions": {
   "w": 1800,
-  "h": 857
+  "h": 857,
+  "sw": 600
  },
  "papersseum/welcome": {
   "w": 1800,
-  "h": 1015
+  "h": 1015,
+  "sw": 600
  },
  "papersseum/wipe-a": {
   "w": 1440,
-  "h": 900
+  "h": 900,
+  "sw": 600
  },
  "papersseum/wipe-b": {
   "w": 1440,
-  "h": 900
+  "h": 900,
+  "sw": 600
  },
  "platform-design-system/01": {
   "w": 1920,
-  "h": 1500
+  "h": 1500,
+  "sw": 600
  },
  "platform-design-system/02": {
   "w": 1920,
-  "h": 1954
+  "h": 1954,
+  "sw": 600
  },
  "platform-design-system/03": {
   "w": 1920,
-  "h": 1081
+  "h": 1081,
+  "sw": 600
  },
  "platform-design-system/04": {
   "w": 1920,
-  "h": 1468
+  "h": 1468,
+  "sw": 600
  },
  "platform-design-system/05": {
   "w": 1920,
-  "h": 1465
+  "h": 1465,
+  "sw": 600
  },
  "platform-design-system/06": {
   "w": 1920,
-  "h": 2345
+  "h": 2345,
+  "sw": 600
  },
  "platform-design-system/07": {
   "w": 1920,
-  "h": 1940
+  "h": 1940,
+  "sw": 600
  },
  "platform-design-system/08": {
   "w": 1920,
-  "h": 1282
+  "h": 1282,
+  "sw": 600
  },
  "platform-design-system/09": {
   "w": 1920,
-  "h": 1907
+  "h": 1907,
+  "sw": 600
  },
  "platform-design-system/10": {
   "w": 1920,
-  "h": 1745
+  "h": 1745,
+  "sw": 600
  },
  "platform-design-system/11": {
   "w": 1920,
-  "h": 1081
+  "h": 1081,
+  "sw": 600
  },
  "platform-design-system/12": {
   "w": 1920,
-  "h": 2608
+  "h": 2608,
+  "sw": 600
  },
  "platform-design-system/13": {
   "w": 1920,
-  "h": 2261
+  "h": 2261,
+  "sw": 600
  },
  "platform-design-system/14": {
   "w": 1920,
-  "h": 1532
+  "h": 1532,
+  "sw": 600
  },
  "platform-design-system/15": {
   "w": 1920,
-  "h": 2148
+  "h": 2148,
+  "sw": 600
  },
  "platform-design-system/16": {
   "w": 1920,
-  "h": 1340
+  "h": 1340,
+  "sw": 600
  },
  "platform-design-system/17": {
   "w": 1920,
-  "h": 3266
+  "h": 3266,
+  "sw": 600
  },
  "platform-design-system/18": {
   "w": 1920,
-  "h": 1081
+  "h": 1081,
+  "sw": 600
  },
  "platform-design-system/19": {
   "w": 1920,
-  "h": 1840
+  "h": 1840,
+  "sw": 600
  },
  "platform-design-system/20": {
   "w": 1920,
-  "h": 1687
+  "h": 1687,
+  "sw": 600
  },
  "platform-design-system/21": {
   "w": 1920,
-  "h": 1876
+  "h": 1876,
+  "sw": 600
  },
  "platform-design-system/22": {
   "w": 1920,
-  "h": 1920
+  "h": 1920,
+  "sw": 600
  },
  "platform-design-system/23": {
   "w": 1920,
-  "h": 1001
+  "h": 1001,
+  "sw": 600
  },
  "platform-design-system/all": {
   "w": 1920,
-  "h": 1236
+  "h": 1236,
+  "sw": 600
  },
  "platform-design-system/cover": {
   "w": 1920,
-  "h": 1080
+  "h": 1080,
+  "sw": 600
  },
  "platform-design-system/v3-01": {
   "w": 2000,
-  "h": 1562
+  "h": 1562,
+  "sw": 600
  },
  "platform-design-system/v3-02": {
   "w": 2000,
-  "h": 1125
+  "h": 1125,
+  "sw": 600
  },
  "platform-design-system/v3-03": {
   "w": 2000,
-  "h": 2161
+  "h": 2161,
+  "sw": 600
  },
  "platform-design-system/v3-04": {
   "w": 2000,
-  "h": 1229
+  "h": 1229,
+  "sw": 600
  },
  "platform-design-system/v3-05": {
   "w": 2000,
-  "h": 1431
+  "h": 1431,
+  "sw": 600
  },
  "platform-design-system/v3-06": {
   "w": 2000,
-  "h": 2819
+  "h": 2819,
+  "sw": 600
  },
  "platform-design-system/v3-07": {
   "w": 2000,
-  "h": 2475
+  "h": 2475,
+  "sw": 600
  },
  "platform-design-system/v3-08": {
   "w": 2000,
-  "h": 1612
+  "h": 1612,
+  "sw": 600
  },
  "platform-design-system/v3-09": {
   "w": 2000,
-  "h": 1935
+  "h": 1935,
+  "sw": 600
  },
  "platform-design-system/v3-10": {
   "w": 2000,
-  "h": 1342
+  "h": 1342,
+  "sw": 600
  },
  "platform-design-system/v3-11": {
   "w": 2000,
-  "h": 2140
+  "h": 2140,
+  "sw": 600
  },
  "platform-design-system/v3-12": {
   "w": 2000,
-  "h": 1744
+  "h": 1744,
+  "sw": 600
  },
  "play/agent": {
   "w": 2000,
   "h": 1038,
-  "video": true
+  "video": true,
+  "sw": 800
  },
  "play/button-3d": {
   "w": 1480,
   "h": 988,
-  "video": true
+  "video": true,
+  "sw": 800
  },
  "play/chess": {
   "w": 1786,
-  "h": 2526
+  "h": 2526,
+  "sw": 800
  },
  "play/cube": {
   "w": 1920,
   "h": 1080,
-  "video": true
+  "video": true,
+  "sw": 800
  },
  "play/folder": {
   "w": 2000,
   "h": 1052,
-  "video": true
+  "video": true,
+  "sw": 800
  },
  "play/folders": {
   "w": 1980,
   "h": 1742,
-  "video": true
+  "video": true,
+  "sw": 800
  },
  "play/holdout": {
   "w": 1920,
   "h": 1080,
-  "video": true
+  "video": true,
+  "sw": 800
  },
  "play/inbox-stack": {
   "w": 1080,
   "h": 1080,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "play/inty-gate": {
   "w": 1440,
   "h": 810,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "play/inty-states": {
   "w": 1440,
   "h": 810,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "play/irtiqa": {
   "w": 2000,
-  "h": 2781
+  "h": 2781,
+  "sw": 800
  },
  "play/mems": {
   "w": 1785,
-  "h": 2757
+  "h": 2757,
+  "sw": 800
  },
  "play/one-strip-layers": {
   "w": 1080,
   "h": 1350,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "play/one-strip-palette": {
   "w": 1080,
   "h": 1350,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "play/one-strip-phones": {
   "w": 1080,
   "h": 1350,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "play/open-mic": {
   "w": 1785,
-  "h": 2526
+  "h": 2526,
+  "sw": 800
  },
  "play/orb-bloom": {
   "w": 1536,
-  "h": 721
+  "h": 721,
+  "sw": 800
  },
  "play/orb-waves": {
   "w": 1536,
-  "h": 721
+  "h": 721,
+  "sw": 800
  },
  "play/orbita": {
   "w": 2000,
-  "h": 1333
+  "h": 1333,
+  "sw": 800
  },
  "play/pankti-nib": {
   "w": 1080,
   "h": 1350,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "play/pankti-ramayana": {
   "w": 1400,
   "h": 840,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "play/papersseum-riders": {
   "w": 1440,
   "h": 810,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "play/papersseum-states": {
   "w": 1080,
   "h": 1350,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "play/project-card": {
   "w": 1920,
   "h": 1080,
-  "video": true
+  "video": true,
+  "sw": 800
  },
  "play/spatial": {
   "w": 1920,
   "h": 1080,
-  "video": true
+  "video": true,
+  "sw": 800
  },
  "play/state-speaking": {
   "w": 760,
-  "h": 461
+  "h": 461,
+  "sw": 760
  },
  "play/state-thinking": {
   "w": 760,
-  "h": 461
+  "h": 461,
+  "sw": 760
  },
  "play/stickers": {
   "w": 2000,
   "h": 1084,
-  "video": true
+  "video": true,
+  "sw": 800
  },
  "play/svizzera": {
   "w": 1149,
-  "h": 1369
+  "h": 1369,
+  "sw": 800
  },
  "play/uniphyte": {
   "w": 1080,
-  "h": 1080
+  "h": 1080,
+  "sw": 800
  },
  "play/uniphyte-banner": {
   "w": 1454,
-  "h": 810
+  "h": 810,
+  "sw": 800
  },
  "shopstr/01": {
   "w": 1536,
-  "h": 1024
+  "h": 1024,
+  "sw": 800
  },
  "shopstr/02": {
   "w": 1536,
-  "h": 829
+  "h": 829,
+  "sw": 800
  },
  "shopstr/03": {
   "w": 1536,
-  "h": 970
+  "h": 970,
+  "sw": 800
  },
  "shopstr/04": {
   "w": 1536,
-  "h": 952
+  "h": 952,
+  "sw": 800
  },
  "shopstr/05": {
   "w": 1536,
-  "h": 864
+  "h": 864,
+  "sw": 800
  },
  "shopstr/06": {
   "w": 1536,
-  "h": 1237
+  "h": 1237,
+  "sw": 800
  },
  "shopstr/07": {
   "w": 1536,
-  "h": 960
+  "h": 960,
+  "sw": 800
  },
  "shopstr/08": {
   "w": 1536,
-  "h": 658
+  "h": 658,
+  "sw": 800
  },
  "shopstr/09": {
   "w": 1536,
-  "h": 952
+  "h": 952,
+  "sw": 800
  },
  "shopstr/b-circular-economy": {
   "w": 1536,
-  "h": 864
+  "h": 864,
+  "sw": 600
  },
  "shopstr/b-design-system-iterations": {
   "w": 1536,
-  "h": 970
+  "h": 970,
+  "sw": 600
  },
  "shopstr/b-figjam-buyer-journey": {
   "w": 1536,
-  "h": 829
+  "h": 829,
+  "sw": 600
  },
  "shopstr/b-handoff-plan": {
   "w": 1536,
-  "h": 658
+  "h": 658,
+  "sw": 600
  },
  "shopstr/b-loading-empty-states": {
   "w": 1536,
-  "h": 1237
+  "h": 1237,
+  "sw": 600
  },
  "shopstr/cover": {
   "w": 1536,
-  "h": 1024
+  "h": 1024,
+  "sw": 800
  },
  "shopstr/s-404": {
   "w": 1800,
-  "h": 1125
+  "h": 1125,
+  "sw": 600
  },
  "shopstr/s-buybox": {
   "w": 1064,
-  "h": 1668
+  "h": 1668,
+  "sw": 600
  },
  "shopstr/s-cats": {
   "w": 1800,
-  "h": 311
+  "h": 311,
+  "sw": 600
  },
  "shopstr/s-checkout-1": {
   "w": 1200,
-  "h": 1500
+  "h": 1500,
+  "sw": 400
  },
  "shopstr/s-checkout-2": {
   "w": 1200,
-  "h": 1500
+  "h": 1500,
+  "sw": 400
  },
  "shopstr/s-checkout-3": {
   "w": 1200,
-  "h": 1500
+  "h": 1500,
+  "sw": 400
  },
  "shopstr/s-checkout-4": {
   "w": 1200,
-  "h": 1500
+  "h": 1500,
+  "sw": 400
  },
  "shopstr/s-checkout-5": {
   "w": 1200,
-  "h": 1500
+  "h": 1500,
+  "sw": 400
  },
  "shopstr/s-clip-boot": {
   "w": 1280,
   "h": 840,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "shopstr/s-clip-cart": {
   "w": 1312,
   "h": 960,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "shopstr/s-clip-mscroll": {
   "w": 780,
   "h": 1688,
-  "video": true
+  "video": true,
+  "sw": 400
  },
  "shopstr/s-community": {
   "w": 1600,
-  "h": 1333
+  "h": 1333,
+  "sw": 600
  },
  "shopstr/s-editors": {
   "w": 1600,
-  "h": 499
+  "h": 499,
+  "sw": 600
  },
  "shopstr/s-m-checkout": {
   "w": 780,
-  "h": 1688
+  "h": 1688,
+  "sw": 400
  },
  "shopstr/s-m-listing": {
   "w": 780,
-  "h": 1688
+  "h": 1688,
+  "sw": 400
  },
  "shopstr/s-m-market": {
   "w": 780,
-  "h": 1688
+  "h": 1688,
+  "sw": 400
  },
  "shopstr/s-m-wallet": {
   "w": 780,
-  "h": 1688
+  "h": 1688,
+  "sw": 400
  },
  "shopstr/s-market": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "shopstr/s-orders": {
   "w": 1536,
-  "h": 1000
+  "h": 1000,
+  "sw": 600
  },
  "shopstr/s-prod-0": {
   "w": 600,
-  "h": 600
+  "h": 600,
+  "sw": 300
  },
  "shopstr/s-prod-1": {
   "w": 600,
-  "h": 600
+  "h": 600,
+  "sw": 300
  },
  "shopstr/s-prod-2": {
   "w": 600,
-  "h": 600
+  "h": 600,
+  "sw": 300
  },
  "shopstr/s-prod-3": {
   "w": 600,
-  "h": 600
+  "h": 600,
+  "sw": 300
  },
  "shopstr/s-reviews": {
   "w": 1064,
-  "h": 784
+  "h": 784,
+  "sw": 600
  },
  "shopstr/s-sell": {
   "w": 1800,
-  "h": 1125
+  "h": 1125,
+  "sw": 600
  },
  "shopstr/s-wallet": {
   "w": 1800,
-  "h": 1125
+  "h": 1125,
+  "sw": 600
  },
  "skills/approval-held": {
   "w": 702,
   "h": 440,
-  "video": true
+  "video": true,
+  "sw": 702
  },
  "skills/dash-sticky": {
   "w": 382,
   "h": 440,
-  "video": true
+  "video": true,
+  "sw": 382
  },
  "skills/ds-badges": {
   "w": 1440,
-  "h": 544
+  "h": 544,
+  "sw": 600
  },
  "skills/ds-banners": {
   "w": 1400,
-  "h": 848
+  "h": 848,
+  "sw": 600
  },
  "skills/ds-button": {
   "w": 960,
   "h": 440,
-  "video": true
+  "video": true,
+  "sw": 960
  },
  "skills/ds-forms": {
   "w": 772,
   "h": 440,
-  "video": true
+  "video": true,
+  "sw": 772
  },
  "skills/ds-themes": {
   "w": 1200,
-  "h": 750
+  "h": 750,
+  "sw": 600
  },
  "skills/inbox-stack": {
   "w": 440,
   "h": 440,
-  "video": true
+  "video": true,
+  "sw": 440
  },
  "skills/navu-handover": {
   "w": 588,
   "h": 440,
-  "video": true
+  "video": true,
+  "sw": 588
  },
  "skills/one-strip-palette": {
   "w": 352,
   "h": 440,
-  "video": true
+  "video": true,
+  "sw": 352
  },
  "skills/pankti-ramayana": {
   "w": 734,
   "h": 440,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "skills/sct-reroll": {
   "w": 456,
   "h": 440,
-  "video": true
+  "video": true,
+  "sw": 456
  },
  "skills/udte-states": {
   "w": 782,
   "h": 440,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "smile-share/01": {
   "w": 2000,
-  "h": 1500
+  "h": 1500,
+  "sw": 800
  },
  "smile-share/02": {
   "w": 2000,
-  "h": 1102
+  "h": 1102,
+  "sw": 800
  },
  "smile-share/03": {
   "w": 2000,
-  "h": 1123
+  "h": 1123,
+  "sw": 800
  },
  "smile-share/04": {
   "w": 2000,
-  "h": 1119
+  "h": 1119,
+  "sw": 800
  },
  "smile-share/05": {
   "w": 1200,
-  "h": 900
+  "h": 900,
+  "sw": 800
  },
  "smile-share/06": {
   "w": 1248,
-  "h": 897
+  "h": 897,
+  "sw": 800
  },
  "smile-share/07": {
   "w": 2000,
-  "h": 1545
+  "h": 1545,
+  "sw": 800
  },
  "smile-share/b01-cover": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "smile-share/b02-intro": {
   "w": 2000,
-  "h": 2083
+  "h": 2083,
+  "sw": 600
  },
  "smile-share/b03-process": {
   "w": 2000,
-  "h": 1042
+  "h": 1042,
+  "sw": 600
  },
  "smile-share/b04-collage": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "smile-share/b05-logo": {
   "w": 2000,
-  "h": 1146
+  "h": 1146,
+  "sw": 600
  },
  "smile-share/b06-hero": {
   "w": 2000,
-  "h": 1125
+  "h": 1125,
+  "sw": 600
  },
  "smile-share/b07-givers": {
   "w": 2000,
-  "h": 1562
+  "h": 1562,
+  "sw": 600
  },
  "smile-share/b08-problem": {
   "w": 2000,
-  "h": 1146
+  "h": 1146,
+  "sw": 600
  },
  "smile-share/b09-insights": {
   "w": 2000,
-  "h": 1146
+  "h": 1146,
+  "sw": 600
  },
  "smile-share/b10-journey": {
   "w": 2000,
-  "h": 1562
+  "h": 1562,
+  "sw": 600
  },
  "smile-share/b11-goals": {
   "w": 2000,
-  "h": 1667
+  "h": 1667,
+  "sw": 600
  },
  "smile-share/b12-type": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "smile-share/b13-built": {
   "w": 2000,
-  "h": 1979
+  "h": 1979,
+  "sw": 600
  },
  "smile-share/b14-stage": {
   "w": 2000,
-  "h": 1198
+  "h": 1198,
+  "sw": 600
  },
  "smile-share/b15-home": {
   "w": 2000,
-  "h": 1354
+  "h": 1354,
+  "sw": 600
  },
  "smile-share/b16-chapter-pay": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "smile-share/b17-setup": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "smile-share/b18-roundup": {
   "w": 2000,
-  "h": 1042
+  "h": 1042,
+  "sw": 600
  },
  "smile-share/b19-campaign": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "smile-share/b20-progress": {
   "w": 2000,
-  "h": 1125
+  "h": 1125,
+  "sw": 600
  },
  "smile-share/b21-chapter-stories": {
   "w": 2000,
-  "h": 1354
+  "h": 1354,
+  "sw": 600
  },
  "smile-share/b22-stories": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "smile-share/b23-share": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "smile-share/b24-new": {
   "w": 2000,
-  "h": 1354
+  "h": 1354,
+  "sw": 600
  },
  "smile-share/b25-counter": {
   "w": 2000,
-  "h": 1125
+  "h": 1125,
+  "sw": 600
  },
  "smile-share/b26-donations": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "smile-share/b27-explore": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "smile-share/b29-all": {
   "w": 2000,
-  "h": 2292
+  "h": 2292,
+  "sw": 600
  },
  "smile-share/b30-billboard": {
   "w": 2000,
-  "h": 1125
+  "h": 1125,
+  "sw": 600
  },
  "smile-share/b32-close": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "smile-share/cover": {
   "w": 1200,
-  "h": 900
+  "h": 900,
+  "sw": 800
  },
  "smile-share/cover-behance": {
   "w": 2000,
-  "h": 1563
+  "h": 1563,
+  "sw": 600
  },
  "social-content-tool/01": {
   "w": 956,
   "h": 1264,
-  "video": true
+  "video": true,
+  "sw": 800
  },
  "social-content-tool/clip-intro": {
   "w": 1440,
   "h": 900,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "social-content-tool/clip-reroll": {
   "w": 900,
   "h": 868,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "social-content-tool/clip-sizes": {
   "w": 1100,
   "h": 942,
-  "video": true
+  "video": true,
+  "sw": 600
  },
  "social-content-tool/cover": {
   "w": 1574,
   "h": 1590,
-  "video": true
+  "video": true,
+  "sw": 800
  },
  "social-content-tool/editor": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "social-content-tool/editor-oktane": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "social-content-tool/editor-story": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "social-content-tool/editor-tip": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "social-content-tool/export": {
   "w": 1080,
-  "h": 840
+  "h": 840,
+  "sw": 600
  },
  "social-content-tool/help": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "social-content-tool/home": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "social-content-tool/library-empty": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "social-content-tool/make-sizes": {
   "w": 1680,
-  "h": 1560
+  "h": 1560,
+  "sw": 600
  },
  "social-content-tool/settings": {
   "w": 1680,
-  "h": 1680
+  "h": 1680,
+  "sw": 600
  },
  "social-content-tool/templates": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "social-content-tool/templates-story": {
   "w": 2000,
-  "h": 1250
+  "h": 1250,
+  "sw": 600
  },
  "udte-bhawre/cover": {
   "w": 2000,
-  "h": 1500
+  "h": 1500,
+  "sw": 800
  },
  "udte-bhawre/n-pim-spec": {
   "w": 2000,
-  "h": 1500
+  "h": 1500,
+  "sw": 800
  },
  "udte-bhawre/n-poster-bo": {
   "w": 1600,
-  "h": 2000
+  "h": 2000,
+  "sw": 800
  },
  "udte-bhawre/n-poster-penny": {
   "w": 1600,
-  "h": 2000
+  "h": 2000,
+  "sw": 800
  },
  "udte-bhawre/n-poster-pim": {
   "w": 1600,
-  "h": 2000
+  "h": 2000,
+  "sw": 800
  },
  "udte-bhawre/n-poster-tuck": {
   "w": 1600,
-  "h": 2000
+  "h": 2000,
+  "sw": 800
  },
  "udte-bhawre/n-poster-zip": {
   "w": 1600,
-  "h": 2000
+  "h": 2000,
+  "sw": 800
  },
  "udte-bhawre/n-team": {
   "w": 2000,
-  "h": 1500
+  "h": 1500,
+  "sw": 800
  },
  "udte-bhawre/n-tuck": {
   "w": 2000,
-  "h": 1500
+  "h": 1500,
+  "sw": 800
  },
  "udte-bhawre/p-approval": {
   "w": 2400,
-  "h": 1800
+  "h": 1800,
+  "sw": 1200
  },
  "udte-bhawre/p-breaks": {
   "w": 2400,
-  "h": 1800
+  "h": 1800,
+  "sw": 1200
  },
  "udte-bhawre/p-kite": {
   "w": 2400,
-  "h": 1608
+  "h": 1608,
+  "sw": 1200
  },
  "udte-bhawre/p-pim": {
   "w": 2160,
-  "h": 2700
+  "h": 2700,
+  "sw": 1200
  },
  "udte-bhawre/p-tuck": {
   "w": 2160,
-  "h": 2700
+  "h": 2700,
+  "sw": 1200
  },
  "udte-bhawre/p-zip": {
   "w": 2160,
-  "h": 2700
+  "h": 2700,
+  "sw": 1200
  },
  "udte-bhawre/v-home": {
   "w": 1600,
   "h": 900,
-  "video": true
+  "video": true,
+  "sw": 1200
  },
  "udte-bhawre/v-mark": {
   "w": 1600,
   "h": 1200,
-  "video": true
+  "video": true,
+  "sw": 1200
  },
  "udte-bhawre/v-states": {
   "w": 1600,
   "h": 900,
-  "video": true
+  "video": true,
+  "sw": 1200
  },
  "udte-bhawre/v-summon": {
   "w": 1600,
   "h": 900,
-  "video": true
+  "video": true,
+  "sw": 1200
  },
  "udte-bhawre/v-toss": {
   "w": 1600,
   "h": 900,
-  "video": true
+  "video": true,
+  "sw": 1200
  },
  "udte-bhawre/v-turn": {
   "w": 1080,
   "h": 1080,
-  "video": true
+  "video": true,
+  "sw": 800
  },
  "udte-bhawre/v-welcome": {
   "w": 1600,
   "h": 1200,
-  "video": true
+  "video": true,
+  "sw": 1200
  },
  "verbx/01": {
   "w": 2000,
-  "h": 1334
+  "h": 1334,
+  "sw": 800
  },
  "verbx/02": {
   "w": 2000,
-  "h": 1472
+  "h": 1472,
+  "sw": 800
  },
  "verbx/03": {
   "w": 2000,
-  "h": 1500
+  "h": 1500,
+  "sw": 800
  },
  "verbx/04": {
   "w": 2000,
-  "h": 1340
+  "h": 1340,
+  "sw": 800
  },
  "verbx/05": {
   "w": 2000,
-  "h": 2954
+  "h": 2954,
+  "sw": 800
  },
  "verbx/06": {
   "w": 2000,
-  "h": 1333
+  "h": 1333,
+  "sw": 800
  },
  "verbx/07": {
   "w": 2000,
-  "h": 1333
+  "h": 1333,
+  "sw": 800
  },
  "verbx/08": {
   "w": 2000,
-  "h": 1500
+  "h": 1500,
+  "sw": 800
  },
  "verbx/09": {
   "w": 2000,
-  "h": 3000
+  "h": 3000,
+  "sw": 800
  },
  "verbx/10": {
   "w": 2000,
   "h": 1125,
-  "video": true
+  "video": true,
+  "sw": 800
  },
  "verbx/cover": {
   "w": 2000,
-  "h": 1091
+  "h": 1091,
+  "sw": 800
  },
  "verbx/t-anim-1": {
   "w": 2000,
-  "h": 1571
+  "h": 1571,
+  "sw": 600
  },
  "verbx/t-anim-2": {
   "w": 2000,
-  "h": 1557
+  "h": 1557,
+  "sw": 600
  },
  "verbx/t-design-1": {
   "w": 2000,
-  "h": 2551
+  "h": 2551,
+  "sw": 600
  },
  "verbx/t-design-2": {
   "w": 2000,
-  "h": 1563
+  "h": 1563,
+  "sw": 600
  },
  "verbx/t-design-3": {
   "w": 2000,
-  "h": 1275
+  "h": 1275,
+  "sw": 600
  },
  "verbx/t-design-4": {
   "w": 2000,
-  "h": 1368
+  "h": 1368,
+  "sw": 600
  },
  "verbx/t-hero": {
   "w": 2000,
-  "h": 1406
+  "h": 1406,
+  "sw": 600
  },
  "voices/ankith": {
   "w": 320,
-  "h": 320
+  "h": 320,
+  "sw": 160
  },
  "voices/sahith": {
   "w": 320,
-  "h": 320
+  "h": 320,
+  "sw": 160
  },
  "voices/sanjay": {
   "w": 320,
-  "h": 320
+  "h": 320,
+  "sw": 160
  },
  "voices/ujjwal": {
   "w": 320,
-  "h": 320
+  "h": 320,
+  "sw": 160
  },
  "writing/post-1": {
   "w": 800,
-  "h": 549
+  "h": 549,
+  "sw": 800
  },
  "writing/post-2": {
   "w": 800,
-  "h": 800
+  "h": 800,
+  "sw": 800
  },
  "writing/post-3": {
   "w": 800,
-  "h": 760
+  "h": 760,
+  "sw": 800
  },
  "writing/post-4": {
   "w": 390,
-  "h": 487
+  "h": 487,
+  "sw": 390
  }
 }

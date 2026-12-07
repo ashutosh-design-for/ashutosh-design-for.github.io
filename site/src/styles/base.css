@@ -72,11 +72,9 @@ ol {
   list-style: none;
 }
 
+/* No italic serif anywhere on the site (site/BRIEF.md): an <em> reads in the face around it */
 em {
-  font-family: var(--f-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: 0;
+  font-style: normal;
 }
 
 ::selection {

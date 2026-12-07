@@ -24,12 +24,11 @@
   display: inline-block;
   text-align: center;
 }
-.ts__char--serif {
-  font-family: var(--f-serif);
-  font-style: italic;
-  font-weight: 400;
+.ts__char--mono {
+  font-family: var(--f-mono);
+  font-weight: 500;
   letter-spacing: 0;
-  font-size: 1.03em;
+  font-size: 0.92em;
 }
 
 /* The domed sheet. Its box is 200% wide and 80px taller than the screen; a 50% / 280px radius

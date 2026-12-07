@@ -93,11 +93,10 @@
   text-align: center;
   letter-spacing: 0;
 }
-.sw__c[data-face="serif"] {
-  font-family: var(--f-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.08em;
+.sw__c[data-face="mono"] {
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: 0.92em;
   line-height: 0;
 }
 .sw__c[data-face="pixel"] {
@@ -193,15 +192,6 @@
   font-weight: 500;
   line-height: var(--lh-tight);
   letter-spacing: var(--track-display);
-}
-
-/* The serif italic accent, as in the hero swap: a touch larger so its x-height sits with the sans */
-.hh__t em,
-.ap__text em,
-.sc__word em,
-.vc__title em {
-  font-size: 1.06em;
-  padding-right: 0.06em;
 }
 
 .rows {
@@ -314,20 +304,6 @@
   margin-top: auto;
   padding-right: var(--gap);
 }
-.sk__tabs {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6em;
-  color: var(--mute);
-}
-.sk__tab {
-  color: var(--mute);
-  transition: color var(--dur-xs) var(--ease-out);
-}
-.sk__tab:hover,
-.sk__tab[aria-selected="true"] {
-  color: var(--ink);
-}
 .sk__pane {
   grid-column: 7 / 13;
   min-width: 0;
@@ -368,13 +344,6 @@
 }
 .sk__img--ink {
   --sk-frame: #0f0f0e;
-}
-.sk__body {
-  max-width: 30ch;
-  padding-right: var(--gutter);
-  font-size: var(--t-md);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
 }
 
 /* What I do: one large statement whose words fill in on scroll (sections/approach.ts) */
