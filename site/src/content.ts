@@ -13,7 +13,7 @@ export type MediaInfo = { w: number; h: number; sw?: number; video?: boolean; sc
 export const MEDIA = media as Record<string, MediaInfo>;
 
 export const INTRO =
-  "Founding product designer at two AI startups, six years in. I design the product, build the frontend and set up the systems that let the team ship without waiting on design.";
+  "Founding product designer at two AI startups, five years in. I design the product, build the frontend and set up the systems that let the team ship without waiting on design.";
 
 export const ABOUT = {
   /** The About page, Vedant style: one line, two short paragraphs, the photos and the connection line (lead) */
@@ -55,5 +55,5 @@ export const ABOUT = {
 export const LEDE = {
   work: "Products, design systems and internal tools for teams building with AI.",
   more: "Brand and web work for clients, and things built against a deadline.",
-  play: "Smaller things, each made to learn one thing properly.",
+  play: "Explorations in motion and interaction, pushed further than any product brief allows.",
 };
