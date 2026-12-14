@@ -580,6 +580,60 @@
   "video": true,
   "sw": 1200
  },
+ "armortools/v-chat-morph": {
+  "w": 1920,
+  "h": 1080,
+  "video": true,
+  "sw": 1200
+ },
+ "armortools/v-chat-answer": {
+  "w": 1920,
+  "h": 1080,
+  "video": true,
+  "sw": 1200
+ },
+ "armortools/v-inbox": {
+  "w": 1080,
+  "h": 1080,
+  "video": true,
+  "sw": 1080
+ },
+ "armortools/v-swap": {
+  "w": 1920,
+  "h": 1080,
+  "video": true,
+  "sw": 1200
+ },
+ "armortools/v-period": {
+  "w": 1920,
+  "h": 1080,
+  "video": true,
+  "sw": 1200
+ },
+ "armortools/v-approve": {
+  "w": 1920,
+  "h": 1080,
+  "video": true,
+  "sw": 1200
+ },
+ "armortools/v-briefing-demo": {
+  "w": 1920,
+  "h": 1200,
+  "video": true,
+  "sw": 1200
+ },
+ "armortools/v-briefing-week": {
+  "w": 1920,
+  "h": 2400,
+  "video": true,
+  "sw": 1200
+ },
+ "armortools/v-plans": {
+  "w": 1920,
+  "h": 1080,
+  "video": true,
+  "sw": 1200
+ },
  "dash/b01-cover": {
   "w": 1920,
   "h": 1405,
