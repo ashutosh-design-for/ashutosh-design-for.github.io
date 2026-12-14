@@ -50,6 +50,9 @@ function prerenderPlugin(): Plugin {
             shell
               .replace(/<title>[^<]*<\/title>/, `<title>${page.title}</title>`)
               .replace(/(<meta name="description" content=")[^"]*/, `$1${page.description}`)
+              /* Link previews take the page's own title and summary; the card image stays the site-wide og.png */
+              .replace(/(<meta property="og:title" content=")[^"]*/, `$1${page.title}`)
+              .replace(/(<meta property="og:description" content=")[^"]*/, `$1${page.description}`)
               .replace("<!--chrome-->", mod.chrome(base))
               .replace("<!--app-->", page.html)
               .replace("</head>", `${preload}</head>`),
