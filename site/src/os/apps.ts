@@ -422,7 +422,7 @@ export function aboutWindow(): WinSpec {
 /** Contact.exe: a small question dialog with the email, Copy and OK */
 export function contactWindow(): WinSpec {
   const socials = SOCIALS.map(
-    (s) => `<li><a class="os-link" href="${esc(s.href)}" target="_blank" rel="noopener">${esc(s.label)}<span class="os-link__handle">${esc(s.handle)}</span></a></li>`,
+    (s) => `<li><a class="os-link" href="${esc(s.href)}"${s.download ? ` download="${esc(s.download)}"` : ""} target="_blank" rel="noopener">${esc(s.label)}<span class="os-link__handle">${esc(s.handle)}</span></a></li>`,
   ).join("");
   return {
     id: "contact",

@@ -17,13 +17,17 @@ export const SITE = {
     "Ashutosh Rana, founding product designer for AI startups. Product, frontend and the systems that let a team ship without waiting on design.",
 };
 
-export const SOCIALS = [
+/** download: the file name a browser saves the link as (same-origin files only) */
+export type Social = { label: string; handle: string; href: string; download?: string };
+
+export const SOCIALS: readonly Social[] = [
   { label: "X", handle: "@AshutoshDes", href: "https://x.com/AshutoshDes" },
   { label: "LinkedIn", handle: "ashutosh-rana04", href: "https://www.linkedin.com/in/ashutosh-rana04" },
   { label: "Behance", handle: "ashutoshrana04", href: "https://www.behance.net/ashutoshrana04" },
   { label: "Dribbble", handle: "Ash_Designs_", href: "https://dribbble.com/Ash_Designs_" },
   { label: "GitHub", handle: "Ashu-2006", href: "https://github.com/Ashu-2006" },
-] as const;
+  { label: "Resume", handle: "PDF", href: "/resume.pdf", download: "Ashutosh_Rana_Product_Designer_Resume.pdf" },
+];
 
 export const NAV = [
   { label: "Work", path: "work/" },

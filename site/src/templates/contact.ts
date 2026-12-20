@@ -7,7 +7,7 @@ import { contact as inquiry, strip } from "./home";
 export const socialItems = (cls: string, scramble = true) =>
   SOCIALS.map(
     (s) =>
-      `<li><a class="label ${cls}" href="${s.href}" target="_blank" rel="noopener noreferrer"${scramble ? " data-scramble-hover" : ""} data-cursor-tone="cobalt" aria-label="${esc(`${s.label}, ${s.handle}`)}"><span data-scramble-text>${esc(s.label)}</span></a></li>`,
+      `<li><a class="label ${cls}" href="${s.href}"${s.download ? ` download="${s.download}"` : ""} target="_blank" rel="noopener noreferrer"${scramble ? " data-scramble-hover" : ""} data-cursor-tone="cobalt" aria-label="${esc(`${s.label}, ${s.handle}`)}"><span data-scramble-text>${esc(s.label)}</span></a></li>`,
   ).join("");
 
 /**
