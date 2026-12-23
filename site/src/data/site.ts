@@ -14,7 +14,7 @@ export const SITE = {
   timeZone: "Asia/Kolkata",
   availability: "Taking on one freelance project for November",
   description:
-    "Ashutosh Rana, founding product designer for AI startups. Product, frontend and the systems that let a team ship without waiting on design.",
+    "Ashutosh Rana designs and builds AI products from zero to one, as the first designer on the team.",
 };
 
 /** download: the file name a browser saves the link as (same-origin files only) */
@@ -58,9 +58,8 @@ export const EXPERIENCE: Role[] = [
   {
     org: "Ivish AI",
     title: "Founding product designer",
-    when: "Now",
+    when: "2025 - 2026",
     note: "Multimodal translation across text, voice and video. Design across the mobile apps and the platform, on one component system.",
-    current: true,
     projects: ["verbx"],
   },
   {
@@ -173,7 +172,7 @@ export type Skill = { name: string; sub: string; body: string; tiles: SkillTile[
 export const SKILLS: Skill[] = [
   {
     name: "Product design",
-    sub: "Flows and edge cases",
+    sub: "People get it on the first try",
     body: "Flows first, then every state the demo skips: empty, held, failed, offline. Screens that still work when the data is real.",
     tiles: [
       { file: "skills/approval-held", alt: "ArmorIQ approval stack: a $184,000 wire held until a person approves it, then signed to the audit trail" },
@@ -185,7 +184,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Design systems",
-    sub: "Tokens, states, themes",
+    sub: "Your team ships faster, not slower",
     body: "Tokens and components that mean the same thing in Figma and in code, so new screens ship without a design review and the tenth page is as clean as the first.",
     tiles: [
       { file: "skills/ds-button", alt: "ArmorIQ Button morphing through its lifecycle on the system's own easing: rest, hover, pressed, pending with the spinner, settled with the tick, disabled, focus ring, then the secondary, danger and dangerSoft variants" },
@@ -197,7 +196,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Design engineering",
-    sub: "React, motion, shaders",
+    sub: "Nothing lost between design and code",
     body: "I build what I design. Interactions, characters and shaders get tuned in the browser, where they actually run.",
     tiles: [
       { file: "skills/udte-states", alt: "Udte Bhawre character Bo cycling through twelve states, from hatching to returning" },
@@ -209,7 +208,7 @@ export const SKILLS: Skill[] = [
   },
   {
     name: "Brand and type",
-    sub: "Marks, type, characters",
+    sub: "You look like a company on day one",
     body: "Marks, a typeface and a cast of characters. A brand should still be recognisable with the logo covered.",
     tiles: [
       { file: "skills/pankti-ramayana", alt: "Pankti set over a Mewar Ramayana painting" },

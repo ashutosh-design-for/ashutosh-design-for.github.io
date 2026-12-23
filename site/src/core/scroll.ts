@@ -25,12 +25,13 @@ export function initScroll() {
 
 export function scrollToTarget(target: number | string | HTMLElement, opts: { immediate?: boolean; offset?: number; duration?: number } = {}) {
   const offset = opts.offset ?? 0;
+  const el = typeof target === "string" ? document.querySelector<HTMLElement>(target) : target;
+  const y = typeof el === "number" ? el + offset : el ? Math.round(el.getBoundingClientRect().top + scrollY + offset) : 0;
   if (lenis) {
-    lenis.scrollTo(target, { offset, immediate: opts.immediate || reducedMotion(), force: true, duration: opts.duration ?? 1.3 });
+    /* A page y, not the element: Lenis measures an element against its own animated scroll, which lags the page and overshoots */
+    lenis.scrollTo(y, { immediate: opts.immediate || reducedMotion(), force: true, duration: opts.duration ?? 1.3 });
     return;
   }
-  const el = typeof target === "string" ? document.querySelector<HTMLElement>(target) : target;
-  const y = typeof el === "number" ? el : el ? el.getBoundingClientRect().top + scrollY + offset : 0;
   window.scrollTo({ top: y, behavior: opts.immediate ? "auto" : "smooth" });
 }
 

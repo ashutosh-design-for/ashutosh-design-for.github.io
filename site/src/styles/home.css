@@ -206,6 +206,105 @@
   grid-column: 1 / 7;
 }
 
+/*
+ * Before and after, in one look: the line, then the two panels at the same size. The log panel scrolls on its
+ * own (paused for reduced motion); the clip on the right is the real product.
+ */
+.gp {
+  padding-block: var(--section-y-lg) 0;
+}
+.gp__head {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: calc(var(--gap) * 2);
+  align-items: end;
+}
+.gp__t {
+  grid-column: 1 / 10;
+  font-size: max(40px, calc(5.2 * var(--vw)));
+  font-weight: 500;
+  line-height: 0.78;
+  letter-spacing: var(--track-display);
+}
+.gp__t em {
+  color: var(--mute);
+}
+.gp__sub {
+  grid-column: 10 / 13;
+  font-size: var(--t-sm);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.gp__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: calc(var(--gap) * 4);
+}
+.gp__frame {
+  position: relative;
+  aspect-ratio: 1600 / 1160;
+  overflow: hidden;
+  border-radius: var(--r-s);
+  background: var(--paper-2);
+}
+.gp__frame :is(img, video) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gp__card figcaption {
+  margin-top: 0.9em;
+}
+/* The log: two copies of the same lines stacked, moved up by one copy for a seamless loop */
+.gp__log {
+  position: absolute;
+  inset: 0;
+  padding: calc(var(--gap) * 1.6);
+  font-family: var(--f-mono);
+  font-size: var(--t-xs);
+  line-height: 2;
+  color: var(--mute);
+  white-space: nowrap;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+.gp__run {
+  display: flex;
+  flex-direction: column;
+  animation: gp-scroll 28s linear infinite;
+}
+.gp__run span:nth-child(3n) {
+  color: var(--ink);
+}
+@keyframes gp-scroll {
+  to {
+    transform: translateY(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gp__run {
+    animation: none;
+  }
+}
+@media (max-width: 1023px) {
+  .gp__t {
+    grid-column: 1 / -1;
+  }
+  .gp__sub {
+    grid-column: 1 / 8;
+  }
+}
+@media (max-width: 767px) {
+  .gp__sub {
+    grid-column: 1 / -1;
+  }
+  .gp__pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Work [16]: five columns, bottom-aligned, so every cover keeps its own proportions */
 .hw {
   padding-block: var(--section-y-lg) 0;
@@ -361,6 +460,12 @@
   font-weight: 500;
   line-height: var(--lh-display);
   letter-spacing: var(--track-display);
+}
+@media (max-width: 767px) {
+  /* The statement runs nine lines at the h2 size on a phone; one step down keeps it to a readable block */
+  .ap__text {
+    font-size: var(--t-lg);
+  }
 }
 
 /* Credits: the ink panel and the lens reel, half and half */

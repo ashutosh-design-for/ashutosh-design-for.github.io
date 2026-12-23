@@ -91,6 +91,48 @@ export const workCard = (base: string, p: Project, i: number) => `
         </a>
       </li>`;
 
+/**
+ * Before and after, in one look: the line on top, then the two panels. Before is the raw agent logs a team
+ * starts with (drawn in code, scrolling); after is the real ArmorTools screen I made of the same runs.
+ */
+const LOG = [
+  "14:02:11  run r_8f2a  step 14  tool=linear.list_issues  status=retry",
+  '{"turn":3,"tokens_in":5121,"tokens_out":884,"cost":0.42}',
+  "WARN  rate limit hit, backing off 26s",
+  "14:02:37  run r_8f2a  step 15  tool=github.search  status=ok",
+  '{"policy":"default","decision":"allow","matched":null}',
+  "14:02:39  run r_8f2a  step 16  tool=http.post  status=error 502",
+  "ERROR  upstream closed the connection",
+  '{"turn":4,"tokens_in":6203,"tokens_out":1310,"cost":0.57}',
+  "14:03:02  run r_8f2a  step 17  tool=fs.write  status=ok",
+  "14:03:05  run r_91c0  step 1  tool=slack.post  status=ok",
+  '{"policy":"prod-writes","decision":"hold","matched":"rule_7"}',
+  "14:03:41  run r_8f2a  step 18  tool=http.post  status=retry",
+  "WARN  step exceeded 30s, still waiting",
+  "14:04:10  run r_91c0  step 2  tool=linear.create  status=ok",
+];
+
+function gap(base: string) {
+  const lines = LOG.map((l) => `<span>${esc(l)}</span>`).join("");
+  return `
+<section class="gp page-x" data-section="problem" aria-labelledby="gp-title">
+  <div class="gp__head">
+    <h2 class="gp__t" id="gp-title"><span class="mask"><span class="mask__in" data-reveal="rise">From raw data</span></span> <span class="mask"><span class="mask__in" data-reveal="rise" data-delay="0.06"><em>to a screen anyone can read.</em></span></span></h2>
+    <p class="gp__sub" data-reveal="up">Fintech, health or AI, the job is the same. Here, raw agent logs became three views a team reads at a glance. I&nbsp;designed them and built them in&nbsp;React.</p>
+  </div>
+  <div class="gp__pair">
+    <figure class="gp__card">
+      <div class="gp__frame gp__frame--log tone-ink" aria-hidden="true"><div class="gp__log"><div class="gp__run">${lines}</div><div class="gp__run">${lines}</div></div></div>
+      <figcaption class="label">Before</figcaption>
+    </figure>
+    <figure class="gp__card">
+      <div class="gp__frame">${mediaTag(base, "armortools/clip-lenses", "ArmorTools: one agent run read as chat, tree and timeline", { sizes: "(min-width: 768px) 48vw, 100vw" })}</div>
+      <figcaption class="label">After</figcaption>
+    </figure>
+  </div>
+</section>`;
+}
+
 /** Work [16]: ten covers in a five-column grid, bottom-aligned so each keeps its own shape */
 function work(base: string) {
   const cards = GRID.map((p, i) => workCard(base, p, i)).join("");
@@ -105,7 +147,7 @@ function work(base: string) {
 </section>`;
 }
 
-/** Skill(s): four indexed rows, each with an image strip */
+/** What you get: four indexed rows (the skills, said as what a founder gets), each with an image strip */
 export function skills(base: string, more = true) {
   const rows = SKILLS.map((s, i) => {
     const imgs = s.tiles
@@ -133,7 +175,7 @@ export function skills(base: string, more = true) {
   return `
 <section class="sk page-x" data-section="skills" aria-labelledby="sk-title">
   <header class="hw__head">
-    <h2 class="hh__t" id="sk-title"><span class="mask"><span class="mask__in" data-reveal="rise"><span data-swap data-radius="110">Skill</span><em data-swap data-radius="110">(s)</em></span></span></h2>
+    <h2 class="hh__t" id="sk-title"><span class="mask"><span class="mask__in" data-reveal="rise"><span data-swap data-radius="110">What you</span> <em data-swap data-radius="110">get</em></span></span></h2>
     ${more ? action(`${base}about/`, "About me") : ""}
   </header>
   <ol class="sk__rows">${rows}
@@ -142,7 +184,7 @@ export function skills(base: string, more = true) {
 }
 
 /** The words in [brackets] are wrapped in <em>, set in the same face as the rest (no italic serif on the site) */
-const STATEMENT = "I design the product and [build it myself.] What stays behind is the [system underneath:] the tokens, tools and rules a team keeps shipping with, long after the launch.";
+const STATEMENT = "Zero to one is where I do my best work. I design the product, [build it myself] with agents in the loop, and leave the [system underneath:] the tokens and rules your team keeps shipping with.";
 
 /** What I do: one statement that fills in word by word as it scrolls past (sections/approach.ts) */
 function approach() {
@@ -258,7 +300,7 @@ function writing(base: string) {
   }).join("");
   const li = SOCIALS.find((s) => s.label === "LinkedIn");
   return `
-<section class="wr page-x" data-section="writing" aria-labelledby="wr-title">${head("wr-title", "Writing", "Notes from <em>the work</em>", "Thinking")}
+<section class="wr page-x" data-section="writing" aria-labelledby="wr-title">${head("wr-title", "How I think", "Notes from <em>the work</em>", "Writing")}
   <ol class="rows wr__list">${rows}
   </ol>
   ${li ? `<div class="wr__more">${action(li.href, "More on LinkedIn", ext)}</div>` : ""}
@@ -285,7 +327,7 @@ function voices(base: string) {
   return `
 <section class="vc tone-ink page-x" data-section="voices" data-chrome-tone="ink" aria-labelledby="vc-title">
   <div class="vc__labels"><p class="label" data-reveal="scramble">Trust</p><p class="label" data-reveal="scramble">Testimonial</p></div>
-  <h2 class="vc__title" id="vc-title"><span class="mask"><span class="mask__in" data-reveal="rise">Words from the <em>teams</em></span></span></h2>
+  <h2 class="vc__title" id="vc-title"><span class="mask"><span class="mask__in" data-reveal="rise">What <em>founders</em> say</span></span></h2>
   <div class="vc__stage" data-vc aria-roledescription="carousel" aria-labelledby="vc-title">
     <div class="vc__track" data-vc-track>${slides}
     </div>
@@ -299,7 +341,7 @@ function voices(base: string) {
 </section>`;
 }
 
-const TOPICS = ["Product design", "Design system", "Frontend build", "Full-time role", "Something else"];
+const TOPICS = ["Product design", "Design system", "Frontend build", "Founding role", "Something else"];
 
 /** Contact: the ask on ink. The form posts to the API's /inquiries route; if that fails it offers a mailto instead (sections/closer.ts). */
 export function contact() {
@@ -309,13 +351,13 @@ export function contact() {
   const field = (label: string, input: string, wide = false) =>
     `<label class="iq__f${wide ? " iq__f--wide" : ""}" ${rise(n++)}><span class="label iq__l">${label}</span>${input}</label>`;
   return `
-<section class="iq tone-ink page-x" data-section="contact" data-chrome-tone="ink" aria-labelledby="iq-title">${head("iq-title", "Contact", "Say <em>hello</em>", "Inquiry")}
+<section class="iq tone-ink page-x" data-section="contact" data-chrome-tone="ink" aria-labelledby="iq-title">${head("iq-title", "Contact", "What are you <em>building?</em>", "Inquiry")}
   <div class="iq__body">
     <div class="iq__side">
       <p class="label iq__direct">Or write to<br><a href="mailto:${SITE.email}" data-copy-source data-scramble-hover><span data-scramble-text>${esc(SITE.email)}</span></a></p>
     </div>
     <div class="iq__main">
-      <p class="iq__lede" data-reveal="lines">Every good product starts as a conversation. Tell me what you're building and where it's stuck.</p>
+      <p class="iq__lede" data-reveal="lines">Building something new with AI and need a first designer? Tell me what it is and where it's stuck.</p>
       <form class="iq__form" data-inquiry novalidate>
         ${field("Name", `<input class="iq__in" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Jane Smith">`)}
         ${field("Email", `<input class="iq__in" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="iq-status" placeholder="jane@acme.ai">`)}
@@ -393,4 +435,4 @@ export function strip(base: string) {
  * strip into the footer (appended by routes.ts).
  */
 export const home = (base: string) =>
-  [hero(base), work(base), skills(base), stack(base), showcase(base), writing(base), voices(base), contact(), strip(base)].join("");
+  [hero(base), gap(base), work(base), skills(base), stack(base), showcase(base), writing(base), voices(base), contact(), strip(base)].join("");
