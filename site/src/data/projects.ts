@@ -321,8 +321,8 @@ const ENTRIES: Project[] = [
     shots: [
       {
         file: "armortools/cover",
-        alt: "ArmorIQ Tools chat home: the chats list, the ask box and the daily briefing over a warm blurred background",
-        caption: "Chat. One box to ask about runs, plans and policies.",
+        alt: "The ArmorTools run view: one turn of a coding agent as rows of model and tool calls, with a denied query and a blocked Slack message marked in red",
+        caption: "The run view. Every call in one place, the blocked one in red.",
       },
     ],
   },

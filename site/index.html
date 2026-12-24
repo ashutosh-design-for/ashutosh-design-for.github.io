@@ -23,7 +23,8 @@
       document.documentElement.classList.add("js");
       try {
         if (localStorage.getItem("switch:mode") === "os") document.documentElement.dataset.boot = "os";
-        if (sessionStorage.getItem("switch:seen")) document.documentElement.dataset.seen = "1";
+        /* A case link (cold email, a post) opens on the work: the short wipe, not the name counter */
+        if (sessionStorage.getItem("switch:seen") || /^\/work\/[^/]+\/?$/.test(location.pathname)) document.documentElement.dataset.seen = "1";
       } catch (e) {}
     </script>
     <script type="application/ld+json">

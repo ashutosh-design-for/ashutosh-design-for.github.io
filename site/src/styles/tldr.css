@@ -99,3 +99,10 @@ html[data-tldr="on"] [data-skim="keep"] {
     transform: translate(50%, 0);
   }
 }
+
+/* Dev only: the Agentation launcher owns the bottom-right corner, so the floating toggle steps left of it */
+@media (min-width: 768px) {
+  html:has(#agentation) .tldr--float {
+    right: calc(max(20px, calc(2.4 * var(--vw))) + 64px);
+  }
+}

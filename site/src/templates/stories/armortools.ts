@@ -160,7 +160,7 @@ function outcome() {
         ["$80K", "Revenue in the console's first two months, from $0"],
         ["70%", "New screens that ship without a design review"],
       ])}
-      <p class="label story__foot">Figures from my resume and ArmorIQ's public numbers. Every run on this page is example data.</p>
+      <p class="at-note">Runs on this page are example data.</p>
     </div>
   </section>`;
 }
@@ -175,16 +175,11 @@ function problem(base: string) {
       "st-problem",
     )}
     <div class="bento">
-      ${frame(
-        {
-          tone: "ink",
-          cls: "b-5 fr--at fr--limits",
-          crumb: "Brief / Limits",
-          intro: qa("Who opens it?", "Developers running coding agents: solo on the free plan, and teams of three to twenty who pay.", 1) + qa("What was in the way?", "Frontend only. I could design with the data the API already returned, and the sessions API stored no prompts.", 2),
-        },
-        `<dl class="at-limits"><div><dt>0</dt><dd>Backend changes asked for</dd></div><div><dt>0</dt><dd>Shadows, enforced by a test in CI</dd></div><div><dt>4</dt><dd>Engineers shipping into the same repo</dd></div></dl>`,
-      )}
-      ${frame({ tone: "ink", cls: "b-7 fr--at fr--atcut", crumb: "Sessions / Every agent", cap: "Every run from every coding agent lands in one list, with its cost and what went wrong." }, mediaTag(base, "armortools/list", "The sessions list: a strip of totals, then one row per agent run with its agent, cost, duration and problems"))}
+      ${frame({ tone: "ink", cls: "b-full fr--at fr--atcut fr--big", crumb: "Sessions / Every agent", cap: "Every run from every coding agent lands in one list, with its cost and what went wrong." }, mediaTag(base, "armortools/list", "The sessions list: a strip of totals, then one row per agent run with its agent, cost, duration and problems"))}
+    </div>
+    <div class="at-brief" data-reveal="up">
+      <div class="at-brief__qa">${qa("Who opens it?", "Developers running coding agents: solo on the free plan, and teams of three to twenty who pay.", 1) + qa("What was in the way?", "Frontend only. I could design with the data the API already returned, and the sessions API stored no prompts.", 2)}</div>
+      <dl class="at-limits"><div><dt>0</dt><dd>Backend changes asked for</dd></div><div><dt>0</dt><dd>Shadows, enforced by a test in CI</dd></div><div><dt>4</dt><dd>Engineers shipping into the same repo</dd></div></dl>
     </div>
   </section>`;
 }
@@ -214,10 +209,24 @@ function runView(base: string) {
           <div class="sx__body" data-sx-body data-lenis-prevent tabindex="0" aria-label="Session steps"></div>
         </div>`,
       )}
-      ${frame({ tone: "ink", cls: "b-half fr--at", crumb: "Lens / Tree", cap: "Turns as rows. A turn that fails to load says so, with a retry." }, mediaTag(base, "armortools/crop-tree", "The session tree: four turns as rows with time, tokens and cost, one marked with an error, and a retry under the last"))}
-      ${frame({ tone: "ink", cls: "b-half fr--at", crumb: "Lens / Timeline", cap: "Each turn against the clock, so the slow one and the idle gap are obvious." }, mediaTag(base, "armortools/crop-timeline", "The session timeline: four turns as bars against the clock, with a 35 minute idle gap and one error marked"))}
-      ${frame({ tone: "ink", cls: "b-full fr--at fr--clip", crumb: "Console / The real view", cap: "The console on example data: chat, tree, timeline, the problem filter, then Ask opening beside the run.", tag: "Video" }, clip(base, "armortools/clip-lenses", "The ArmorTools session view switching from chat to tree to timeline, filtering to problems, and opening the Ask pane", "clip--flat"))}
+      ${frame(
+        { tone: "ink", cls: "b-full fr--at fr--close", crumb: "Sessions / Close up", cap: "The real console on example data. The failure is counted at the top and drawn in red against the clock." },
+        `<div class="at-zoom">
+          ${mediaTag(base, "armortools/close-run", "Close up of the session header and timeline: the 1 failed button beside the filters, and turn 2 drawn as a bar with a red error mark, 1 minute 25 seconds, 1 error")}
+          <span class="at-pin" style="left:81.6%;top:33.4%" aria-hidden="true">1</span>
+          <span class="at-pin" style="left:65.2%;top:70.4%" aria-hidden="true">2</span>
+        </div>
+        <ol class="at-legend">
+          <li><b>1</b>One button jumps to the first failure.</li>
+          <li><b>2</b>The failing turn, in red, against the clock.</li>
+        </ol>`,
+      )}
     </div>
+    <figure class="fr at-bleed" data-reveal="up">
+      <figcaption class="at-bleed__head"><p class="fr__crumb label">Console<span>/</span><b>The real view</b></p><span class="fr__tag label">Video</span></figcaption>
+      ${clip(base, "armortools/clip-lenses", "The ArmorTools session view switching from chat to tree to timeline, filtering to problems, and opening the Ask pane", "clip--flat")}
+      <p class="at-bleed__cap">The console on example data: chat, tree, timeline, the problem filter, then Ask opening beside the run.</p>
+    </figure>
   </section>`;
 }
 
@@ -228,8 +237,7 @@ const DECISIONS: Decision[] = [
     pick: "The chat picks the chart. The API supplies the numbers.",
     reject: "Letting the model write the chart data",
     why: "A model that writes figures can invent them, and an invented number in a security console reads as fact{. With this split the worst case is the wrong chart, never a wrong figure}.",
-    media: "armortools/v-chat-answer",
-    plate: true,
+    media: "armortools/v-chat-crop",
     alt: "Asking the chat how many tokens were used: the answer streams in with a table filled from the API",
     crumb: "Chat / Answer",
   },
@@ -297,15 +305,28 @@ function policies(base: string) {
       "A new policy starts in shadow. It sees every call and records what it would have done, without stopping anything{. A policy that disagrees with what is live gets a review before it can block}.",
       "st-policies",
     )}
-    <div class="bento">
+    <div class="bento at-pol">
       ${frame(
-        { tone: "ink", cls: "b-7 fr--at fr--pol", crumb: "Policies / Shadow", cap: "Pick a policy in shadow and try to promote it.", tag: "Live" },
+        { tone: "ink", cls: "b-full fr--at fr--close fr--shadow", crumb: "Policies / Watching", cap: "The real policy page on example data, after a week of watching." },
+        `<div class="at-split">
+          <div class="at-zoom">
+            ${mediaTag(base, "armortools/close-shadow", "Protect main, a policy watching for 7 days: watched 1,840 calls, it would have blocked 6 and held 8, with a Start enforcing button, its three rules and the calls it would have caught")}
+            <span class="at-pin" style="left:1.4%;top:25.6%" aria-hidden="true">1</span>
+            <span class="at-pin" style="left:44.5%;top:63.1%" aria-hidden="true">2</span>
+          </div>
+          <ol class="at-legend at-legend--side">
+            <li><b>1</b>A week of evidence first: what it would have blocked and held.</li>
+            <li><b>2</b>Each call it would have caught, with the rule and what happened.</li>
+          </ol>
+        </div>`,
+      )}
+      ${frame(
+        { tone: "ink", cls: "b-7 fr--at fr--pol at-pol__gate", crumb: "Policies / Shadow", cap: "Pick a policy in shadow and try to promote it.", tag: "Live" },
         `<div class="pol" data-pol-root>
           <div class="at-seg" role="tablist" aria-label="Policy">${tabs}</div>
           <div class="pol__card" data-pol-card></div>
         </div>`,
       )}
-      ${frame({ tone: "ink", cls: "b-5 fr--at fr--atcut", crumb: "Policies / Safe mode", cap: "A new rule in safe mode: what it would have blocked this week, before it blocks anything." }, mediaTag(base, "armortools/p-shadow", "A new policy rule in safe mode, listing the calls it would have blocked over the last week"))}
     </div>
   </section>`;
 }
@@ -321,11 +342,15 @@ function mornings(base: string) {
         "st-mornings",
       )}
       <div class="bento">
-        ${frame({ tone: "ink", cls: "b-half fr--at fr--clip fr--sq fr--plate", crumb: "Sidebar / Inbox", cap: "The briefing on top, held approvals under it.", tag: "Video" }, clip(base, "armortools/v-inbox", "The inbox row in the sidebar fanning out into today's briefing and two held approvals", "clip--flat"))}
-        ${frame({ tone: "ink", cls: "b-half fr--at fr--clip fr--sq fr--plate", crumb: "Email / One week", cap: "The same email slot across a week, a new header each day.", tag: "Video" }, clip(base, "armortools/v-briefing-week", "One week of the daily briefing email in one slot, the header changing day to day", "clip--flat"))}
-        ${frame({ tone: "ink", cls: "b-full fr--at fr--clip fr--plate", crumb: "Intent plans / Approve", cap: "A held refund plan, read and approved without leaving the page.", tag: "Video" }, clip(base, "armortools/v-approve", "Approving a held refund plan in Intent Plans", "clip--flat"))}
+        ${frame({ tone: "ink", cls: "b-7 fr--at fr--clip fr--sq fr--plate", crumb: "Sidebar / Inbox", cap: "The briefing on top, held approvals under it.", tag: "Video" }, clip(base, "armortools/v-inbox", "The inbox row in the sidebar fanning out into today's briefing and two held approvals", "clip--flat"))}
+        ${frame({ tone: "ink", cls: "b-5 fr--at fr--clip fr--sq fr--plate", crumb: "Email / One week", cap: "The same email slot across a week, a new header each day.", tag: "Video" }, clip(base, "armortools/v-briefing-week", "One week of the daily briefing email in one slot, the header changing day to day", "clip--flat"))}
       </div>
     </div>
+    <figure class="fr at-bleed at-bleed--wide" data-reveal="up">
+      <figcaption class="at-bleed__head"><p class="fr__crumb label">Intent plans<span>/</span><b>Approve</b></p><span class="fr__tag label">Video</span></figcaption>
+      ${clip(base, "armortools/v-approve-wide", "Approving a held refund plan in Intent Plans", "clip--flat")}
+      <p class="at-bleed__cap">A held refund plan, read and approved without leaving the page.</p>
+    </figure>
   </section>`;
 }
 
@@ -391,7 +416,7 @@ function process(base: string) {
     )}
     <ol class="at-steps">${PROCESS.map(([n, t, big, txt]) => `<li data-reveal="up"><span class="label">${n} ${t}</span><b>${big}</b><p>${txt}</p></li>`).join("")}</ol>
     <div class="bento">
-      ${frame({ tone: "ink", cls: "b-7 fr--at fr--clip fr--plate", crumb: "Console / Seven surfaces", cap: "Home, analytics, sessions, intent, policies, briefing and settings on one system.", tag: "Video" }, clip(base, "armortools/v-swap", "Seven surfaces of the console, one cut after another", "clip--flat"))}
+      ${frame({ tone: "ink", cls: "b-7 fr--at fr--clip", crumb: "Console / Seven surfaces", cap: "Home, analytics, sessions, intent, policies, briefing and settings on one system.", tag: "Video" }, clip(base, "armortools/v-swap-crop", "Seven surfaces of the console, one cut after another", "clip--flat"))}
       ${frame({ tone: "grey", cls: "b-5 fr--pair", crumb: "Audit / Before and after", cap: "One fix from the UX audit: a blocked step marked once, in place, in the light theme." }, `<div class="at-pair"><p class="label">Before</p>${mediaTag(base, "armortools/pair-before", "Before: a blocked Read step shown only as red text under the row")}<p class="label">After</p>${mediaTag(base, "armortools/pair-after", "After: the same blocked step as a marked row with a red rule and tint")}</div>`)}
     </div>
   </section>`;
@@ -423,5 +448,8 @@ function close(base: string) {
 
 /** Story entry point, picked up by templates/case.ts through import.meta.glob */
 export function story(base: string, _p: Project) {
-  return storyRoot("armortools", [outcome(), problem(base), runView(base), decisions(base), policies(base), mornings(base), system(base), process(base), close(base)].join(""));
+  /* Every reveal plays on load, not on scroll: a fast scroller or a full-page capture never meets a hidden frame */
+  const html = [outcome(), problem(base), runView(base), decisions(base), policies(base), mornings(base), system(base), process(base), close(base)].join("");
+  /* The page has eight stills; loading them eagerly keeps a full-page capture from showing empty frames */
+  return storyRoot("armortools", html.replace(/data-reveal="(up|lines|scramble)"/g, '$& data-reveal-now').replace(/ loading="lazy"/g, ' loading="eager"'));
 }

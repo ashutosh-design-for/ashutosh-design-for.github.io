@@ -113,6 +113,9 @@ export function initChrome(el: HTMLElement) {
         lastY = y;
         return;
       }
+      /* Past the first screen the bar sits over content, so pages can give it a surface (data-chrome-solid) */
+      if (y > window.innerHeight * 0.3) html.dataset.chromeSolid = "1";
+      else delete html.dataset.chromeSolid;
       if (y < window.innerHeight * 0.3) setHidden(false);
       else if (delta > 6) setHidden(true);
       else if (delta < -6) setHidden(false);

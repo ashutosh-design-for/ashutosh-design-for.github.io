@@ -94,20 +94,17 @@ function arrived(isDead: () => boolean) {
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /**
- * Blocks wheel and touch scrolling for the length of the self-driven scroll only. The keyboard is never
- * locked. Returns the unlock.
+ * The self-driven scroll yields to the reader: the first wheel or touch stops it and scrolls as normal, so a fast
+ * scroller is never held. Returns the cleanup.
  */
-function lockInput() {
-  const block = (e: Event) => {
-    e.preventDefault();
-    e.stopPropagation();
-  };
-  const opts = { capture: true, passive: false } as const;
-  window.addEventListener("wheel", block, opts);
-  window.addEventListener("touchmove", block, opts);
+function yieldOnInput(stop: () => void) {
+  const onInput = () => stop();
+  const opts = { capture: true, passive: true } as const;
+  window.addEventListener("wheel", onInput, opts);
+  window.addEventListener("touchstart", onInput, opts);
   return () => {
-    window.removeEventListener("wheel", block, opts);
-    window.removeEventListener("touchmove", block, opts);
+    window.removeEventListener("wheel", onInput, opts);
+    window.removeEventListener("touchstart", onInput, opts);
   };
 }
 
@@ -299,15 +296,22 @@ export function mount(root: HTMLElement, _route?: Route) {
   arrived(() => dead).then(() => {
     if (dead) return;
     if (!reducedMotion()) {
-      anims.push(gsap.fromTo(wordsIn, { y: 0, yPercent: 130 }, { y: 0, yPercent: 0, duration: d(DUR.m), ease: "expoOut", stagger: 0.08 }));
+      /* A fast reader may already be past the exit line: the title stays out instead of rising over the content */
+      if (out || window.scrollY >= exitY()) {
+        out = true;
+        gsap.set(wordsIn, { y: 0, yPercent: -130 });
+      } else {
+        anims.push(gsap.fromTo(wordsIn, { y: 0, yPercent: 130 }, { y: 0, yPercent: 0, duration: d(DUR.m), ease: "expoOut", stagger: 0.08 }));
+      }
     }
     if (reducedMotion() || window.scrollY > 4) return;
     const proxy = { y: window.scrollY };
+    let driven: number | null = null;
     anims.push(
       gsap.to(proxy, {
         y: () => innerHeight * INTRO,
-        duration: DUR.l,
-        delay: DUR.m + 0.08 * (wordsIn.length - 1),
+        duration: DUR.m,
+        delay: DUR.s + 0.08 * (wordsIn.length - 1),
         ease: "expoOut",
         onStart() {
           /* The reader scrolled during the title rise: they are driving, so the page does not */
@@ -316,9 +320,24 @@ export function mount(root: HTMLElement, _route?: Route) {
             return;
           }
           proxy.y = window.scrollY;
-          unlock = lockInput();
+          const drive = this;
+          unlock = yieldOnInput(() => {
+            drive.kill();
+            unlock?.();
+            unlock = null;
+          });
         },
-        onUpdate: () => setScroll(proxy.y),
+        onUpdate() {
+          /* Anything else moved the page (keys, the scrollbar, a link): the reader is driving now */
+          if (driven !== null && Math.abs(window.scrollY - driven) > 2) {
+            this.kill();
+            unlock?.();
+            unlock = null;
+            return;
+          }
+          setScroll(proxy.y);
+          driven = window.scrollY;
+        },
         onComplete: () => {
           unlock?.();
           unlock = null;
