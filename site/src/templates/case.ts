@@ -5,11 +5,24 @@ import { isLocked } from "../lib/lock";
  * Projects told as a visual story replace the summary, blocks, gallery, decision and result with their own sections.
  * A story is any templates/stories/<slug>.ts that exports story(); kit.ts holds the shared parts and is skipped.
  */
-type StoryModule = { story?: (base: string, p: Project) => string; ready?: boolean };
+type StoryModule = { story?: (base: string, p: Project) => string; hero?: (base: string, p: Project) => string; ready?: boolean };
+const MODULES = Object.entries(import.meta.glob<StoryModule>("./stories/*.ts", { eager: true })).map(
+  ([path, mod]) => [path.slice("./stories/".length, -3), mod] as const,
+);
 const STORIES = Object.fromEntries(
-  Object.entries(import.meta.glob<StoryModule>("./stories/*.ts", { eager: true }))
-    .map(([path, mod]) => [path.slice("./stories/".length, -3), mod.ready === false ? undefined : mod.story] as const)
-    .filter((e): e is readonly [string, NonNullable<StoryModule["story"]>] => Boolean(e[1])),
+  MODULES.map(([slug, mod]) => [slug, mod.ready === false ? undefined : mod.story] as const).filter(
+    (e): e is readonly [string, NonNullable<StoryModule["story"]>] => Boolean(e[1]),
+  ),
+);
+/**
+ * A story may also design its own first screen (the result and the product, sized to sell in one look). It replaces
+ * the cover and the caption headline; the stage, the sheet and the index stay, so scroll and the header behave as on
+ * every case page. The page then opens on that screen instead of driving itself down to the facts band.
+ */
+const HEROES = Object.fromEntries(
+  MODULES.map(([slug, mod]) => [slug, mod.ready === false ? undefined : mod.hero] as const).filter(
+    (e): e is readonly [string, NonNullable<StoryModule["hero"]>] => Boolean(e[1]) && !isLocked(e[0]),
+  ),
 );
 
 /**
@@ -240,21 +253,30 @@ function gate(p: Project) {
 export function caseStudy(base: string, p: Project) {
   const i = PROJECTS.findIndex((x) => x.slug === p.slug);
   const cover = p.shots[0];
+  const storyHero = (HEROES as Partial<typeof HEROES>)[p.slug];
   return `
-<article class="case" data-section="case" aria-labelledby="case-title">
+<article class="case${storyHero ? " case--hero" : ""}" data-section="case" aria-labelledby="case-title">
   <div class="case__track">
     <div class="case__head">
       <h1 class="case__title" id="case-title">${words(p.name)}</h1>
       <span class="case__probe" aria-hidden="true"></span>
     </div>
     <div class="case__stage">
-      <div class="case__hero${heroClass(p.slug)}">
+      ${
+        storyHero
+          ? `<div class="case__hero case__hero--story">
+        <div class="case__hero-media">${storyHero(base, p)}</div>
+        <div class="case__hero-dim"></div>
+      </div>
+      <div class="case__caption page-x">`
+          : `<div class="case__hero${heroClass(p.slug)}">
         <div class="case__hero-media">${mediaTag(base, cover.file, cover.alt, { eager: true, className: "case__hero-img" })}</div>
         <div class="case__hero-scrim"></div>
         <div class="case__hero-dim"></div>
       </div>
       <div class="case__caption page-x">
-        <p class="case__headline" data-reveal="lines" data-reveal-now data-delay="0.2"><em>${esc(p.headline)}</em></p>
+        <p class="case__headline" data-reveal="lines" data-reveal-now data-delay="0.2"><em>${esc(p.headline)}</em></p>`
+      }
         <p class="label case__index" data-reveal="scramble" data-reveal-now data-delay="0.3">${pad2(i + 1)} / ${pad2(PROJECTS.length)}</p>
       </div>
     </div>

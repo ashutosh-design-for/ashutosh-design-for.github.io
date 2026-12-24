@@ -404,9 +404,13 @@
  },
  "armortools/clip-lenses": {
   "w": 1600,
-  "h": 1160,
+  "h": 1162,
   "video": true,
   "sw": 600
+ },
+ "armortools/close-problems": {
+  "w": 1480,
+  "h": 1440
  },
  "armortools/close-run": {
   "w": 1200,
@@ -448,6 +452,11 @@
   "w": 2000,
   "h": 1000,
   "sw": 600
+ },
+ "armortools/hero-run": {
+  "w": 1472,
+  "h": 1016,
+  "sw": 800
  },
  "armortools/home": {
   "w": 2000,

@@ -138,14 +138,41 @@ function hook() {
     </div>`;
 }
 
+/* ---------------------------------------------------------------- first screen */
+
+/**
+ * The first screen sells in one look: the result as display type, a line on what the product is and my part in it,
+ * and the run view large and lit, with rings on the two things the page argues for (the jump to the first failure
+ * and the failing turn). Round 3: option A of three (case-studies/armortools/hero-options/). The capture is the
+ * October playground at 2x on example data, so it shows a working run with a red turn, not a load error.
+ */
+export function hero(base: string, _p: Project) {
+  return `<div class="at-hero">
+    <div class="at-hero__copy">
+      <p class="at-hero__eye" aria-hidden="true"><b>ArmorTools</b><i></i>ArmorIQ<i></i>2026</p>
+      <p class="at-hero__num" role="img" aria-label="40 to 6"><span class="at-hero__was">40</span><span class="at-hero__ar">→</span><span class="at-hero__now">6</span></p>
+      <p class="at-hero__lbl">Minutes to triage an agent incident, raw logs against the run view.</p>
+      <p class="at-hero__one">The console where developers watch, check and stop their coding agents. <b>I led its design as founding product designer.</b></p>
+    </div>
+    <div class="at-hero__shot">
+      <div class="at-hero__glow" aria-hidden="true"></div>
+      ${mediaTag(base, "armortools/hero-run", "The run view of an example run: 5 failed, 4 blocked and 1 waiting for approval counted above the steps, and turn 2 drawn in red on the timeline with 5 errors", { eager: true, sizes: "(max-width: 640px) 150vw, 65vw" })}
+      <span class="at-ring" style="left:3.8%;top:35.4%;width:12%;height:7.1%" aria-hidden="true"></span>
+      <span class="at-hero__call at-hero__call--jump" aria-hidden="true">One click jumps to the first failure</span>
+      <span class="at-ring" style="left:53.3%;top:74%;width:17.7%;height:5.3%" aria-hidden="true"></span>
+      <span class="at-hero__call at-hero__call--turn" aria-hidden="true">The failing turn, in red</span>
+    </div>
+  </div>`;
+}
+
 /* ---------------------------------------------------------------- sections */
 
 function outcome() {
   return `<section class="story__sec story__x at-first" aria-labelledby="st-outcome">
     ${head(
       1,
-      "Outcome",
-      "Triage fell from <em>40 minutes to 6.</em>",
+      "Before and after",
+      "The same run, <em>read two ways.</em>",
       "Coding agents work alone for minutes at a time{, reading files, running commands and spending tokens}. When one broke something, developers scrolled raw logs for about 40 minutes. I replaced the logs with one run view{ that puts the problems first}.",
       "st-outcome",
       tldrInline(),
@@ -210,22 +237,28 @@ function runView(base: string) {
         </div>`,
       )}
       ${frame(
-        { tone: "ink", cls: "b-full fr--at fr--close", crumb: "Sessions / Close up", cap: "The real console on example data. The failure is counted at the top and drawn in red against the clock." },
-        `<div class="at-zoom">
-          ${mediaTag(base, "armortools/close-run", "Close up of the session header and timeline: the 1 failed button beside the filters, and turn 2 drawn as a bar with a red error mark, 1 minute 25 seconds, 1 error")}
-          <span class="at-pin" style="left:81.6%;top:33.4%" aria-hidden="true">1</span>
-          <span class="at-pin" style="left:65.2%;top:70.4%" aria-hidden="true">2</span>
-        </div>
-        <ol class="at-legend">
-          <li><b>1</b>One button jumps to the first failure.</li>
-          <li><b>2</b>The failing turn, in red, against the clock.</li>
-        </ol>`,
+        { tone: "ink", cls: "b-full fr--at fr--close", crumb: "Sessions / Problems only", cap: "The real console on example data, filtered to problems. Every failed or blocked call says why, in its own words." },
+        `<div class="at-split">
+          <div class="at-zoom">
+            <div class="at-zoom__in">
+            ${mediaTag(base, "armortools/close-problems", "The chat lens filtered to problems: a blocked postgres query with its policy reason, then turn 2's failures, each with a reason such as timed out after 30 seconds or killed at the sandbox limit")}
+            <span class="at-pin" style="left:13.2%;top:1.1%" aria-hidden="true">1</span>
+            <span class="at-pin" style="left:84.5%;top:35.3%" aria-hidden="true">2</span>
+            <span class="at-pin" style="left:31.5%;top:78.7%" aria-hidden="true">3</span>
+          </div>
+          </div>
+          <ol class="at-legend at-legend--side">
+            <li><b>1</b>One filter keeps only what went wrong.</li>
+            <li><b>2</b>A blocked call names the policy that stopped it.</li>
+            <li><b>3</b>A failed call says why: a timeout, a sandbox kill, a missing file.</li>
+          </ol>
+        </div>`,
       )}
     </div>
     <figure class="fr at-bleed" data-reveal="up">
       <figcaption class="at-bleed__head"><p class="fr__crumb label">Console<span>/</span><b>The real view</b></p><span class="fr__tag label">Video</span></figcaption>
-      ${clip(base, "armortools/clip-lenses", "The ArmorTools session view switching from chat to tree to timeline, filtering to problems, and opening the Ask pane", "clip--flat")}
-      <p class="at-bleed__cap">The console on example data: chat, tree, timeline, the problem filter, then Ask opening beside the run.</p>
+      ${clip(base, "armortools/clip-lenses", "The ArmorTools session view switching from chat to tree to timeline, filtering to problems so only turn 2's failures stay, and opening the Ask pane with a summary of the run", "clip--flat")}
+      <p class="at-bleed__cap">The console on example data: chat, tree, timeline, the problem filter, then Ask opening beside the run with a summary of what failed.</p>
     </figure>
   </section>`;
 }
@@ -310,9 +343,11 @@ function policies(base: string) {
         { tone: "ink", cls: "b-full fr--at fr--close fr--shadow", crumb: "Policies / Watching", cap: "The real policy page on example data, after a week of watching." },
         `<div class="at-split">
           <div class="at-zoom">
+            <div class="at-zoom__in">
             ${mediaTag(base, "armortools/close-shadow", "Protect main, a policy watching for 7 days: watched 1,840 calls, it would have blocked 6 and held 8, with a Start enforcing button, its three rules and the calls it would have caught")}
             <span class="at-pin" style="left:1.4%;top:25.6%" aria-hidden="true">1</span>
             <span class="at-pin" style="left:44.5%;top:63.1%" aria-hidden="true">2</span>
+          </div>
           </div>
           <ol class="at-legend at-legend--side">
             <li><b>1</b>A week of evidence first: what it would have blocked and held.</li>

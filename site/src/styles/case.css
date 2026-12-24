@@ -724,3 +724,17 @@
   font-size: var(--t-sm);
   color: var(--ink);
 }
+
+/* A story's own first screen (templates/case.ts HEROES). The story draws the hero, so the cover-only layers step
+   back: no oversized media, no scrims, and the display title is kept for screen readers and the header logic but not
+   drawn, because the hero names the product itself. */
+.case--hero .case__head {
+  clip-path: inset(50%);
+}
+.case__hero--story .case__hero-media {
+  inset: 0;
+  transform-origin: 50% 45%;
+}
+.case--hero .case__caption::before {
+  display: none;
+}

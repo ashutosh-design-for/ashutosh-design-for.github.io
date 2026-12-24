@@ -1324,6 +1324,9 @@
 /* Panes share one grid cell, so the frame grows with the run view instead of clipping it */
 .hk__panes {
   display: grid;
+  /* One track the width of the frame: without it the track grows to the longest raw log line and the run view
+     overflows its frame on a phone */
+  grid-template-columns: minmax(0, 1fr);
   height: auto;
 }
 .hk__raw,
@@ -1409,7 +1412,10 @@ html[data-chrome-solid]:has(.story--armortools) .chrome__bar::before {
 .at-zoom {
   position: relative;
 }
-.at-zoom > img {
+.at-zoom__in {
+  position: relative;
+}
+.at-zoom__in > img {
   display: block;
   width: 100%;
   height: auto;
@@ -1568,6 +1574,23 @@ html[data-chrome-solid]:has(.story--armortools) .chrome__bar::before {
 .fr--close .at-zoom {
   width: 100%;
 }
+/* On a phone a close-up at frame width shrinks console text to 5px. It keeps a readable size instead and scrolls
+   sideways, the cut edge showing there is more; the pins ride with the image. */
+@media (max-width: 640px) {
+  .fr--close .at-zoom {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    /* Room for a pin that sits on the top edge, which the scroller would otherwise clip */
+    padding-top: 10px;
+  }
+  .fr--close .at-zoom::-webkit-scrollbar {
+    display: none;
+  }
+  .fr--close .at-zoom__in {
+    width: 620px;
+  }
+}
 .at-band .fr--sq .fr__stage video {
   max-height: none;
   width: 100%;
@@ -1578,4 +1601,183 @@ html[data-chrome-solid]:has(.story--armortools) .chrome__bar::before {
   border-radius: 0;
   background: #08090a;
   overflow: visible;
+}
+
+/* ================================================================ v2.2 (round 3): the first screen */
+/* Option A of three: the result as display type on the left, the run view large and lit on the right, bleeding off
+   the edge, with rings on the jump to the first failure and the failing turn. The shot never grows taller than the
+   room under the header, so a short window keeps the whole capture. */
+.case__hero--story {
+  background: var(--at-bg);
+}
+.at-hero {
+  --shot-w: min(calc(64.6 * var(--vw)), calc((100dvh - 190px) * 1.449));
+  position: absolute;
+  inset: 0;
+  color: var(--at-ink);
+  font-family: var(--aq-sans);
+}
+.at-hero__copy {
+  position: absolute;
+  left: var(--gutter);
+  top: 50%;
+  width: calc(36 * var(--vw));
+  transform: translateY(-44%);
+  display: grid;
+  gap: calc(1.8 * var(--vw));
+}
+.at-hero__eye {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--at-hint);
+  font: 400 12px/1 var(--aq-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.at-hero__eye b {
+  color: var(--at-ink);
+  font-weight: 500;
+}
+.at-hero__eye i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--at-accent);
+}
+.at-hero__num {
+  display: flex;
+  align-items: baseline;
+  gap: 0.06em;
+  font-size: clamp(88px, calc(11.4 * var(--vw)), 200px);
+  font-weight: 300;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+.at-hero__was {
+  color: #55534f;
+}
+.at-hero__ar {
+  margin: 0 0.08em;
+  color: var(--at-accent);
+  font-weight: 200;
+}
+.at-hero__lbl {
+  max-width: 26ch;
+  color: #d8d5ce;
+  font-size: max(17px, calc(1.39 * var(--vw)));
+  line-height: 1.35;
+}
+.at-hero__one {
+  max-width: 44ch;
+  color: #a19e97;
+  font-size: max(15px, calc(1.18 * var(--vw)));
+  line-height: 1.55;
+}
+.at-hero__one b {
+  color: var(--at-ink);
+  font-weight: 500;
+}
+.at-hero__shot {
+  position: absolute;
+  left: calc(39.9 * var(--vw) + max(0px, (100vw - var(--max)) / 2));
+  top: calc(50% + 20px);
+  width: var(--shot-w);
+  transform: translateY(-50%);
+}
+.at-hero__shot > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+}
+/* Lit from below in the danger hue, the way the console's own failing turn reads, with no drop shadow */
+.at-hero__glow {
+  position: absolute;
+  inset: -18% -12% -24%;
+  z-index: -1;
+  background: radial-gradient(60% 55% at 45% 64%, rgba(240, 96, 90, 0.16), rgba(255, 122, 58, 0.06) 45%, transparent 72%);
+  pointer-events: none;
+}
+.at-ring {
+  position: absolute;
+  border: 1.5px solid var(--at-accent);
+  border-radius: 9px;
+  outline: 5px solid color-mix(in srgb, var(--at-accent) 18%, transparent);
+  pointer-events: none;
+}
+.at-hero__call {
+  position: absolute;
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.54em 0.85em;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  background: var(--at-surface);
+  color: var(--at-ink);
+  /* Scales with the capture under it, so a label covers the same pixels at every width */
+  font: 500 max(12px, calc(0.9 * var(--vw)))/1.2 var(--aq-sans);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.at-hero__call::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--at-accent);
+}
+/* Each label sits off its ring, over the least important pixels: under the jump button, right of the failing turn */
+/* Takes the exact box of the Slowest chip under the jump button (42.9% to 48.6% of the capture), so no edge peeks */
+.at-hero__call--jump {
+  left: 3.8%;
+  top: 42.9%;
+  bottom: 51.4%;
+  min-width: 27.5%;
+  margin: 0;
+  padding-block: 0;
+}
+.at-hero__call--turn {
+  left: 71%;
+  top: 74%;
+  margin: 0 0 0 12px;
+}
+@media (max-width: 1180px) {
+  .at-hero__call--turn {
+    left: 53.3%;
+    top: 79.3%;
+    margin: 10px 0 0;
+  }
+}
+/* The sheet's top edge on this page is the console ground with a hairline, not a strip of paper above the facts */
+:root:has(.story--armortools) .case__sheet {
+  background: var(--at-bg);
+  border-top: 1px solid var(--at-border-soft);
+}
+@media (max-width: 640px) {
+  .at-hero__copy {
+    top: calc(var(--edge-x) + 76px);
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    transform: none;
+    gap: 16px;
+  }
+  .at-hero__num {
+    font-size: 22vw;
+  }
+  .at-hero__shot {
+    left: var(--gutter);
+    top: auto;
+    bottom: calc(var(--edge-x) + 40px);
+    width: 142vw;
+    transform: none;
+  }
+  .at-hero__call {
+    display: none;
+  }
 }

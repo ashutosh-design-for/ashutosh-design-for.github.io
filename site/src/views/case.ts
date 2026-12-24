@@ -304,7 +304,8 @@ export function mount(root: HTMLElement, _route?: Route) {
         anims.push(gsap.fromTo(wordsIn, { y: 0, yPercent: 130 }, { y: 0, yPercent: 0, duration: d(DUR.m), ease: "expoOut", stagger: 0.08 }));
       }
     }
-    if (reducedMotion() || window.scrollY > 4) return;
+    /* A story that designed its own first screen opens on it; driving down would cut that screen in half */
+    if (reducedMotion() || window.scrollY > 4 || page.classList.contains("case--hero")) return;
     const proxy = { y: window.scrollY };
     let driven: number | null = null;
     anims.push(
