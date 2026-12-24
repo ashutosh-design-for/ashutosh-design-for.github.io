@@ -398,6 +398,14 @@
   "h": 1600,
   "sw": 800
  },
+ "armortools/crop-timeline": {
+  "w": 1190,
+  "h": 644
+ },
+ "armortools/crop-tree": {
+  "w": 1190,
+  "h": 694
+ },
  "armortools/detail-ask": {
   "w": 2000,
   "h": 1452,
@@ -472,6 +480,14 @@
   "w": 2160,
   "h": 2700,
   "sw": 1200
+ },
+ "armortools/pair-after": {
+  "w": 690,
+  "h": 250
+ },
+ "armortools/pair-before": {
+  "w": 690,
+  "h": 250
  },
  "armortools/p-keys": {
   "w": 2400,
