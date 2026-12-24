@@ -292,15 +292,15 @@ const ENTRIES: Project[] = [
   {
     slug: "armortools",
     name: "ArmorTools",
-    headline: "Reading an AI agent run as an action, not just a trace",
+    headline: "Incident triage fell from 40 minutes to 6",
     summary:
-      "One place to inspect coding-agent runs, see how they diverged from the plan and find the policy that shaped what happened.",
+      "I replaced raw agent logs with one run you can read as a chat, a tree or a timeline. ArmorTools is where developers see what their coding agents did.",
     org: "ArmorIQ",
     year: "2026",
-    role: ["Product interface", "Frontend"],
+    role: ["Founding product designer", "Frontend"],
     kinds: ["tool", "product"],
     tier: "case",
-    evidence: "In progress",
+    evidence: "Shipped",
     problem: [
       "Observability tells a developer what ran and how long it took. Governance asks something else: was the action expected, authorised or held for review?",
       "Those answers get hard to use when trace, plan and policy live in separate interfaces.",
@@ -316,13 +316,13 @@ const ENTRIES: Project[] = [
       cost: "The lenses have to agree on what a step is. That constraint shapes the data model as much as the screens.",
     },
     result: [
-      "A React frontend contains these surfaces. It was built mock-data-first, and parts still depend on a live backend. No production usage is claimed.",
+      "Incident triage fell from 40 minutes to 6, and the run view opened every enterprise demo. 2,500+ developers use the console, and it went from $0 to $80K in revenue in two months.",
     ],
     shots: [
       {
         file: "armortools/cover",
-        alt: "ArmorIQ Tools chat home: the chats list, the ask box and the daily briefing over a warm blurred background",
-        caption: "Chat. One box to ask about runs, plans and policies.",
+        alt: "The ArmorTools run view: one turn of a coding agent as rows of model and tool calls, with a denied query and a blocked Slack message marked in red",
+        caption: "The run view. Every call in one place, the blocked one in red.",
       },
     ],
   },

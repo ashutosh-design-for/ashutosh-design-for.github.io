@@ -1,4 +1,19 @@
 {
+ "about/day": {
+  "w": 1800,
+  "h": 1200,
+  "sw": 800
+ },
+ "about/night": {
+  "w": 1800,
+  "h": 1200,
+  "sw": 800
+ },
+ "about/riverside": {
+  "w": 1280,
+  "h": 1600,
+  "sw": 640
+ },
  "armoriq-design-system/clip-badge": {
   "w": 1400,
   "h": 756,
@@ -393,10 +408,26 @@
   "video": true,
   "sw": 600
  },
+ "armortools/close-run": {
+  "w": 1200,
+  "h": 630
+ },
+ "armortools/close-shadow": {
+  "w": 1400,
+  "h": 1426
+ },
  "armortools/cover": {
   "w": 1280,
   "h": 1600,
   "sw": 800
+ },
+ "armortools/crop-timeline": {
+  "w": 1190,
+  "h": 644
+ },
+ "armortools/crop-tree": {
+  "w": 1190,
+  "h": 694
  },
  "armortools/detail-ask": {
   "w": 2000,
@@ -493,6 +524,14 @@
   "h": 1350,
   "sw": 1200
  },
+ "armortools/pair-after": {
+  "w": 690,
+  "h": 250
+ },
+ "armortools/pair-before": {
+  "w": 690,
+  "h": 250
+ },
  "armortools/policies": {
   "w": 2000,
   "h": 1226,
@@ -568,53 +607,16 @@
   "h": 1212,
   "sw": 1200
  },
- "armortools/v-film": {
-  "w": 1920,
-  "h": 1080,
-  "video": true,
-  "sw": 1200
- },
- "armortools/v-range": {
-  "w": 1920,
-  "h": 1080,
-  "video": true,
-  "sw": 1200
- },
- "armortools/v-chat-morph": {
-  "w": 1920,
-  "h": 1080,
-  "video": true,
-  "sw": 1200
- },
- "armortools/v-chat-answer": {
-  "w": 1920,
-  "h": 1080,
-  "video": true,
-  "sw": 1200
- },
- "armortools/v-inbox": {
-  "w": 1080,
-  "h": 1080,
-  "video": true,
-  "sw": 1080
- },
- "armortools/v-swap": {
-  "w": 1920,
-  "h": 1080,
-  "video": true,
-  "sw": 1200
- },
- "armortools/v-period": {
-  "w": 1920,
-  "h": 1080,
-  "video": true,
-  "sw": 1200
- },
  "armortools/v-approve": {
   "w": 1920,
   "h": 1080,
   "video": true,
   "sw": 1200
+ },
+ "armortools/v-approve-wide": {
+  "w": 2400,
+  "h": 1066,
+  "video": true
  },
  "armortools/v-briefing-demo": {
   "w": 1920,
@@ -628,11 +630,63 @@
   "video": true,
   "sw": 1200
  },
+ "armortools/v-chat-answer": {
+  "w": 1920,
+  "h": 1080,
+  "video": true,
+  "sw": 1200
+ },
+ "armortools/v-chat-crop": {
+  "w": 1600,
+  "h": 970,
+  "video": true
+ },
+ "armortools/v-chat-morph": {
+  "w": 1920,
+  "h": 1080,
+  "video": true,
+  "sw": 1200
+ },
+ "armortools/v-film": {
+  "w": 1920,
+  "h": 1080,
+  "video": true,
+  "sw": 1200
+ },
+ "armortools/v-inbox": {
+  "w": 1080,
+  "h": 1080,
+  "video": true,
+  "sw": 1080
+ },
+ "armortools/v-period": {
+  "w": 1920,
+  "h": 1080,
+  "video": true,
+  "sw": 1200
+ },
  "armortools/v-plans": {
   "w": 1920,
   "h": 1080,
   "video": true,
   "sw": 1200
+ },
+ "armortools/v-range": {
+  "w": 1920,
+  "h": 1080,
+  "video": true,
+  "sw": 1200
+ },
+ "armortools/v-swap": {
+  "w": 1920,
+  "h": 1080,
+  "video": true,
+  "sw": 1200
+ },
+ "armortools/v-swap-crop": {
+  "w": 1312,
+  "h": 812,
+  "video": true
  },
  "dash/b01-cover": {
   "w": 1920,
@@ -963,21 +1017,6 @@
   "w": 2000,
   "h": 1500,
   "sw": 800
- },
- "about/day": {
-  "w": 1800,
-  "h": 1200,
-  "sw": 800
- },
- "about/night": {
-  "w": 1800,
-  "h": 1200,
-  "sw": 800
- },
- "about/riverside": {
-  "w": 1280,
-  "h": 1600,
-  "sw": 640
  },
  "me/night": {
   "w": 1800,
